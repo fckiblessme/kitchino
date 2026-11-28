@@ -89,7 +89,7 @@ class IngredientsViewModel(
                 _refreshTrigger.value = _refreshTrigger.value + 1
                 _supplyState.value = SupplyState(isSupplying = false)
                 onComplete(true, null)
-            } catch (e: Exception) {
+            } catch (e: android.database.SQLException) {
                 _supplyState.value = SupplyState(isSupplying = false, error = e.message)
                 onComplete(false, e.message ?: "Ошибка пополнения")
             }
