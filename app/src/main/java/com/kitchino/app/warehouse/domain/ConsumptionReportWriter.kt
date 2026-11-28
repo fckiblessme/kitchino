@@ -1,6 +1,7 @@
 package com.kitchino.app.warehouse.domain
 
 import java.io.File
+import java.io.IOException
 
 class ConsumptionReportWriter(
     private val reportDir: File,
@@ -24,7 +25,7 @@ class ConsumptionReportWriter(
                 }
             }
             ReportWriteResult.Ok(file.absolutePath)
-        } catch (e: Exception) {
+        } catch (e: IOException) {
             file.delete()
             ReportWriteResult.Error("Ошибка записи отчета: ${e.message}")
         }

@@ -2,7 +2,10 @@ package com.kitchino.app.warehouse.domain
 
 // Алгоритм прогноза расхода продуктов
 object Forecast {
-    //  Вычисление среднего арифметического по последним дням
+    private const val MILLIS_PER_DAY = 86_400_000.0
+    private const val URGENT_EXPIRY_DAYS = 3.0
+
+    // Вычисление среднего арифметического по последним дням
     fun calculateAverageDailyConsumption(
         dailyConsumption: List<Double>,
         observationDays: Int
@@ -13,11 +16,12 @@ object Forecast {
         require(observationDays >= 1) { "Некорректное число дней >= 1" }
         return dailyConsumption.sum() / observationDays
     }
+
     // Расчет на сколько дней хватит текущих запасов
     fun calculateDaysUntilEmpty(
         currentStock: Double,
-        averageDailyConsumption: Double)
-    :Double? {
+        averageDailyConsumption: Double
+    ): Double? {
         if (averageDailyConsumption <= 0.0) {
             return null
         }
@@ -30,13 +34,13 @@ object Forecast {
 
     // Проверка существует ли необходимость заказывать продукт
     fun shouldReorder(
-        daysUntilEmpty:Double?,
+        daysUntilEmpty: Double?,
         leadTimeDays: Int
     ): Boolean {
-        if (daysUntilEmpty == null){
+        if (daysUntilEmpty == null) {
             return false
         }
-        return daysUntilEmpty<leadTimeDays
+        return daysUntilEmpty < leadTimeDays
     }
 
     // Проверка сколько дней осталось до истечения срока годности партии
@@ -44,9 +48,8 @@ object Forecast {
         expiryDateMillis: Long,
         currentTimeMillis: Long
     ): Double {
-        val millisecondsPerDay = 86_400_000.0
         val difference = expiryDateMillis - currentTimeMillis
-        return difference / millisecondsPerDay
+        return difference / MILLIS_PER_DAY
     }
 
     // Расчет сколько дней продукт можно использовать
@@ -75,7 +78,7 @@ object Forecast {
             return false
         }
         if (daysUntilEmpty == null) {
-            return daysUntilExpiry < 3.0
+            return daysUntilExpiry < URGENT_EXPIRY_DAYS
         }
         return daysUntilExpiry < daysUntilEmpty
     }
