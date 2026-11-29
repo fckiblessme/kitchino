@@ -30,13 +30,16 @@ class AuditLogService : Service() {
 
     private fun runServerLoop() {
         try {
-            LocalServerSocket(AuditIpc.SOCKET_NAME).use { server ->
+            val server = LocalServerSocket(AuditIpc.SOCKET_NAME)
+            try {
                 Log.i(TAG, "Журнал: pid=${Process.myPid()}, приём на ${AuditIpc.SOCKET_NAME}")
                 while (true) {
                     val client = server.accept()
                     handleConnection(client)
                     stopSelf()
                 }
+            } finally {
+                server.close()
             }
         } catch (e: Exception) {
             Log.e(TAG, "Журнал: сервер обмена остановлен: ${e.message}")

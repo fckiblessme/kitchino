@@ -2,7 +2,7 @@ package com.kitchino.app.dishbatch.domain
 
 object SalesVelocity {
     private const val MIN_OBSERVATION_MILLIS = 3_600_000.0
-    private const val MILLISECONDS_PER_HOUR = 3_600_000.0
+    const val MILLISECONDS_PER_HOUR = 3_600_000.0
 
     const val OBSERVATION_WINDOW_MILLIS = 12 * 3_600_000.0
 

@@ -15,11 +15,14 @@ data class DiscountThresholds(
     fun lightPercentText(): String = percentText(light)
 
     private fun percentText(value: Double): String {
-        val rounded = Math.round(value * 1000.0) / 10.0
+        val rounded = Math.round(value * TENTHS_OF_PERCENT) / TENTHS_PER_PERCENT
         return if (rounded == Math.floor(rounded)) rounded.toLong().toString() else rounded.toString()
     }
 
     companion object {
+        private const val TENTHS_OF_PERCENT = 1000.0
+        private const val TENTHS_PER_PERCENT = 10.0
+
         val DEFAULT = DiscountThresholds(0.05, 0.20, 0.50)
     }
 }
