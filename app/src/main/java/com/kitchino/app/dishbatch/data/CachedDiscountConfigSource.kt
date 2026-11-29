@@ -20,7 +20,11 @@ class CachedDiscountConfigSource(
         synchronized(this) {
             val secondCheck = cached
             if (secondCheck != null) return secondCheck
-            val loaded = delegate.load()
+            val loaded = try {
+                delegate.load()
+            } catch (e: Exception) {
+                throw e
+            }
             cached = loaded
             return loaded
         }
