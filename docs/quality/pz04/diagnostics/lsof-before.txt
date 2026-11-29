@@ -1,11 +1,11 @@
-# lsof -p 40539 -a -Fn   (всего строк: 445)
-p40539
+# lsof -p 41396 -a -Fn   (всего строк: 445)
+p41396
 fcwd
 n/Users/say10onme/kitchino/app
 ftxt
 n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/bin/java
 ftxt
-n/private/var/folders/q5/fg3pcrks5650sp5k49f84kjr0000gn/T/hsperfdata_say10onme/40539
+n/private/var/folders/q5/fg3pcrks5650sp5k49f84kjr0000gn/T/hsperfdata_say10onme/41396
 ftxt
 n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libjli.dylib
 ftxt
@@ -41,9 +41,9 @@ n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/s
 f0
 n
 f1
-n->0x3b17b7fe7a0a76bf
-f2
 n->0x8fb87dcc9827548d
+f2
+n->0xe3bb1752ed704ee8
 f3
 n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/modules
 f4
@@ -349,7 +349,7 @@ n
 f154
 n[ctl com.apple.netsrc id 7 unit 85]
 f155
-n->0xa7b481cfc3949dd0
+n->0x17bdc24625cd9c0f
 f156
 n/Users/say10onme/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/gradle-classloaders-9.6.0.jar
 f157
@@ -431,16 +431,16 @@ n/dev/urandom
 f195
 n->(none)
 f196
-nlocalhost:52167->localhost:52166
+nlocalhost:52366->localhost:52365
 f197
 ncount=0, state=0xa
 f198
-n->0x606309b7123a4cd0
+n->0xf1136ae59991cc18
 f199
-n->0x2efc6bcd1d7be542
+n->0x9e524e1fb96ddafc
 f201
-n->0xb77b5fbf55082116
+n->0x26d8889f53c4bd69
 f202
-n->0x2d48f69c3460e313
+n->0xa2c38aee6c927631
 f204
 n
