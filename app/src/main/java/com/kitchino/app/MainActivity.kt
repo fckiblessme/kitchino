@@ -1,5 +1,6 @@
 package com.kitchino.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -57,6 +58,7 @@ import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
 import com.kitchino.app.employee.data.EmployeeEntity
 import com.kitchino.app.dishbatch.domain.ExpiryDiscountDecision
 import com.kitchino.app.employee.data.Role
+import com.kitchino.app.employee.service.AuditService
 import com.kitchino.app.navigation.AppNavHost
 
 
@@ -90,6 +92,9 @@ class MainActivity : ComponentActivity() {
         Log.d("Kitchino", "Запуск: версия ${BuildConfig.VERSION_NAME} " +
                 "(${BuildConfig.BUILD_TYPE}), SHA ${BuildConfig.GIT_SHA}")
         enableEdgeToEdge()
+
+        val serviceIntent = Intent(this, AuditService::class.java)
+        startService(serviceIntent)
 
         lifecycleScope.launch {
             val employeeDao = database.returnEmployeeDao()

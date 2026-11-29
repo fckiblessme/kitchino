@@ -1,5 +1,6 @@
 package com.kitchino.app.navigation
 
+import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,6 +24,9 @@ import com.kitchino.app.employee.ui.TrainingScreen
 import com.kitchino.app.employee.ui.audit.AuditScreen
 import com.kitchino.app.employee.ui.audit.AuditViewModel
 import com.kitchino.app.employee.ui.audit.AuditViewModelFactory
+import com.kitchino.app.employee.ui.management.EmployeeManagementScreen
+import com.kitchino.app.employee.ui.management.EmployeeManagementViewModel
+import com.kitchino.app.employee.ui.management.EmployeeManagementViewModelFactory
 import com.kitchino.app.ui.LoginScreen
 import com.kitchino.app.ui.MenuScreen
 import com.kitchino.app.ui.RegistrationScreen
@@ -122,7 +126,7 @@ fun AppNavHost(
                         Action.APPLICATION_DISCOUNT ->
                             navController.navigate(Destination.DishBatchScreen.route)
                         Action.VIEW_AUDIT -> navController.navigate(Destination.AuditScreen.route)
-                        Action.EMPLOYEE_MANAGEMENT -> { /* TODO: экран сотрудников */ }
+                        Action.EMPLOYEE_MANAGEMENT -> navController.navigate(Destination.EmployeeManagementScreen.route)
                     }
                 },
                 onLogout = {
@@ -185,7 +189,13 @@ fun AppNavHost(
                     )
                 )
                 val state by auditVm.uiState.collectAsState()
-                AuditScreen(uiState = state)
+                val context = androidx.compose.ui.platform.LocalContext.current
+                AuditScreen(uiState = state, onSendMessage = { msg -> auditVm.sendToProcess(msg) },
+                    onExportFile = { simulateError ->
+                        auditVm.exportAuditToFile(context, simulateError) { result ->
+                            Toast.makeText(context, result, Toast.LENGTH_LONG).show()
+                        }
+                    })
             }
         }
 
@@ -198,6 +208,24 @@ fun AppNavHost(
                 TrainingScreen(recipeId = recipeId)
             }
         }
+        composable(Destination.EmployeeManagementScreen.route) {
+            SubScreen( title = "Сотрудники", onBack = {navController.popBackStack()}) {
+                val empVm: EmployeeManagementViewModel = viewModel(
+                    factory = EmployeeManagementViewModelFactory(
+                        employeeDao = database.returnEmployeeDao(),
+                        auditApi = employeeDependencies.auditApi
+                    )
+                )
+                val managerId = employeeDependencies.sessionManager.currentId()
+
+                EmployeeManagementScreen(
+                    viewModel = empVm,
+                    currentManagerId = managerId
+                )
+            }
+
+
+    }
     }
 }
 

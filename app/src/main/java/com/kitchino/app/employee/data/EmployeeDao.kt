@@ -1,6 +1,7 @@
 package com.kitchino.app.employee.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 
@@ -22,5 +23,8 @@ interface EmployeeDao {
 
     @Query("UPDATE employees SET pinHash = :hash WHERE id = :id")
     suspend fun updatePin(id: Long, hash: String)
+
+    @Delete
+    suspend fun deleteEmployee(employee: EmployeeEntity)
 
 }

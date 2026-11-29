@@ -1,5 +1,7 @@
 package com.kitchino.app.employee.ui.audit
 
+import android.net.LocalSocket
+import android.net.LocalSocketAddress
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -15,6 +17,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.PrintWriter
+import android.content.Context
+import java.io.File
+import java.io.IOException
 
 data class AuditUiState(
     val logs: List<AuditLogEntity> = emptyList(),
@@ -54,6 +60,49 @@ class AuditViewModel(
             )
         }
     }
+
+    fun sendToProcess(message: String) {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                val socket = LocalSocket()
+                socket.connect(LocalSocketAddress("audit_channel"))
+                val writer = PrintWriter(socket.outputStream, true)
+
+                writer.println(message)
+                writer.close()
+                socket.close()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+    fun exportAuditToFile(context: Context, simulateError: Boolean, onResult: (String) -> Unit) {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val logs = auditLogDao.getAllLogs()
+
+            val directory = if (simulateError) File("/invalid_path_dir") else context.filesDir
+            val file = File(directory, "audit_export.txt")
+
+            try {
+
+                file.bufferedWriter().use { writer ->
+                    for (log in logs) {
+                        writer.write("ID: ${log.id}, Действие: ${log.action}, Сотрудник: ${log.actorId}\n")
+                    }
+                }
+
+                launch(kotlinx.coroutines.Dispatchers.Main) {
+                    onResult("Успех! Файл сохранен: ${file.name}")
+                }
+            } catch (e: IOException) {
+
+                launch(kotlinx.coroutines.Dispatchers.Main) {
+                    onResult("Ошибка записи: ${e.message}")
+                }
+            }
+        }
+    }
+
 }
 
 class AuditViewModelFactory(
