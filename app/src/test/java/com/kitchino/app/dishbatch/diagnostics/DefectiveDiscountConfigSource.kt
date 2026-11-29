@@ -1,6 +1,5 @@
 package com.kitchino.app.dishbatch.diagnostics
 
-import com.kitchino.app.dishbatch.data.DiscountConfigFileSource
 import com.kitchino.app.dishbatch.domain.DiscountConfig
 import com.kitchino.app.dishbatch.domain.DiscountConfigSource
 import com.kitchino.app.dishbatch.domain.DiscountThresholds
@@ -10,15 +9,13 @@ import java.io.IOException
 import java.io.InputStreamReader
 
 /**
- * Р3 ПР4 МДК.03.02. Изолированная копия участка (DiscountConfigFileSource)
- * с ВНЕСЁННЫМ УЧЕБНЫМ ДЕФЕКТОМ для полного цикла работы с дефектом.
+ * Р3 ПР4 МДК.03.02. Изолированная копия участка (DiscountConfigFileSource).
  *
- * УЧЕБНЫЙ ДЕФЕКТ (не входит в расчёт по Миллсу): поток чтения закрывается
- * только на успешном пути; на ветке «повреждённая строка» происходит ранний
- * выход без close(), и дескриптор файла остаётся незакрытым.
- *
- * В боевой DiscountConfigFileSource дефект не вносится; копия существует
- * только в тестовых исходниках.
+ * История: в эту копию был внесён учебный дефект — ранний выход на ветке
+ * повреждённой строки без закрытия потока (утечка дескриптора, обнаружена
+ * наблюдателем lsof, docs/quality/pz04/defect-issue.md). Дефект исправлен
+ * исправлением первопричины: закрытие потока гарантировано на всех путях
+ * через try/finally; регрессионный тест — DishBatchDefectRegressionTest.
  */
 class DefectiveDiscountConfigSource(private val file: File) : DiscountConfigSource {
 
@@ -59,27 +56,27 @@ class DefectiveDiscountConfigSource(private val file: File) : DiscountConfigSour
     )
 
     private fun read(values: MutableMap<String, Double>): Int? {
-        // УЧЕБНЫЙ ДЕФЕКТ: вместо use{} поток закрывается вручную только на
-        // успешном пути; ранний выход на ветке повреждённой строки оставляет
-        // дескриптор открытым.
+        // Исправление первопричины (дефект «ранний выход без close» закрыт):
+        // закрытие потока гарантировано на всех путях — try/finally.
         val reader = BufferedReader(InputStreamReader(file.inputStream(), Charsets.UTF_8))
-        var index = 0
-        for (raw in reader.lineSequence()) {
-            val line = raw.trim()
-            if (line.isEmpty() || line.startsWith("#")) { index++; continue }
-            val sep = line.indexOf('=')
-            if (sep <= 0) { reader.close(); return index + 1 }
-            val key = line.substring(0, sep).trim()
-            val value = line.substring(sep + 1).trim().toDoubleOrNull()
-            if (key !in setOf("writeoff", "heavy", "light") || value == null) {
-                // УЧЕБНЫЙ ДЕФЕКТ: ранний выход без close() — дескриптор файла
-                // остаётся незакрытым (в оригинале use{} закрывает на всех путях)
-                return index + 1
+        try {
+            var index = 0
+            for (raw in reader.lineSequence()) {
+                val line = raw.trim()
+                if (line.isEmpty() || line.startsWith("#")) { index++; continue }
+                val sep = line.indexOf('=')
+                if (sep <= 0) return index + 1
+                val key = line.substring(0, sep).trim()
+                val value = line.substring(sep + 1).trim().toDoubleOrNull()
+                if (key !in setOf("writeoff", "heavy", "light") || value == null) {
+                    return index + 1
+                }
+                values[key] = value
+                index++
             }
-            values[key] = value
-            index++
+            return if (setOf("writeoff", "heavy", "light").all { it in values }) null else 0
+        } finally {
+            reader.close()
         }
-        reader.close()
-        return if (setOf("writeoff", "heavy", "light").all { it in values }) null else 0
     }
 }
