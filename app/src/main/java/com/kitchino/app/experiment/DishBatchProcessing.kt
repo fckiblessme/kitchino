@@ -5,12 +5,22 @@ import com.kitchino.app.dishbatch.data.Status
 import com.kitchino.app.dishbatch.domain.DiscountDecision
 import com.kitchino.app.dishbatch.domain.DiscountDecisionProvider
 import com.kitchino.app.dishbatch.domain.ExpiryDiscountDecision
+import com.kitchino.app.dishbatch.domain.SalesVelocity
 import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
 import java.util.Random
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
 object DishBatchProcessing {
+    private const val MIN_SHELF_LIFE_HOURS = 4L
+    private const val SHELF_LIFE_HOURS_SPAN = 45
+    private const val MAX_ELAPSED_RATIO = 1.05
+    private const val MAX_QUANTITY = 30
+    private const val MISSING_VELOCITY_PROBABILITY = 0.15
+    private const val MIN_VELOCITY_PER_HOUR = 0.2
+    private const val VELOCITY_PER_HOUR_SPAN = 6.0
+    private const val DISH_ID_RANGE = 50
+    private const val EMPLOYEE_ID_RANGE = 10
 
     data class BatchTask(
         val batch: DishBatchEntity,
@@ -25,19 +35,23 @@ object DishBatchProcessing {
         val random = Random(seed)
         val result = ArrayList<BatchTask>(count)
         for (i in 0 until count) {
-            val lifeHours = 4L + random.nextInt(45)
-            val lifeMillis = lifeHours * 3_600_000L
-            val elapsedRatio = random.nextDouble() * 1.05
+            val lifeHours = MIN_SHELF_LIFE_HOURS + random.nextInt(SHELF_LIFE_HOURS_SPAN)
+            val lifeMillis = lifeHours * SalesVelocity.MILLISECONDS_PER_HOUR.toLong()
+            val elapsedRatio = random.nextDouble() * MAX_ELAPSED_RATIO
             val madeAt = nowMillis - (lifeMillis * elapsedRatio).toLong()
             val expiresAt = madeAt + lifeMillis
-            val quantity = 1 + random.nextInt(30)
-            val velocity = if (random.nextDouble() < 0.15) null else 0.2 + random.nextDouble() * 6.0
+            val quantity = 1 + random.nextInt(MAX_QUANTITY)
+            val velocity = if (random.nextDouble() < MISSING_VELOCITY_PROBABILITY) {
+                null
+            } else {
+                MIN_VELOCITY_PER_HOUR + random.nextDouble() * VELOCITY_PER_HOUR_SPAN
+            }
             result.add(
                 BatchTask(
                     batch = DishBatchEntity(
                         idDishBatch = (i + 1).toLong(),
-                        idDish = (1 + random.nextInt(50)).toLong(),
-                        idEmployee = (1 + random.nextInt(10)).toLong(),
+                        idDish = (1 + random.nextInt(DISH_ID_RANGE)).toLong(),
+                        idEmployee = (1 + random.nextInt(EMPLOYEE_ID_RANGE)).toLong(),
                         quantity = quantity,
                         madeAt = madeAt,
                         expiresAt = expiresAt,

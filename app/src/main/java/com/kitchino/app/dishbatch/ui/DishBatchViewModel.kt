@@ -28,6 +28,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5_000L
+
 data class BatchUI (
     val dishBatchEntity: DishBatchEntity,
     val discountDecision: DiscountDecision,
@@ -78,7 +80,7 @@ class DishBatchViewModel(
                 )
             }
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS), emptyList())
 
     fun applyDecision(item: BatchUI) = viewModelScope.launch {
         val empId = employeeApi.getCurrentEmployeeId()

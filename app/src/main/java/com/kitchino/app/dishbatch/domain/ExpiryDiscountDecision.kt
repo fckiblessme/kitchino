@@ -27,12 +27,12 @@ class ExpiryDiscountDecision(
                 )
             partOfRemainingTime < thresholds.heavy ->
                 DiscountDecision(
-                    DecisionType.DISCOUNT, 50.0,
+                    DecisionType.DISCOUNT, DiscountPercent.HEAVY,
                     "Менее ${thresholds.heavyPercentText()}% от срока жизни блюда"
                 )
             partOfRemainingTime < thresholds.light ->
                 DiscountDecision(
-                    DecisionType.DISCOUNT, 20.0,
+                    DecisionType.DISCOUNT, DiscountPercent.LIGHT,
                     "Менее ${thresholds.lightPercentText()}% от срока жизни блюда"
                 )
             else ->

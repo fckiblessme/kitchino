@@ -38,13 +38,17 @@ object DaySimulation {
 
     // Решения пересчитываются раз в 15 минут
     private const val STEP_MILLIS = 15 * 60_000L
+    private const val PERCENT_DIVISOR = 100.0
+    private const val LIGHT_DISCOUNT_BOOST = 1.5
+    private const val HEAVY_DISCOUNT_BOOST = 2.5
+    private const val NO_DISCOUNT_BOOST = 1.0
 
     // Насколько скидка ускоряет продажи. Коэффициенты условные: в реальном
     // ресторане их измеряют, для модели важно что boost > 1 и растёт с процентом
     private fun rateBoost(discountPercent: Double?): Double = when (discountPercent) {
-        20.0 -> 1.5
-        50.0 -> 2.5
-        else -> 1.0
+        DiscountPercent.LIGHT -> LIGHT_DISCOUNT_BOOST
+        DiscountPercent.HEAVY -> HEAVY_DISCOUNT_BOOST
+        else -> NO_DISCOUNT_BOOST
     }
 
     fun runNaiveDay(dishes: List<SimDish>): DayResult =
@@ -99,7 +103,7 @@ object DaySimulation {
                 when (decision.decisionType) {
                     DecisionType.DISCOUNT -> {
                         rate *= rateBoost(decision.discountPercent)
-                        priceNow *= 1.0 - decision.discountPercent!! / 100.0
+                        priceNow *= 1.0 - decision.discountPercent!! / PERCENT_DIVISOR
                     }
                     // Партия снята с продажи, остаток идёт в списание
                     DecisionType.WRITE_OFF -> break
@@ -108,7 +112,7 @@ object DaySimulation {
             }
 
             // Продажи за шаг
-            carry += rate * STEP_MILLIS / 3_600_000.0
+            carry += rate * STEP_MILLIS / SalesVelocity.MILLISECONDS_PER_HOUR
             val whole = carry.toInt()
             if (whole > 0) {
                 carry -= whole
