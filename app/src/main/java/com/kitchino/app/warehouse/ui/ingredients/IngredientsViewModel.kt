@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
 
 data class IngredientsUiState(
     val isLoading: Boolean = true,
@@ -82,7 +83,7 @@ class IngredientsViewModel(
                     initialVolume = amount,
                     remainingVolume = amount,
                     receivedAt = now,
-                    expirationDate = now + expirationDays * 24L * 60 * 60 * 1000,
+                    expirationDate = now + TimeUnit.DAYS.toMillis(expirationDays.toLong()),
                     supplyPricePerUnit = pricePerUnit.coerceAtLeast(0.0)
                 )
                 repository.insertBatch(batch)
