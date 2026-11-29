@@ -1,0 +1,15 @@
+complexity:
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 15
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+
+style:
+  MagicNumber:
+    active: true
+    ignoreNumbers: ['-1', '0', '0.0', '1', '2']
+  UnusedPrivateMember:
+    active: true

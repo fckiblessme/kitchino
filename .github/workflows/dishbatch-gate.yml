@@ -1,0 +1,45 @@
+name: DishBatch quality gate
+
+on:
+  push:
+    branches: [main, dishbatch]
+  pull_request:
+    branches: [main, dishbatch]
+
+jobs:
+  tests:
+    name: Unit tests (dishbatch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run dishbatch unit tests
+        run: ./gradlew testDebugUnitTest --tests "com.kitchino.app.dishbatch.domain.*" --tests "com.kitchino.app.dishbatch.data.*"
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dishbatch-unit-tests
+          path: app/build/reports/tests/testDebugUnitTest
+
+  detekt:
+    name: detekt gate (dishbatch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Run detekt gate
+        run: ./tools/detekt/dishbatch.sh gate detekt-gate.txt
+      - name: Upload detekt report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dishbatch-detekt-gate
+          path: detekt-gate.txt
