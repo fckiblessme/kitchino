@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
+private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5000L
+
 data class RecipeIngredientDisplay(
     val name: String,
     val amountPerUnit: Double,
@@ -103,7 +105,7 @@ class RecipesViewModel(
         )
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
+        started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
         initialValue = RecipesUiState()
     )
 
