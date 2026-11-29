@@ -25,7 +25,7 @@ class ConsumptionReportWriter(
                 }
             }
             ReportWriteResult.Ok(file.absolutePath)
-        } catch (e: IOException) {
+        } catch (e: Exception) {
             file.delete()
             ReportWriteResult.Error("Ошибка записи отчета: ${e.message}")
         }
