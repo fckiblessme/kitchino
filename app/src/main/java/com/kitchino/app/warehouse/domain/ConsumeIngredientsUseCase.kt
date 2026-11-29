@@ -12,6 +12,7 @@ import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import kotlin.collections.isNotEmpty
 import android.util.Log
 import com.kitchino.app.BuildConfig
+import java.util.concurrent.TimeUnit
 
 class ConsumeIngredientsUseCase(
     private val database: AppDatabase,
@@ -20,7 +21,7 @@ class ConsumeIngredientsUseCase(
 ) {
 
     // Срок жизни приготовленного блюда (2 часа) — вынесен в константу, чтобы легко менять
-    private val dishShelfLifeMs: Long = 2 * 60 * 60 * 1000L
+    private val dishShelfLifeMs: Long = TimeUnit.HOURS.toMillis(2L)
 
     suspend fun execute(recipeId: Long, batchSize: Int): ConsumeResult {
         // Проверка количества порций

@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
+
+private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5000L
 
 data class IngredientsUiState(
     val isLoading: Boolean = true,
@@ -47,7 +50,7 @@ class IngredientsViewModel(
         )
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
+        started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
         initialValue = IngredientsUiState()
     )
 
@@ -82,14 +85,14 @@ class IngredientsViewModel(
                     initialVolume = amount,
                     remainingVolume = amount,
                     receivedAt = now,
-                    expirationDate = now + expirationDays * 24L * 60 * 60 * 1000,
+                    expirationDate = now + TimeUnit.DAYS.toMillis(expirationDays.toLong()),
                     supplyPricePerUnit = pricePerUnit.coerceAtLeast(0.0)
                 )
                 repository.insertBatch(batch)
                 _refreshTrigger.value = _refreshTrigger.value + 1
                 _supplyState.value = SupplyState(isSupplying = false)
                 onComplete(true, null)
-            } catch (e: Exception) {
+            } catch (e: android.database.SQLException) {
                 _supplyState.value = SupplyState(isSupplying = false, error = e.message)
                 onComplete(false, e.message ?: "Ошибка пополнения")
             }

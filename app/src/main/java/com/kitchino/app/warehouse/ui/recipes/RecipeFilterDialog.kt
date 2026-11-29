@@ -103,7 +103,6 @@ fun RecipeFilterDialog(
                     CategoryHeader(
                         title = "Мясо",
                         categoryName = "Мясо",
-                        subcategories = meat,
                         ingredientCategories = ingredientCategories,
                         onCategoryChange = { ingredientCategories = it },
                         onSubcategoryChange = { ingredientSubcategories = it }
@@ -132,7 +131,6 @@ fun RecipeFilterDialog(
                     CategoryHeader(
                         title = "Морепродукты",
                         categoryName = "Морепродукты",
-                        subcategories = seafood,
                         ingredientCategories = ingredientCategories,
                         onCategoryChange = { ingredientCategories = it },
                         onSubcategoryChange = { ingredientSubcategories = it }
@@ -161,7 +159,6 @@ fun RecipeFilterDialog(
                     CategoryHeader(
                         title = "Растительные продукты",
                         categoryName = "Растительные продукты",
-                        subcategories = plants,
                         ingredientCategories = ingredientCategories,
                         onCategoryChange = { ingredientCategories = it },
                         onSubcategoryChange = { ingredientSubcategories = it }
@@ -190,7 +187,6 @@ fun RecipeFilterDialog(
                     CategoryHeader(
                         title = "Прочее",
                         categoryName = "Прочее",
-                        subcategories = other,
                         ingredientCategories = ingredientCategories,
                         onCategoryChange = { ingredientCategories = it },
                         onSubcategoryChange = { ingredientSubcategories = it }
@@ -246,7 +242,6 @@ fun RecipeFilterDialog(
 private fun CategoryHeader(
     title: String,
     categoryName: String,
-    subcategories: List<String>,
     ingredientCategories: Set<String>,
     onCategoryChange: (Set<String>) -> Unit,
     onSubcategoryChange: (Set<String>) -> Unit
