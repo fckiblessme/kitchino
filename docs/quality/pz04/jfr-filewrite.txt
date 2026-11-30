@@ -1,0 +1,4368 @@
+﻿jdk.FileWrite {
+  startTime = 00:36:55.757
+  duration = 0,129 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit15930078698582019542\reports\consumption_report_1795988215745.csv"
+  bytesWritten = 63 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:55.809
+  duration = 0,139 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit462884140547812415\reports\consumption_report_1795988215807.csv"
+  bytesWritten = 8 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.067
+  duration = 0,103 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit1164970654784556561\diag-inputs\consumption_report_1795988216066.csv"
+  bytesWritten = 69 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.068
+  duration = 0,0630 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit1164970654784556561\diag-inputs\consumption_report_1795988216067.csv"
+  bytesWritten = 57 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.070
+  duration = 0,0830 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit1164970654784556561\diag-inputs\consumption_report_1795988216068.csv"
+  bytesWritten = 56 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.078
+  duration = 0,0674 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216078.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.079
+  duration = 0,0459 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216078.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.079
+  duration = 0,0623 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216079.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.080
+  duration = 0,0763 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216080.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.081
+  duration = 0,0374 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216080.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.081
+  duration = 0,0540 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216081.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.082
+  duration = 0,0383 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216081.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.082
+  duration = 0,0592 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216082.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.083
+  duration = 0,0396 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216082.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.083
+  duration = 0,0740 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216083.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.084
+  duration = 0,0397 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216083.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.084
+  duration = 0,0587 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216084.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.085
+  duration = 0,0832 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216084.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.087
+  duration = 0,160 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216086.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.088
+  duration = 0,127 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216087.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.089
+  duration = 0,107 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216088.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.090
+  duration = 0,108 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216089.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.091
+  duration = 0,0774 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216090.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.092
+  duration = 0,0920 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216091.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.092
+  duration = 0,0545 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216092.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.093
+  duration = 0,0408 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216092.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.094
+  duration = 0,0839 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216093.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.094
+  duration = 0,0679 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216094.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.095
+  duration = 0,108 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216095.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.096
+  duration = 0,0451 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216095.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.096
+  duration = 0,0669 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216096.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.097
+  duration = 0,0794 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216097.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.098
+  duration = 0,0468 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216097.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.098
+  duration = 0,0456 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216097.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.099
+  duration = 0,0696 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216099.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.099
+  duration = 0,0421 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216099.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.100
+  duration = 0,0785 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216100.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.101
+  duration = 0,0719 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216101.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.101
+  duration = 0,0778 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216101.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.102
+  duration = 0,0989 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216102.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.103
+  duration = 0,0447 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216102.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.103
+  duration = 0,0823 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216103.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.104
+  duration = 0,0471 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216103.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.105
+  duration = 0,0634 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216104.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.105
+  duration = 0,0542 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216105.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.106
+  duration = 0,0359 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216105.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.107
+  duration = 0,0780 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216106.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.107
+  duration = 0,0808 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216107.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.109
+  duration = 0,136 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216107.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.110
+  duration = 0,120 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216109.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.111
+  duration = 0,111 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216110.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.112
+  duration = 0,100 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216111.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.113
+  duration = 0,0683 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216112.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.114
+  duration = 0,0718 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216113.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.115
+  duration = 0,0664 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216114.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.115
+  duration = 0,0470 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216114.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.116
+  duration = 0,0888 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216115.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.117
+  duration = 0,114 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216116.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.118
+  duration = 0,124 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216117.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.118
+  duration = 0,0776 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216118.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.119
+  duration = 0,0638 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216118.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.120
+  duration = 0,0809 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216119.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.121
+  duration = 0,0772 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216120.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.122
+  duration = 0,0646 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216121.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.123
+  duration = 0,0797 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216122.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.123
+  duration = 0,0735 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216123.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.124
+  duration = 0,0464 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216123.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.125
+  duration = 0,0770 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216124.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.125
+  duration = 0,0979 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216125.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.126
+  duration = 0,0479 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216125.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.127
+  duration = 0,101 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216126.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.128
+  duration = 0,0936 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216127.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.129
+  duration = 0,110 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216128.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.130
+  duration = 0,0712 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216129.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.130
+  duration = 0,0578 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216130.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.131
+  duration = 0,0385 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216130.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.132
+  duration = 0,0862 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216131.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.132
+  duration = 0,0512 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216131.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.133
+  duration = 0,144 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216132.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.134
+  duration = 0,0892 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216133.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.135
+  duration = 0,0857 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216135.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.136
+  duration = 0,0583 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216135.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.137
+  duration = 0,104 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216136.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.138
+  duration = 0,104 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216137.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.139
+  duration = 0,118 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216138.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.140
+  duration = 0,0646 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216139.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.140
+  duration = 0,0532 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216140.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.141
+  duration = 0,0650 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216141.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.141
+  duration = 0,0732 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216141.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.142
+  duration = 0,0780 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216142.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.143
+  duration = 0,126 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216143.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.144
+  duration = 0,110 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216144.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.145
+  duration = 0,141 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216145.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.147
+  duration = 0,113 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216146.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.148
+  duration = 0,0742 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216147.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.149
+  duration = 0,135 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216148.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.150
+  duration = 0,157 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216150.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.152
+  duration = 0,133 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216151.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.153
+  duration = 0,159 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216153.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.155
+  duration = 0,120 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216154.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.156
+  duration = 0,0863 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216156.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.157
+  duration = 0,0752 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216157.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.157
+  duration = 0,0554 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216157.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.158
+  duration = 0,0558 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216158.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.158
+  duration = 0,0524 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216158.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.159
+  duration = 0,0799 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216159.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.160
+  duration = 0,0623 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216160.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.160
+  duration = 0,0412 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216160.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.161
+  duration = 0,146 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216161.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.162
+  duration = 0,120 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216162.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.163
+  duration = 0,109 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216163.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.164
+  duration = 0,148 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216164.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.166
+  duration = 0,124 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216165.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.167
+  duration = 0,0925 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216167.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.168
+  duration = 0,0961 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216168.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.169
+  duration = 0,122 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216169.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.171
+  duration = 0,118 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216170.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.172
+  duration = 0,0912 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216172.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.173
+  duration = 0,154 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216173.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.174
+  duration = 0,121 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216174.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.176
+  duration = 0,123 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216175.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.177
+  duration = 0,0801 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216177.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.177
+  duration = 0,0658 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216177.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.178
+  duration = 0,0598 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216178.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.179
+  duration = 0,0669 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216179.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.179
+  duration = 0,0410 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216179.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.180
+  duration = 0,0651 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216180.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.181
+  duration = 0,102 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216181.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.181
+  duration = 0,0719 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216181.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.182
+  duration = 0,0940 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216182.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.183
+  duration = 0,105 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216183.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.184
+  duration = 0,0695 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216184.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.185
+  duration = 0,0618 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216185.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.185
+  duration = 0,0406 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216185.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.186
+  duration = 0,0639 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216186.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.186
+  duration = 0,0550 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216186.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.187
+  duration = 0,0566 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216187.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.187
+  duration = 0,0552 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216188.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.188
+  duration = 0,0674 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216188.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.188
+  duration = 0,0591 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216189.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.189
+  duration = 0,0644 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216189.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.190
+  duration = 0,0936 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216190.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.191
+  duration = 0,0804 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216191.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.192
+  duration = 0,0719 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216192.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.193
+  duration = 0,0614 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216193.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.193
+  duration = 0,0407 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216193.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.194
+  duration = 0,0696 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216194.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.195
+  duration = 0,0751 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216195.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.196
+  duration = 0,0948 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216196.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.196
+  duration = 0,113 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216196.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.198
+  duration = 0,108 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216197.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.199
+  duration = 0,130 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216199.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.200
+  duration = 0,125 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216200.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.201
+  duration = 0,138 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216201.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.203
+  duration = 0,127 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216202.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.204
+  duration = 0,144 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216203.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.205
+  duration = 0,115 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216204.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.207
+  duration = 0,0770 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216206.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.207
+  duration = 0,0918 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216207.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.208
+  duration = 0,0607 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216208.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.209
+  duration = 0,0513 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216208.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.210
+  duration = 0,0767 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216209.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.210
+  duration = 0,0615 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216210.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.211
+  duration = 0,104 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216210.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.212
+  duration = 0,156 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216211.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.213
+  duration = 0,0581 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216212.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.213
+  duration = 0,114 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216213.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.214
+  duration = 0,0719 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216214.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.215
+  duration = 0,0870 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216214.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.215
+  duration = 0,0594 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216215.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.216
+  duration = 0,0392 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216215.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.217
+  duration = 0,0729 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216216.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.217
+  duration = 0,132 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216217.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.219
+  duration = 0,123 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216218.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.220
+  duration = 0,112 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216219.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.221
+  duration = 0,0942 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216220.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.222
+  duration = 0,0699 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216221.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.222
+  duration = 0,0887 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216222.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.223
+  duration = 0,163 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216223.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.225
+  duration = 0,113 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216224.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.226
+  duration = 0,106 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216225.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.227
+  duration = 0,0938 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216226.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.228
+  duration = 0,119 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216227.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.229
+  duration = 0,0864 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216228.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.230
+  duration = 0,0587 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216229.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.231
+  duration = 0,106 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216230.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.232
+  duration = 0,110 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216231.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.233
+  duration = 0,102 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216232.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.234
+  duration = 0,161 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216233.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.235
+  duration = 0,0723 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216235.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.236
+  duration = 0,0566 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216236.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.237
+  duration = 0,0376 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216236.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.237
+  duration = 0,0728 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216237.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.238
+  duration = 0,0446 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216237.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.239
+  duration = 0,0886 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216239.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.240
+  duration = 0,0534 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216239.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.240
+  duration = 0,112 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216240.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.242
+  duration = 0,0755 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216241.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.242
+  duration = 0,103 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216242.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.243
+  duration = 0,0643 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216243.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.244
+  duration = 0,0485 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216243.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.244
+  duration = 0,0661 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216244.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.245
+  duration = 0,0794 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216245.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.246
+  duration = 0,0575 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216246.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.246
+  duration = 0,0443 ms
+  path = "C:\Users\darya\AppData\Local\Temp\junit17344428799197515467\diag-series\consumption_report_1795988216246.csv"
+  bytesWritten = 58 bytes
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    sun.nio.cs.StreamEncoder.writeBytes() line: 234
+    sun.nio.cs.StreamEncoder.implClose() line: 340
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.293
+  duration = 0,0492 ms
+  path = "D:\MDK0103\kitchino\docs\quality\pz04\diagnostics-observations.txt"
+  bytesWritten = 2,2 kB
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[]) line: 83
+    kotlin.io.FilesKt__FileReadWriteKt.writeTextImpl(OutputStream, String, Charset) line: 156
+    kotlin.io.FilesKt__FileReadWriteKt.writeText(File, String, Charset) line: 141
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.338
+  duration = 0,111 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.writeHeader() line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.338
+  duration = 0,0204 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 2 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeChar(int) line: 190
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.writeHeader() line: 75
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.338
+  duration = 0,00650 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 2 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeChar(int) line: 190
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.writeHeader() line: 76
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,0276 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitSessionInfo(SessionInfo) line: 91
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00790 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 18 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00600 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitSessionInfo(SessionInfo) line: 93
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,0101 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitSessionInfo(SessionInfo) line: 94
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,0101 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00620 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00640 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 55 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00560 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 24 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00560 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00510 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 68 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00590 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 45 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 99 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 43 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,0150 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 30 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00600 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00580 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.339
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00610 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 59 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00560 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00560 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00570 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 76 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00550 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 32 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00560 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 51
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00610 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00570 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00530 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00520 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 0,00540 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.340
+  duration = 3,81 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,0286 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00320 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00210 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00200 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00350 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00190 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00180 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00180 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00180 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00190 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00270 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00230 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00200 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00190 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00210 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 74
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00190 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00200 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00430 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.344
+  duration = 0,00310 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 65 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.345
+  duration = 0,00230 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 49
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.345
+  duration = 0,00360 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeBooleanArray(boolean[]) line: 80
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.345
+  duration = 0,00260 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 103
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.345
+  duration = 0,00280 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 8 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.writeLong(long) line: 230
+    org.jacoco.agent.rt.internal_29a6edd.core.data.ExecutionDataWriter.visitClassExecution(ExecutionData) line: 104
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.345
+  duration = 0,00470 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 41 bytes
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(byte[], int, int) line: 105
+    java.io.DataOutputStream.write(byte[], int, int) line: 112
+    java.io.DataOutputStream.writeUTF(String, DataOutput) line: 404
+    ...
+  ]
+}
+
+jdk.FileWrite {
+  startTime = 00:36:56.345
+  duration = 0,00460 ms
+  path = "D:\MDK0103\kitchino\app\build\outputs\unit_test_code_coverage\debugUnitTest\testDebugUnitTest.exec"
+  bytesWritten = 1 byte
+  eventThread = "Thread-0" (javaThreadId = 14)
+  stackTrace = [
+    java.io.FileOutputStream.write(int) line: 61
+    java.io.DataOutputStream.writeByte(int) line: 158
+    org.jacoco.agent.rt.internal_29a6edd.core.internal.data.CompactDataOutput.writeVarInt(int) line: 51
+    ...
+  ]
+}
+
