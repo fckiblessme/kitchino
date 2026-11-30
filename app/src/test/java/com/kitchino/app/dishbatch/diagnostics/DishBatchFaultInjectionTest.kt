@@ -26,8 +26,13 @@ class DishBatchFaultInjectionTest {
         if (primary.parentFile?.isDirectory == true) primary else fallback
     }
 
-    private val validContent = "writeoff=0.05\nheavy=0.20\nlight=0.50\n"
-    private val outOfRangeContent = "writeoff=0.9\nheavy=0.4\nlight=0.2\n" // нарушен порядок и диапазон
+    private val validContent = "writeoff=0.10\nheavy=0.30\nlight=0.60\n"
+    private val expectedFromFile = DiscountThresholds(0.10, 0.30, 0.60)
+
+    private fun filesUnchanged(dir: File, file: File, expected: String): Boolean =
+        file.isFile && file.readText() == expected &&
+            dir.listFiles()?.map { it.name }?.toSet() == setOf(file.name)
+    private val outOfRangeContent = "writeoff=1.1\nheavy=0.4\nlight=0.2\n" // нарушен порядок и диапазон
     private val delayMs = 150L
     private val delayCycles = 10
 
@@ -48,12 +53,14 @@ class DishBatchFaultInjectionTest {
             if (line.startsWith("f")) lastFd = line
             if (line.startsWith("n") && line.contains(dir.absolutePath) && lastFd.isNotEmpty()) count++
         }
-        process.waitFor()
+        check(process.waitFor() == 0) { "lsof завершился с ошибкой: измерение дескрипторов недостоверно" }
+        check(lastFd.isNotEmpty()) { "lsof не вернул дескрипторы процесса: измерение недостоверно" }
         return count
     }
 
     @Test
     fun faultInjection_reactionsMatchRequirements() {
+        reportDir.mkdirs()
         val report = StringBuilder()
         report.appendLine("Р2. Внесение отказов и проверка устойчивости участка dishbatch/decision")
         report.appendLine("=".repeat(104))
@@ -83,6 +90,8 @@ class DishBatchFaultInjectionTest {
                 "К1 + К4: пороги по умолчанию, сообщение, дескрипторы закрыты"
             )
             val config = ResourceFaults.fileReplacedByDirectory(source, file)
+            val preserved = filesUnchanged(dir, file, validContent)
+            row.actual.append("файл восстановлен механизмом отказа, лишних артефактов нет = $preserved; ")
             row.actual.append("пороги по умолчанию = ${config.thresholds == DiscountThresholds.DEFAULT}")
             row.actual.append("; сообщение: \"${config.warning}\"")
             System.gc()
@@ -91,6 +100,7 @@ class DishBatchFaultInjectionTest {
             row.actual.append("; дескрипторов после: $fds")
             row.pass = config.thresholds == DiscountThresholds.DEFAULT &&
                 config.warning != null && config.appliedFromFile.not() && fds == 0
+            row.pass = row.pass && preserved
             rows += row
         }
 
@@ -104,6 +114,8 @@ class DishBatchFaultInjectionTest {
                 "К2 + К4: пороги по умолчанию, сообщение, дескрипторы закрыты"
             )
             val config = source.load()
+            val preserved = filesUnchanged(dir, file, outOfRangeContent)
+            row.actual.append("файл не изменён, лишних артефактов нет = $preserved; ")
             row.actual.append("пороги по умолчанию = ${config.thresholds == DiscountThresholds.DEFAULT}")
             row.actual.append("; сообщение: \"${config.warning}\"")
             System.gc()
@@ -112,6 +124,7 @@ class DishBatchFaultInjectionTest {
             row.actual.append("; дескрипторов после: $fds")
             row.pass = config.thresholds == DiscountThresholds.DEFAULT &&
                 config.warning != null && config.appliedFromFile.not() && fds == 0
+            row.pass = row.pass && preserved
             rows += row
         }
 
@@ -129,7 +142,7 @@ class DishBatchFaultInjectionTest {
             var allCorrect = true
             repeat(delayCycles) {
                 val config = source.load()
-                if (config.thresholds != DiscountThresholds.DEFAULT && !config.appliedFromFile) allCorrect = false
+                if (config.thresholds != expectedFromFile || !config.appliedFromFile || config.warning != null) allCorrect = false
             }
             val threadsAfter = Thread.getAllStackTraces().size
             System.gc()
@@ -137,7 +150,9 @@ class DishBatchFaultInjectionTest {
             val fds = openFdsTo(dir)
             row.actual.append("результаты корректны (из файла) = $allCorrect")
             row.actual.append("; потоки $threadsBefore -> $threadsAfter; дескрипторов после: $fds")
-            row.pass = allCorrect && threadsBefore == threadsAfter && fds == 0
+            val preserved = filesUnchanged(dir, file, validContent)
+            row.actual.append("; файл не изменён, лишних артефактов нет = $preserved")
+            row.pass = allCorrect && threadsBefore == threadsAfter && fds == 0 && preserved
             rows += row
         }
 

@@ -45,8 +45,9 @@ class DishBatchDiagnosticsTest {
         val process = ProcessBuilder("lsof", "-p", pid.toString(), "-a", "-Fn")
             .redirectErrorStream(true)
             .start()
-        val lines = BufferedReader(InputStreamReader(process.inputStream)).readLines()
-        process.waitFor()
+        val lines = BufferedReader(InputStreamReader(process.inputStream)).use { it.readLines() }
+        check(process.waitFor() == 0) { "lsof завершился с ошибкой: измерение дескрипторов недостоверно" }
+        check(lines.any { it.startsWith("f") }) { "lsof не вернул дескрипторы процесса: измерение недостоверно" }
         return lines
     }
 
@@ -91,6 +92,19 @@ class DishBatchDiagnosticsTest {
         val fdBefore = fdCountFor(dir.absolutePath, rawBefore)
         val threadsBefore = threadCount()
         val heapBefore = heapUsedAfterGc()
+
+        // Набор ПР2 и последующие проверки domain/data исполняются в том же
+        // процессе между замерами, а не только соседней задачей Gradle.
+        val checkedClasses = listOf(
+            com.kitchino.app.dishbatch.domain.DiscountDecisionEngineTest::class.java,
+            com.kitchino.app.dishbatch.domain.DiscountDecisionVelocityTest::class.java,
+            com.kitchino.app.dishbatch.domain.HysteresisDiscountDecisionTest::class.java,
+            com.kitchino.app.dishbatch.domain.SalesVelocityTest::class.java,
+            com.kitchino.app.dishbatch.domain.DaySimulationTest::class.java,
+            com.kitchino.app.dishbatch.domain.DiscountThresholdsTest::class.java,
+            com.kitchino.app.dishbatch.data.DiscountConfigFileSourceTest::class.java
+        )
+        val checkedResult = org.junit.runner.JUnitCore.runClasses(*checkedClasses.toTypedArray())
 
         // ---- стимул: успешный путь и все ветки ошибок CR-001 ----
         val sources = ArrayList<Pair<String, DiscountConfigFileSource>>()
@@ -150,6 +164,9 @@ class DishBatchDiagnosticsTest {
             appendLine("Отчёт средства: lsof-before.txt, lsof-after.txt (сырые снимки дескрипторов)")
             appendLine()
             appendLine("Стимул и число повторений:")
+            appendLine("  JUnit внутри интервала наблюдения: ${checkedResult.runCount} тестов, ошибок ${checkedResult.failureCount}, пропущено ${checkedResult.ignoreCount}")
+            checkedClasses.forEach { appendLine("    ${it.name}") }
+            checkedResult.failures.forEach { appendLine("    FAIL: $it") }
             appendLine("  успешный путь (чтение валидного файла): $validCycles повторений")
             appendLine("  ветка «файл отсутствует»: $errorCycles")
             appendLine("  ветка «файл повреждён»: $errorCycles")
@@ -175,7 +192,7 @@ class DishBatchDiagnosticsTest {
             appendLine("  2) ресурс: потоки — изменение за серию: ${threadsAfter - threadsBefore} — статус: не обнаружено на проверенных путях")
             appendLine("  3) память: изменение кучи после GC, МБ — %.2f — статус: не обнаружено (значение ориентировочное)".format(Locale.ROOT, (heapAfter - heapBefore) / 1e6))
             appendLine()
-            appendLine("Проверенные классы: утечки дескрипторов файлов, незакрытые потоки чтения, рост числа потоков, удержание объектов конфигурации.")
+            appendLine("Проверенные классы: удержание дескрипторов файлов каталога стимула, рост числа потоков. Куча измерена ориентировочно, удержание отдельных объектов не диагностировалось.")
             appendLine("Непроверенные классы (вне стека JVM-тестов участка): нативная память, неопределённое поведение, гонки уровня памяти (гонки dishbatch проверены отдельно в ПР4 МДК.01.04).")
             appendLine("Ограничение: «нарушений нет» относится только к перечисленным исполненным путям при зафиксированных условиях.")
         }
@@ -183,6 +200,8 @@ class DishBatchDiagnosticsTest {
         println(report)
 
         // ---- жёсткие проверки устойчивости ----
+        org.junit.Assert.assertTrue("Набор domain/data под наблюдателем: ${checkedResult.failures}", checkedResult.wasSuccessful())
+        org.junit.Assert.assertTrue("Набор ПР2 должен действительно исполниться", checkedResult.runCount >= 22)
         junit.framework.TestCase.assertTrue(
             "Ветки ошибок CR-001 должны выдавать сообщение пользователю",
             warnings.getOrDefault("файл повреждён", 0) >= errorCycles &&

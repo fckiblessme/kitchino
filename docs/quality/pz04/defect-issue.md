@@ -1,4 +1,16 @@
-# Запись о дефекте (черновик для трекера проекта)
+# Запись о дефекте (локальный черновик для трекера проекта)
+
+**Локальный идентификатор:** PZ04-DEF-01 (не номер GitHub Issue).
+
+**Статус:** исправление есть в коде; ожидаются публикация с разрешения Вики и независимое ревью. Закрытие дефекта не подтверждено.
+
+| Связь | Состояние |
+|---|---|
+| Issue | Не опубликована; ссылка появится после создания |
+| PR | Не опубликован; описание — [pull-request-draft.md](pull-request-draft.md) |
+| Независимое ревью | Не проведено; инструкция и запись — [review-checklist.md](review-checklist.md) |
+
+Карточка оформляется после выполнения эксперимента по сохранённым материалам. Она не выдаётся за Issue, заведённую до исправления.
 
 **Заголовок:** Утечка дескриптора файла в read() источника конфигурации на ветке повреждённой строки (учебный дефект, ПР4 МДК.03.02)
 
@@ -10,7 +22,9 @@
 2. Выполнить 50 чтений через `DefectiveDiscountConfigSource(file).load()`.
 3. Наблюдателем `lsof -p <pid> -a -Fn` посчитать дескрипторы процесса, указывающие на каталог файла.
 
-Команда: `./gradlew :app:testDebugUnitTest --tests "com.kitchino.app.dishbatch.diagnostics.DishBatchDefectDetectionTest"`
+Историческая версия обнаружения: `f69ce01`, macOS 27.2.1 aarch64, OpenJDK 21.0.11. Историческая команда: `./gradlew :app:testDebugUnitTest --tests "com.kitchino.app.dishbatch.diagnostics.DishBatchDefectDetectionTest"`. В текущей версии этот класс удалён; команда приведена для исторической версии, не для текущей рабочей копии.
+
+Исправление и регрессия: `9b65d06`. Текущая проверка исправления: `python3 docs/quality/pz04/run_checks.py`; наблюдатель lsof 4.91, исходники привязаны SHA-256 в `diagnostics/local-check.json`. Сохранённый FAIL: `diagnostics/dishbatch-defect-regression-before-fix.txt`; текущий PASS: `diagnostics/dishbatch-defect-regression-report.txt`.
 
 ## Фактический результат
 

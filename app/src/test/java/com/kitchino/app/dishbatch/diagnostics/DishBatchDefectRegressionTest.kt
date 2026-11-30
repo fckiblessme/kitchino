@@ -43,12 +43,14 @@ class DishBatchDefectRegressionTest {
                 if (line.startsWith("n") && line.contains(dir.absolutePath) && lastFd.isNotEmpty()) count++
             }
         }
-        process.waitFor()
+        check(process.waitFor() == 0) { "lsof завершился с ошибкой: измерение дескрипторов недостоверно" }
+        check(lastFd.isNotEmpty()) { "lsof не вернул дескрипторы процесса: измерение недостоверно" }
         return count
     }
 
     @Test
     fun regression_noDescriptorLeakOnEarlyReturn() {
+        reportDir.mkdirs()
         val dir = File.createTempFile("reg", "").let { f ->
             f.delete(); File(f.absolutePath + ".dir").apply { mkdirs(); deleteOnExit() }
         }
