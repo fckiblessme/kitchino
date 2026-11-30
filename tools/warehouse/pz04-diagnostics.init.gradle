@@ -1,0 +1,20 @@
+﻿gradle.allprojects { proj ->
+    proj.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+        t.testLogging {
+            showStandardStreams = true
+        }
+
+        if (proj.findProperty("pz04Jfr") == "true") {
+            File jfrDir = new File(proj.rootDir, "docs/quality/pz04")
+            jfrDir.mkdirs()
+            File jfrReport = new File(jfrDir, "warehouse-diagnostics-run.jfr")
+            String options = "filename=${jfrReport.absolutePath},settings=profile,dumponexit=true," +
+                    "jdk.FileWrite#threshold=0 ms,jdk.FileRead#threshold=0 ms,jdk.FileForce#threshold=0 ms," +
+                    "jdk.JavaExceptionThrow#enabled=true,jdk.JavaExceptionThrow#stackTrace=true," +
+                    "jdk.JavaErrorThrow#enabled=true,jdk.JavaErrorThrow#stackTrace=true"
+            t.jvmArgs("-XX:StartFlightRecording=${options}")
+        }
+
+        t.systemProperty("kitchino.faults.enabled", proj.findProperty("pz04Faults") == "true" ? "true" : "false")
+    }
+}

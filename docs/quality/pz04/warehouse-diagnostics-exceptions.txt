@@ -1,0 +1,13 @@
+﻿  thrownClass = java.io.IOException (classLoader = bootstrap)
+  eventThread = "main" (javaThreadId = 1)
+  stackTrace = [
+    java.lang.Throwable.<init>(String) line: 273
+    java.lang.Exception.<init>(String) line: 67
+    java.io.IOException.<init>(String) line: 57
+    com.kitchino.app.warehouse.domain.ConsumptionReportWriterTest$workError_noPartialFileLeft$writer$1$1.write(char[], int, int) line: 58
+    java.io.Writer.write(String, int, int) line: 290
+    ...
+  ]
+}
+
+jdk.JavaExceptionThrow {
