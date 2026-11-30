@@ -17,6 +17,7 @@ class ConsumptionReportWriter(
             return ReportWriteResult.Error("Каталог отчета недоступен: ${reportDir.absolutePath}")
         }
         val file = targetFileFactory("consumption_report_${System.currentTimeMillis()}.csv")
+        var published = false
         return try {
             openWriter(file).use { out ->
                 out.appendLine("ingredient;amount;timestamp")
@@ -24,10 +25,16 @@ class ConsumptionReportWriter(
                     out.appendLine("${r.ingredient};${r.amount};${r.timestamp}")
                 }
             }
+            published = true
             ReportWriteResult.Ok(file.absolutePath)
         } catch (e: IOException) {
-            file.delete()
             ReportWriteResult.Error("Ошибка записи отчета: ${e.message}")
+        } catch (e: SecurityException) {
+            ReportWriteResult.Error("Доступ к каталогу отчета запрещен: ${e.message}")
+        } finally {
+            if (!published) {
+                file.delete()
+            }
         }
     }
 }

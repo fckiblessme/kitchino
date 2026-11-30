@@ -86,4 +86,38 @@ class ConsumptionReportWriterTest {
         assertTrue(result is ReportWriteResult.Error)
         assertEquals(0, dir.listFiles()?.size ?: 0)
     }
+
+    @Test
+    fun workRefusalNotIo_errorWithoutPartialFile() {
+        val dir = tmp.newFolder("refusal")
+        val writer = ConsumptionReportWriter(
+            reportDir = dir,
+            openWriter = { file ->
+                object : java.io.Writer() {
+                    private val delegate = file.bufferedWriter()
+
+                    override fun write(cbuf: CharArray, off: Int, len: Int) {
+                        delegate.write(cbuf, off, minOf(len, 8))
+                        throw SecurityException("нет права записи в каталог отчета")
+                    }
+
+                    override fun flush() {
+                        delegate.flush()
+                    }
+
+                    override fun close() {
+                        delegate.close()
+                    }
+                }
+            }
+        )
+
+        val result = writer.write(listOf(row()))
+
+        assertTrue(
+            "отказ записи, не являющийся IOException, должен возвращать результат Error",
+            result is ReportWriteResult.Error
+        )
+        assertEquals("частичный файл не должен публиковаться", 0, dir.listFiles()?.size ?: 0)
+    }
 }
