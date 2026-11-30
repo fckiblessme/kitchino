@@ -1,4 +1,4 @@
-# Протокол динамической диагностики участка warehouse (Р1)
+﻿# Протокол динамической диагностики участка warehouse (Р1)
 
 Практическая работа №4, МДК.03.02. Автор: Скрыпникова Д.М., группа С326.
 Проект: Kitchino, репозиторий https://github.com/fckiblessme/kitchino.
@@ -9,7 +9,7 @@
 |---|---|
 | Участок | модуль «Склад и рецепты», пакет com.kitchino.app.warehouse |
 | Проверяемый владелец файла отчета | app/src/main/java/com/kitchino/app/warehouse/domain/ConsumptionReportWriter.kt |
-| Версия продукта | ветка warehouse, commit f3c102b |
+| Версия продукта | ветка warehouse, commit f3c102b (версия прогона) |
 | ОС | Windows 11 10.0 |
 | Среда выполнения тестов | JDK 17.0.19 (Temurin) |
 | Сборка | Gradle 9.6.0, Android Gradle Plugin 9.4.0, wrapper в gradle/wrapper/gradle-wrapper.properties |
@@ -30,7 +30,7 @@
 
 Ключ JVM:
 
-    -XX:StartFlightRecording=filename=docs/quality/pz04/pz04-warehouse.jfr,settings=profile,dumponexit=true,
+    -XX:StartFlightRecording=filename=docs/quality/pz04/warehouse-diagnostics-run.jfr,settings=profile,dumponexit=true,
     jdk.FileWrite#threshold=0 ms,jdk.FileRead#threshold=0 ms,jdk.FileForce#threshold=0 ms,
     jdk.JavaExceptionThrow#enabled=true,jdk.JavaExceptionThrow#stackTrace=true,
     jdk.JavaErrorThrow#enabled=true,jdk.JavaErrorThrow#stackTrace=true
@@ -63,18 +63,20 @@ app/build.gradle.kts не изменялся.
 
 | Файл | Содержание |
 |---|---|
-| pz04-warehouse.jfr | запись средства, 1728480 байт |
-| jfr-summary.txt | сводка: перечень событий и их число |
-| jfr-filewrite.txt | события jdk.FileWrite с путями файлов отчета и стеками |
-| jfr-exceptions.txt | выжимка по исключению владельца файла |
-| jfr-filenotfound.txt | события отказа открытия файла со стеками |
-| diagnostics-observations.txt | протокол наблюдений прогона (условия, счетчики ресурсов) |
+| warehouse-diagnostics-run.jfr | запись средства, 1728480 байт |
+| warehouse-diagnostics-summary.txt | сводка: перечень событий и их число |
+| warehouse-diagnostics-filewrite.txt | события jdk.FileWrite с путями файлов отчета и стеками |
+| warehouse-diagnostics-exceptions.txt | выжимка по исключению владельца файла |
+| warehouse-diagnostics-notfound.txt | события отказа открытия файла со стеками |
+| warehouse-diagnostics-observations.txt | протокол наблюдений прогона (условия, счетчики ресурсов) |
 
 Ключевые числа записи: 312 событий jdk.FileWrite, 2436 jdk.FileRead, 1461 jdk.JavaExceptionThrow,
 4 jdk.GCHeapSummary, 8 jdk.ThreadStart, 4 jdk.ThreadEnd, длительность записи 1 с.
 
 Рисунок 1 - строка запуска и итог прогона средства (shot-01-run.png).
-Рисунок 3 - сводка записи средства (shot-03-jfr-summary.png).
+Выгрузки отчета средства приведены в приложении Б к отчету: рисунок Б.1 - сводка записи
+(shot-03-jfr-summary.png), рисунок Б.2 - события записи файлов (shot-04-jfr-filewrite.png),
+рисунок Б.3 - протокол наблюдений (shot-02-protocol.png).
 
 ## 6. Находки и их статус
 

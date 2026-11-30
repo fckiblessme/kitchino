@@ -1,4 +1,4 @@
-package com.kitchino.app.warehouse.pz04
+﻿package com.kitchino.app.warehouse.pz04
 
 import java.io.File
 
@@ -27,10 +27,10 @@ object Protocol {
     fun flush(): File {
         val dir = ProjectPaths.pz04Dir()
         dir.mkdirs()
-        val file = File(dir, "diagnostics-observations.txt")
+        val file = File(dir, "warehouse-diagnostics-observations.txt")
         val header = listOf(
             "Протокол динамической диагностики участка warehouse (ПЗ4 МДК.03.02)",
-            "=================================================================="
+            "=".repeat(66)
         )
         file.writeText("\uFEFF" + (header + lines).joinToString(System.lineSeparator()))
         return file

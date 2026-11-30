@@ -1,4 +1,4 @@
-package com.kitchino.app.warehouse.pz04
+﻿package com.kitchino.app.warehouse.pz04
 
 import java.io.File
 import java.io.IOException
@@ -86,7 +86,7 @@ object FaultProtocol {
     fun flush(): File {
         val dir = ProjectPaths.pz04Dir()
         dir.mkdirs()
-        val file = File(dir, "faults-observations.txt")
+        val file = File(dir, "warehouse-faults-observations.txt")
         val header = listOf(
             "Протокол внесения отказов, участок warehouse (ПЗ4 МДК.03.02)",
             "=".repeat(66)
