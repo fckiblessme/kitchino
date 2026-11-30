@@ -1,4 +1,4 @@
-﻿gradle.allprojects { proj ->
+gradle.allprojects { proj ->
     proj.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
         t.testLogging {
             showStandardStreams = true
