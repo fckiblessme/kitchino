@@ -87,7 +87,7 @@ app/build.gradle.kts не изменялся.
 | Н5 | Отрицательное количество, NaN | результат Ok, значения записаны без проверки | недостаток требования CR-001, не дефект кода |
 | Н6 | Пустой список строк | Error «Нет данных для отчета» | соответствует требованию |
 | Н7 | Исключение владельца файла | в записи одно событие java.io.IOException со стеком ConsumptionReportWriterTest$workError_noPartialFileLeft$writer$1$1.write строка 58 | подтверждено: средство наблюдает ветку отказа записи |
-| Н8 | Служебные исключения каркаса | 1461 событие, из них с классами java.* 879: ClassNotFoundException 584, NoSuchMethodException 124, FileNotFoundException 101, NoSuchMethodError 44, NoSuchFieldException 18, IncompatibleClassChangeError 4, TypeNotPresentException 2, NoSuchAlgorithmException 1, IOException 1 | ложные срабатывания: стеки в java.lang.invoke и загрузке классов, к коду участка не относятся |
+| Н8 | Служебные исключения каркаса | 1359 событий: ClassNotFoundException 584, worker.org.gradle.internal.classloader.ClassNotFoundExceptionNoStackTrace 582, NoSuchMethodException 124, NoSuchMethodError 44, NoSuchFieldException 18, IncompatibleClassChangeError 4, TypeNotPresentException 2, NoSuchAlgorithmException 1 | ложные срабатывания: стеки в java.lang.invoke и загрузчике классов Gradle, к коду участка не относятся. Остальные 102 события относятся к участку: FileNotFoundException 101 (Н3, Н7) и IOException 1 (Н7) |
 | Н9 | Отказ, не являющийся IOException | не наблюдался в этом прогоне | непроверенный класс: ветка перехвата java.io.IOException не покрывает иные исключения, проверяется в ПЗ4 этап 3 |
 
 Кандидаты в дефекты: Н1 (потеря отчета при совпадении имени файла), Н9 (частичный файл и выход
