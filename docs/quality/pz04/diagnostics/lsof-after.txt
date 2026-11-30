@@ -1,51 +1,49 @@
-# lsof -p 41396 -a -Fn   (всего строк: 445)
-p41396
+# lsof -p 17800 -a -Fn   (всего строк: 443)
+p17800
 fcwd
 n/Users/say10onme/kitchino/app
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/bin/java
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java
 ftxt
-n/private/var/folders/q5/fg3pcrks5650sp5k49f84kjr0000gn/T/hsperfdata_say10onme/41396
+n/private/var/folders/q5/fg3pcrks5650sp5k49f84kjr0000gn/T/hsperfdata_say10onme/17800
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libjli.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libjli.dylib
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libjimage.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libjimage.dylib
 ftxt
-n/private/var/db/diagnostics/logd/.plist-cache.Pxz89F2x
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libinstrument.dylib
 ftxt
 n/System/Library/CoreServices/SystemVersion.bundle/English.lproj/SystemVersion.strings
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libinstrument.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libjava.dylib
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libjava.dylib
+n/private/var/db/diagnostics/logd/.plist-cache.Pxz89F2x
+ftxt
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libzip.dylib
+ftxt
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libextnet.dylib
 ftxt
 n/usr/lib/dyld
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libextnet.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libnet.dylib
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libzip.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libnio.dylib
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libnio.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libverify.dylib
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libnet.dylib
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/server/libjvm.dylib
 ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/libverify.dylib
-ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/server/libjvm.dylib
-ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/modules
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/modules
 ftxt
 n/usr/share/icu/icudt78l.dat
-ftxt
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/server/classes.jsa
 f0
 n
 f1
-n->0x8fb87dcc9827548d
+n->0x4b1d8ac1f0a324e2
 f2
-n->0xe3bb1752ed704ee8
+n->0xd0db30707b50ba00
 f3
-n/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home/lib/modules
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/modules
 f4
 n/Users/say10onme/.gradle/caches/9.6.0/workerMain/gradle-worker.jar
 f5
@@ -347,9 +345,9 @@ n/Users/say10onme/kitchino/app/build/tmp/.cache/expanded/zip_27729b840c216bdc69a
 f153
 n
 f154
-n[ctl com.apple.netsrc id 7 unit 85]
+n[ctl com.apple.netsrc id 7 unit 39]
 f155
-n->0x17bdc24625cd9c0f
+n->0x28e344dd28ca34cc
 f156
 n/Users/say10onme/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/gradle-classloaders-9.6.0.jar
 f157
@@ -431,16 +429,16 @@ n/dev/urandom
 f195
 n->(none)
 f196
-nlocalhost:52366->localhost:52365
+nlocalhost:61584->localhost:61583
 f197
 ncount=0, state=0xa
 f198
-n->0xf1136ae59991cc18
+n->0x7d1d9c1cf2cc8c06
 f199
-n->0x9e524e1fb96ddafc
+n->0xaeacaf6e4d847bbb
 f201
-n->0x4b1d8ac1f0a324e2
+n->0xa22a667c42b93114
 f202
-n->0x11808c93a5e88014
+n->0x603efe61dfea8650
 f204
 n
