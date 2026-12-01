@@ -1,5 +1,6 @@
 package com.kitchino.app
 
+import android.os.StrictMode
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -95,6 +96,22 @@ class MainActivity : ComponentActivity() {
 
         val serviceIntent = Intent(this, AuditService::class.java)
         startService(serviceIntent)
+
+        StrictMode.setThreadPolicy(
+            StrictMode.ThreadPolicy.Builder()
+                .detectDiskReads()
+                .detectDiskWrites()
+                .detectNetwork()
+                .penaltyLog()
+                .build()
+        )
+        StrictMode.setVmPolicy(
+            StrictMode.VmPolicy.Builder()
+                .detectLeakedSqlLiteObjects()
+                .detectLeakedClosableObjects()
+                .penaltyLog()
+                .build()
+        )
 
         lifecycleScope.launch {
             val employeeDao = database.returnEmployeeDao()
