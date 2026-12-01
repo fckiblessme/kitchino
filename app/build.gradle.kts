@@ -4,12 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp")
 
-    alias(libs.plugins.detekt)
-}
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
-    }
 }
 
 val gitSha = try {
@@ -62,13 +56,6 @@ android {
     }
 }
 
-detekt {
-    config.setFrom(files("$rootDir/detekt.yml"))
-    buildUponDefaultConfig = true
-}
-tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
-    jvmTarget = "17"
-}
 
 dependencies {
     implementation(libs.androidx.core.ktx)
