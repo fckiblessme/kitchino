@@ -47,8 +47,8 @@ onRegisterClick: () -> Unit){
                 painter = painterResource(R.drawable.logo),
                 contentDescription = "Логотип Кухняо",
                 modifier = Modifier
-                    .padding(top = 180.dp)
-                    .size(160.dp),
+                    .padding(top = 220.dp)
+                    .size(180.dp),
                 contentScale = ContentScale.Fit
             )
             Spacer(modifier = Modifier.height(4.dp))

@@ -128,4 +128,14 @@ class WarehouseRepository(
     suspend fun getFirstConsumptionDay(ingredientId: Long): Long? {
         return consumptionLogDao.getFirstConsumptionDay(ingredientId)
     }
+
+    suspend fun updateRecipePrice(recipeId: Long, priceKopecks: Long){
+        require(priceKopecks > 0) {
+            "Цена должна быть больше нуля"
+        }
+        val updated = recipeDao.updateRecipePrice(recipeId, priceKopecks)
+        check(updated == 1){
+            "Блюдо не найдено"
+        }
+    }
 }

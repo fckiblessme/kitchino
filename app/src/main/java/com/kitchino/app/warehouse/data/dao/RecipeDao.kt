@@ -45,4 +45,7 @@ interface RecipeDao {
     // Удаление рецепта целиком
     @Query("delete from recipe where idRecipe = :recipeId")
     suspend fun deleteRecipe(recipeId: Long)
+
+    @Query("UPDATE recipe SET priceKopecks = :priceKopecks WHERE idRecipe = :recipeId")
+    suspend fun updateRecipePrice(recipeId: Long, priceKopecks: Long): Int
 }

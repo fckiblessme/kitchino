@@ -11,7 +11,8 @@ data class DishBatchEntity (
     val quantity: Int,
     val madeAt: Long,
     val expiresAt: Long,
-    val status: Status
+    val status: Status,
+    val basePriceKopecks: Long? = null
 )
 
 enum class Status {ACTIVE, WITH_SALE, WRITTEN_OFF, SOLD_OUT}
