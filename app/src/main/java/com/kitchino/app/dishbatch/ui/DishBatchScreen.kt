@@ -103,11 +103,18 @@ private enum class BatchSort(val label: String) {
 @Composable
 fun DishBatchScreen(viewModel: DishBatchViewModel) {
     val batches by viewModel.activeBatchesWithDecisions.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(viewModel) {
+        viewModel.messages.collect {
+            message -> snackbarHostState.showSnackbar(message)
+        }
+    }
     DishBatchContent(
         batches = batches,
         onApply = { item -> viewModel.applyDecision(item) },
         onSell = { item, qty -> viewModel.recordSale(item, qty) },
-        onWriteOff = { item -> viewModel.writeOffBatch(item) }
+        onWriteOff = { item -> viewModel.writeOffBatch(item) },
+        snackbarHostState = snackbarHostState
     )
 }
 
@@ -116,7 +123,8 @@ fun DishBatchContent(
     batches: List<BatchUI>,
     onApply: (BatchUI) -> Unit,
     onSell: (BatchUI, Int) -> Unit,
-    onWriteOff: (BatchUI) -> Unit
+    onWriteOff: (BatchUI) -> Unit,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
     if (batches.isEmpty()) {
         Box(
@@ -162,7 +170,6 @@ fun DishBatchContent(
             )
     }
 
-    val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -303,17 +310,13 @@ private fun SwipeableBatchCard(
                         }
                         false
                     } else {
-                        scope.launch { snackbarHostState.showSnackbar(decisionMessage(item)) }
                         onApply(item)
-                        true
+                        false
                     }
                 }
                 SwipeToDismissBoxValue.EndToStart -> {
-                    scope.launch {
-                        snackbarHostState.showSnackbar("Партия «${item.dishName}» списана")
-                    }
                     onWriteOff(item)
-                    true
+                    false
                 }
                 else -> false
             }
@@ -372,7 +375,6 @@ private fun SwipeableBatchCard(
             item = item,
             nowMillis = nowMillis,
             onApply = {
-                scope.launch { snackbarHostState.showSnackbar(decisionMessage(item)) }
                 onApply(item)
             },
             onSell = { qty -> onSell(item, qty) }

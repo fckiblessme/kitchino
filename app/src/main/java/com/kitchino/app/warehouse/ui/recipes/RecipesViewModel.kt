@@ -27,7 +27,8 @@ data class RecipeWithComposition(
     val description: String,
     val category: String,
     val cookingTechnology: String,
-    val ingredients: List<RecipeIngredientDisplay>
+    val ingredients: List<RecipeIngredientDisplay>,
+    val priceKopecks: Long? = null
 )
 
 data class RecipeFilter(
@@ -76,7 +77,8 @@ class RecipesViewModel(
                     description = recipe.description,
                     category = recipe.category,
                     cookingTechnology = recipe.cookingTechnology,
-                    ingredients = display
+                    ingredients = display,
+                    priceKopecks = recipe.priceKopecks
                 )
             }
         },
