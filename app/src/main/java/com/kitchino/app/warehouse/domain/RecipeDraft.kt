@@ -5,7 +5,8 @@ data class RecipeAttributes(
     val description: String = "",
     val category: String = "",
     val cookingTechnology: String = "",
-    val isReadyMade: Boolean = false
+    val isReadyMade: Boolean = false,
+    val priceKopecks: Long? = null
 )
 
 
