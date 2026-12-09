@@ -1,5 +1,6 @@
 package com.kitchino.app.dishbatch.ui
 
+import android.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -63,7 +64,6 @@ import com.kitchino.app.dishbatch.data.Status
 import com.kitchino.app.dishbatch.domain.DiscountDecision
 import com.kitchino.app.ui.theme.DishButtonColor
 import com.kitchino.app.ui.theme.KitchinoTheme
-import com.kitchino.app.ui.theme.LightGreen
 import com.kitchino.app.ui.theme.LightOrange
 import com.kitchino.app.ui.theme.LightRed
 import kotlinx.coroutines.delay
@@ -81,7 +81,6 @@ private val ButtonCorner = RoundedCornerShape(12.dp)
 private val ChipRowPadding = 4.dp
 
 private val UrgentThresholdMs = 60 * 60 * 1000L
-private val UrgentBorderColor = Color(0xFFD32F2F)
 private val DayThresholdMs = 24 * 60 * 60 * 1000L
 
 private const val SAMPLE_MADE_AT = 1_760_000_000_000L
@@ -382,6 +381,7 @@ private fun SwipeableBatchCard(
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun DishBatchCard(
     item: BatchUI,
@@ -389,57 +389,134 @@ private fun DishBatchCard(
     onApply: () -> Unit,
     onSell: (Int) -> Unit
 ) {
-    val (backgroundColor, badgeText) = when (item.discountDecision.decisionType) {
-        DecisionType.NO_ACTION -> LightGreen to "Без действия"
-        DecisionType.DISCOUNT -> LightRed to "Скидка ${item.discountDecision.discountPercent?.toInt()}%"
-        DecisionType.WRITE_OFF -> LightOrange to "Списание"
+    val colors = MaterialTheme.colorScheme
+    val (statusColor, badgeText) = when (item.discountDecision.decisionType) {
+        DecisionType.NO_ACTION -> DishButtonColor to "Без действия"
+        DecisionType.DISCOUNT -> colors.primary to "Скидка ${item.discountDecision.discountPercent?.toInt()}%"
+        DecisionType.WRITE_OFF -> colors.error to "К списанию"
     }
     val remaining = item.dishBatchEntity.expiresAt - nowMillis
-    val isUrgent = remaining in 1..UrgentThresholdMs
+    val isUrgent = remaining <= UrgentThresholdMs
+    var showDialog by remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = CardCorner,
-        colors = CardDefaults.cardColors(containerColor = backgroundColor),
-        border = if (isUrgent) BorderStroke(2.dp, UrgentBorderColor) else null
+        colors = CardDefaults.cardColors(containerColor = colors.surface),
+        border = BorderStroke(
+            1.dp,
+            if (isUrgent) colors.error.copy(alpha = 0.6f) else colors.outlineVariant
+        )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(CardInnerPadding),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("Партия #${item.dishBatchEntity.idDishBatch}")
-            Text(badgeText)
-            Text("Блюдо: ${item.dishName}, приготовил: ${item.employeeName}")
-            Text("Количество: ${item.dishBatchEntity.quantity}")
-            Text("Изготовлено: ${formatTime(item.dishBatchEntity.madeAt)}")
-            Text("Истекает: ${formatTime(item.dishBatchEntity.expiresAt)} (${remainingText(remaining)})")
-            Text("Рекомендация: ${item.discountDecision.discountReason}")
-
-            Button(
-                onClick = onApply,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                shape = ButtonCorner,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = DishButtonColor,
-                    contentColor = Color.White
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Партия #${item.dishBatchEntity.idDishBatch}",
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onSurfaceVariant
+                    )
+                    Text(
+                        badgeText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = statusColor,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(statusColor.copy(alpha = 0.1f))
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                Text(
+                    item.dishName,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = colors.onSurface
                 )
-            ) {
-                Text("Применить")
+                Text(
+                    formatBatchPrice(item.dishBatchEntity.basePriceKopecks, item.appliedDiscountPercent),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.onSurface
+                )
             }
 
-            var showDialog by remember { mutableStateOf(false) }
-            Button(
-                onClick = { showDialog = true },
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                shape = ButtonCorner,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = DishButtonColor,
-                    contentColor = Color.White
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text("Продать")
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text("Остаток", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Text("${item.dishBatchEntity.quantity} порц.", style = MaterialTheme.typography.titleMedium)
+                }
+                Column(
+                    modifier = Modifier.weight(2f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text("Срок годности", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Text(
+                        remainingText(remaining).replaceFirstChar { it.uppercase() },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (isUrgent) colors.error else colors.onSurface
+                    )
+                    Text(formatTime(item.dishBatchEntity.expiresAt), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    "Приготовлено ${formatTime(item.dishBatchEntity.madeAt)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant
+                )
+                Text(
+                    "Сотрудник: ${item.employeeName}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(ButtonCorner)
+                    .background(colors.surfaceVariant.copy(alpha = 0.45f))
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text("Рекомендация", style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                Text(item.discountDecision.discountReason, style = MaterialTheme.typography.bodyMedium)
+            }
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Button(
+                    onClick = { showDialog = true },
+                    shape = ButtonCorner,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = DishButtonColor,
+                        contentColor = Color.White
+                    ),
+
+                ) {
+                    Text("Продать")
+                }
+                TextButton(onClick = onApply, shape = ButtonCorner) {
+                    Text("Применить рекомендацию")
+                }
             }
 
             if (showDialog) {
@@ -462,6 +539,14 @@ private fun SellDialog(
     var quantityText by remember { mutableStateOf("") }
     val quantity = quantityText.toIntOrNull() ?: 0
     val batchQuantity = item.dishBatchEntity.quantity
+    val unitPrice = calculateBatchUnitPrice(item.dishBatchEntity.basePriceKopecks,
+        item.appliedDiscountPercent)
+    val totalText = when {unitPrice == null -> "Итого: недоступно - цена не задана или некорректна"
+    quantity !in 1..batchQuantity -> "Итого: укажите количество"
+    else -> {val total = java.math.BigDecimal.valueOf(unitPrice, 2)
+        .multiply(java.math.BigDecimal.valueOf(quantity.toLong())).toPlainString()
+        .replace('.', ',')
+    "Итого: $total Р"}}
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -476,6 +561,8 @@ private fun SellDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Блюдо: ${item.dishName}, осталось: $batchQuantity")
+                Text(text = formatBatchPrice(item.dishBatchEntity.basePriceKopecks, item.appliedDiscountPercent))
+                Text(text = totalText, style = MaterialTheme.typography.titleMedium)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -548,7 +635,8 @@ private fun sampleBatch(
         quantity = 5,
         madeAt = SAMPLE_MADE_AT,
         expiresAt = SAMPLE_MADE_AT + expiresInMs,
-        status = Status.ACTIVE
+        status = Status.ACTIVE,
+        basePriceKopecks = 25050L
     ),
     discountDecision = DiscountDecision(decisionType, discountPercent, reason),
     dishName = dishName,

@@ -53,7 +53,7 @@ onRegisterClick: () -> Unit){
             )
             Spacer(modifier = Modifier.height(4.dp))
 
-            Text(text = "Kitchino",
+            Text(text = "Кухняо",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold)
 

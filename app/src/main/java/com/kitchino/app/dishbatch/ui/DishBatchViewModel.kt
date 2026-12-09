@@ -36,7 +36,8 @@ data class BatchUI (
     val dishBatchEntity: DishBatchEntity,
     val discountDecision: DiscountDecision,
     val dishName: String,
-    val employeeName: String
+    val employeeName: String,
+    val appliedDiscountPercent: Double? = null
 )
 
 private fun DiscountDecisionEntity.toDomainDecision() = DiscountDecision(
@@ -79,7 +80,12 @@ class DishBatchViewModel(
                     dishBatchEntity = batch,
                     discountDecision = decision,
                     dishName = dish?.dishName ?: "Блюдо #${batch.idDish}",
-                    employeeName = employee?.name ?: "Сотрудник #${batch.idEmployee}"
+                    employeeName = employee?.name ?: "Сотрудник #${batch.idEmployee}",
+                    appliedDiscountPercent = if(batch.status == Status.WITH_SALE && previous?.decisionType == DecisionType.DISCOUNT) {
+                        previous.discountPercent
+                    } else {
+                        null
+                    }
                 )
             }
         }

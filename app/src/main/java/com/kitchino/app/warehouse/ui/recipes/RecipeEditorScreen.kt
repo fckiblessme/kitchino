@@ -189,6 +189,21 @@ private fun RecipeEditorForm(
         )
 
         OutlinedTextField(
+            value = uiState.priceText,
+            onValueChange = viewModel::setPriceText,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Цена за порцию, ₽") },
+            placeholder = { Text("250,50") },
+            singleLine = true,
+            enabled = !uiState.isSaving,
+            isError = uiState.priceError != null,
+            supportingText = {
+                Text(uiState.priceError ?: "Можно оставить пустым")
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+        )
+
+        OutlinedTextField(
             value = uiState.attributes.description,
             onValueChange = viewModel::setDescription,
             modifier = Modifier.fillMaxWidth(),
