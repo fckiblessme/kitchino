@@ -16,6 +16,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material3.Card
@@ -43,6 +45,9 @@ import com.kitchino.app.ui.theme.StartScreenColor
 fun RecipesScreen(
     uiState: RecipesUiState,
     makeDishViewModel: MakeDishViewModel,
+    canEditRecipes: Boolean,
+    onCreateRecipe: () -> Unit,
+    onEditRecipe: (recipeId: Long) -> Unit,
     onStartTraining: (recipeId: Long) -> Unit,
     onApplyFilter: (RecipeFilter) -> Unit
 ) {
@@ -82,21 +87,36 @@ fun RecipesScreen(
                         fontWeight = FontWeight.Bold,
                         color = Color.Black
                     )
-                    OutlinedButton(
-                        onClick = { showFilterDialog = true },
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.FilterList,
-                            contentDescription = "Фильтры",
-                            modifier = Modifier.size(18.dp),
-                            tint = Color.Black
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            text = if (uiState.currentFilter.isEmpty()) "Фильтры" else "Фильтры (вкл)",
-                            color = Color.Black
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (canEditRecipes) {
+                            IconButton(onClick = onCreateRecipe) {
+                                Icon(
+                                    imageVector = Icons.Filled.Add,
+                                    contentDescription = "Новый рецепт",
+                                    tint = Color.Black
+                                )
+                            }
+                        }
+                        OutlinedButton(
+                            onClick = { showFilterDialog = true },
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.FilterList,
+                                contentDescription = "Фильтры",
+                                modifier = Modifier.size(18.dp),
+                                tint = Color.Black
+                            )
+                            Spacer(Modifier.size(8.dp))
+                            Text(
+                                text = if (uiState.currentFilter.isEmpty()) {
+                                    "Фильтры"
+                                } else {
+                                    "Фильтры (вкл)"
+                                },
+                                color = Color.Black
+                            )
+                        }
                     }
                 }
 
@@ -129,7 +149,9 @@ fun RecipesScreen(
                                 CompactRecipeCard(
                                     recipe = recipe,
                                     onClick = { selectedRecipeId = recipe.recipeId },
-                                    onQuickCook = { recipeToCookId = recipe.recipeId }
+                                    onQuickCook = { recipeToCookId = recipe.recipeId },
+                                    canEdit = canEditRecipes,
+                                    onEdit = { onEditRecipe(recipe.recipeId) }
                                 )
                             }
                         }
@@ -172,7 +194,9 @@ fun RecipesScreen(
 private fun CompactRecipeCard(
     recipe: RecipeWithComposition,
     onClick: () -> Unit,
-    onQuickCook: () -> Unit
+    onQuickCook: () -> Unit,
+    canEdit: Boolean,
+    onEdit: () -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -199,6 +223,16 @@ private fun CompactRecipeCard(
                         text = recipe.description,
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.DarkGray
+                    )
+                }
+            }
+            if (canEdit) {
+                IconButton(onClick = onEdit) {
+                    Icon(
+                        imageVector = Icons.Filled.Edit,
+                        contentDescription = "Редактировать рецепт",
+                        tint = Color.Black,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             }
