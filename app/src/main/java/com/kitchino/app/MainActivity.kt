@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
             employeeDependencies.employeeApi,
             database.returnRecipeDao(),
             database.returnEmployeeDao(),
-            AuditEventSender(applicationContext)
+            AuditEventSender(applicationContext), database
         )
     }
 
