@@ -73,7 +73,7 @@ fun MenuScreenContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(StartScreenColor)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -88,14 +88,14 @@ fun MenuScreenContent(
                     Text(
                         text = "Меню",
                         style = MaterialTheme.typography.headlineLarge,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     user?.let {
                         Text(
                             text = "${it.name} · ${it.role}",
                             fontSize = 14.sp,
-                            color = Color.DarkGray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -103,7 +103,7 @@ fun MenuScreenContent(
                     Icon(
                         imageVector = Icons.Filled.Logout,
                         contentDescription = "Выйти",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
@@ -139,7 +139,8 @@ private fun MenuCardItem(action: Action, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Box(
@@ -152,7 +153,7 @@ private fun MenuCardItem(action: Action, onClick: () -> Unit) {
                 text = action.label,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
         }

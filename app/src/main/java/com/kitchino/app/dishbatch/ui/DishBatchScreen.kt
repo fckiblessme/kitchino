@@ -366,9 +366,13 @@ private fun SwipeableBatchCard(
                         modifier = Modifier.padding(horizontal = ScreenHorizontalPadding),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(icon, contentDescription = null)
+                        val foreground = when (dismissState.targetValue) {
+                            SwipeToDismissBoxValue.StartToEnd -> MaterialTheme.colorScheme.onErrorContainer
+                            else -> MaterialTheme.colorScheme.onTertiaryContainer
+                        }
+                        Icon(icon, contentDescription = null, tint = foreground)
                         Spacer(modifier = Modifier.size(8.dp))
-                        Text(label)
+                        Text(label, color = foreground)
                     }
                 }
             }
@@ -516,8 +520,8 @@ private fun DishBatchCard(
                     enabled = !isSelling,
                     shape = ButtonCorner,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = DishButtonColor,
-                        contentColor = Color.White
+                        containerColor = colors.primary,
+                        contentColor = colors.onPrimary
                     ),
 
                 ) {
@@ -532,11 +536,22 @@ private fun DishBatchCard(
                 SellDialog(
                     item = item,
                     isSelling = isSelling,
-                    onConfirm = onSell,
-                    onWriteOff = {batch -> onWriteOff(batch)},
-                    onDismiss = { if(!isSelling){
-                        showDialog = false
-                    } }
+                    onConfirm = {quantity, onSuccess ->
+                        onSell(quantity) {
+                            showDialog = false
+                            onSuccess()
+                        }
+                    },
+                    onWriteOff = { batch ->
+                        if (!isSelling) {
+                            onWriteOff(batch)
+                        }
+                    },
+                    onDismiss = {
+                        if (!isSelling) {
+                            showDialog = false
+                        }
+                    }
                 )
             }
         }
@@ -551,18 +566,40 @@ private fun SellDialog(
     onWriteOff: (BatchUI) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var checkedAt by remember(item.dishBatchEntity.idDishBatch) { mutableStateOf(System.currentTimeMillis())}
-    LaunchedEffect(item.dishBatchEntity.idDishBatch) { while(true) {
-        checkedAt = System.currentTimeMillis()
-        delay(1_000) }
+    val dismissWhenIdle = { if (!isSelling) onDismiss() }
+    var checkedAt by remember(item.dishBatchEntity.idDishBatch) {
+        mutableStateOf(System.currentTimeMillis())
     }
-    if(item.dishBatchEntity.expiresAt <= checkedAt) {
-        AlertDialog(onDismissRequest = onDismiss, title = {Text("Срок годности истек")},
-            text = {Text("Блюдо ${item.dishName} просрочено" + "Нельзя травить гостей" + "Спишите блюдо")},
-            confirmButton = { TextButton(onClick = { onWriteOff(item)
-            onDismiss()} ) { Text("Списать") }}, dismissButton = {TextButton(onClick = onDismiss) {
-                Text("Закрыть")
-            }})
+    LaunchedEffect(item.dishBatchEntity.idDishBatch) {
+        while (true) {
+            checkedAt = System.currentTimeMillis()
+            delay(1_000)
+        }
+    }
+    if (item.dishBatchEntity.expiresAt <= checkedAt) {
+        AlertDialog(
+            onDismissRequest = dismissWhenIdle,
+            title = { Text("Срок годности истёк") },
+            text = {
+                Text("Блюдо «${item.dishName}» просрочено. Нельзя травить гостей. Спишите блюдо.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onWriteOff(item)
+                        dismissWhenIdle()
+                    },
+                    enabled = !isSelling
+                ) {
+                    Text("Списать")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = dismissWhenIdle, enabled = !isSelling) {
+                    Text("Закрыть")
+                }
+            }
+        )
         return
     }
     var quantityText by remember { mutableStateOf("") }
@@ -578,11 +615,11 @@ private fun SellDialog(
     "Итого: $total Р"}}
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = dismissWhenIdle,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Продажа", modifier = Modifier.weight(1f))
-                IconButton(onClick = onDismiss) {
+                IconButton(onClick = dismissWhenIdle, enabled = !isSelling) {
                     Icon(Icons.Filled.Close, contentDescription = "Закрыть")
                 }
             }
@@ -606,18 +643,19 @@ private fun SellDialog(
                         },
                         modifier = Modifier.weight(1f),
                         label = { Text("Количество") },
+                        enabled = !isSelling,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true
                     )
                     IconButton(
                         onClick = { quantityText = (quantity - 1).coerceAtLeast(0).toString() },
-                        enabled = quantity > 0
+                        enabled = !isSelling && quantity > 0
                     ) {
                         Icon(Icons.Filled.Remove, contentDescription = "Минус один")
                     }
                     IconButton(
                         onClick = { quantityText = (quantity + 1).coerceAtMost(batchQuantity).toString() },
-                        enabled = quantity < batchQuantity
+                        enabled = !isSelling && quantity < batchQuantity
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = "Плюс один")
                     }
@@ -627,18 +665,16 @@ private fun SellDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onConfirm(quantity, onDismiss)
+                    // Карточка закрывает окно напрямую только после успешной записи.
+                    onConfirm(quantity) {}
                 },
                 enabled = !isSelling && quantity in 1..batchQuantity
             ) {
-                Text(if(isSelling)
-                    "Сохраняем"
-                else
-                "Продать")
+                Text(if (isSelling) "Сохраняем…" else "Продать")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = dismissWhenIdle, enabled = !isSelling) {
                 Text("Отмена")
             }
         }

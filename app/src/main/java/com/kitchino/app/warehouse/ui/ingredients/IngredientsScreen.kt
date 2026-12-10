@@ -55,7 +55,7 @@ fun IngredientsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(StartScreenColor)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -68,7 +68,7 @@ fun IngredientsScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = Color.Black)
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 uiState.forecasts.isEmpty() -> {
@@ -76,7 +76,7 @@ fun IngredientsScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("На складе пока ничего нет", color = Color.DarkGray)
+                        Text("На складе пока ничего нет", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 else -> {
@@ -133,7 +133,7 @@ private fun IngredientCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
@@ -161,7 +161,7 @@ private fun IngredientCard(
                         Icon(
                             imageVector = Icons.Filled.Add,
                             contentDescription = "Пополнить",
-                            tint = Color.Black
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -182,13 +182,13 @@ private fun IngredientCard(
             if (forecast.shouldUseUrgently) {
                 AlertBadge(
                     text = "Срочно использовать — скоро испортится",
-                    color = Color(0xFFD32F2F)
+                    color = MaterialTheme.colorScheme.error
                 )
             }
             if (forecast.shouldReorder) {
                 AlertBadge(
                     text = "Пора заказывать",
-                    color = Color(0xFFF57C00)
+                    color = MaterialTheme.colorScheme.tertiary
                 )
             }
         }
@@ -212,12 +212,12 @@ private fun SupplyDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = {
             Text(
                 text = "Пополнить запас",
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         text = {
@@ -225,7 +225,7 @@ private fun SupplyDialog(
                 Text(
                     text = "Ингредиент: ${forecast.name}",
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 OutlinedTextField(
                     value = amountText,
@@ -260,7 +260,7 @@ private fun SupplyDialog(
                     singleLine = true
                 )
                 if (errorMessage != null) {
-                    Text(errorMessage, color = Color(0xFFD32F2F))
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error)
                 }
             }
         },
@@ -269,8 +269,8 @@ private fun SupplyDialog(
                 onClick = { onConfirm(amount, days, price) },
                 enabled = !isSupplying && amount > 0 && days > 0,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Black,
-                    contentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Text(if (isSupplying) "Пополняем..." else "Пополнить")
@@ -278,7 +278,7 @@ private fun SupplyDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Отмена", color = Color.DarkGray)
+                Text("Отмена", color = MaterialTheme.colorScheme.primary)
             }
         }
     )

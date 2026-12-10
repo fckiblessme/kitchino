@@ -55,7 +55,7 @@ fun LoginScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(StartScreenColor)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -67,7 +67,7 @@ fun LoginScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
             Text(
                 text = "Вход",
                 style = MaterialTheme.typography.headlineLarge,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 96.dp, bottom = 16.dp)
             )
@@ -108,12 +108,7 @@ fun LoginScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
                     .width(200.dp)
                     .height(80.dp)
                     .padding(top = 24.dp),
-                colors = ButtonColors(
-                    contentColor = Color.White,
-                    containerColor = StartScreenButtons,
-                    disabledContentColor = Color.White,
-                    disabledContainerColor = StartScreenButtons
-                )
+                colors = ButtonDefaults.buttonColors()
 
             ) {
                 Text("Войти", fontSize = 18.sp)
