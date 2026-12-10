@@ -111,10 +111,9 @@ fun AppNavHost(
         composable(Destination.RegistrationScreen.route) {
             RegistrationScreen(
                 viewModel = authViewModel,
-                onLoginClick = {
-                    onLogout()
-                    navController.navigate(Destination.LoginScreen.route) {
-                        popUpTo(0) { inclusive = true }
+                onMenuClick = {
+                    navController.navigate(Destination.MenuScreen.route) {
+                        popUpTo(Destination.StartScreen.route) { inclusive = true }
                     }
                 }
             )

@@ -376,7 +376,8 @@ private fun SwipeableBatchCard(
             onApply = {
                 onApply(item)
             },
-            onSell = { qty -> onSell(item, qty) }
+            onSell = { qty -> onSell(item, qty) },
+            onWriteOff = { onWriteOff(item)}
         )
     }
 }
@@ -387,7 +388,8 @@ private fun DishBatchCard(
     item: BatchUI,
     nowMillis: Long,
     onApply: () -> Unit,
-    onSell: (Int) -> Unit
+    onSell: (Int) -> Unit,
+    onWriteOff: (BatchUI) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val (statusColor, badgeText) = when (item.discountDecision.decisionType) {
@@ -523,6 +525,7 @@ private fun DishBatchCard(
                 SellDialog(
                     item = item,
                     onConfirm = onSell,
+                    onWriteOff = onWriteOff,
                     onDismiss = { showDialog = false }
                 )
             }
@@ -534,8 +537,23 @@ private fun DishBatchCard(
 private fun SellDialog(
     item: BatchUI,
     onConfirm: (Int) -> Unit,
+    onWriteOff: (BatchUI) -> Unit,
     onDismiss: () -> Unit
 ) {
+    var checkedAt by remember(item.dishBatchEntity.idDishBatch) { mutableStateOf(System.currentTimeMillis())}
+    LaunchedEffect(item.dishBatchEntity.idDishBatch) { while(true) {
+        checkedAt = System.currentTimeMillis()
+        delay(1_000) }
+    }
+    if(item.dishBatchEntity.expiresAt <= checkedAt) {
+        AlertDialog(onDismissRequest = onDismiss, title = {Text("Срок годности истек")},
+            text = {Text("Блюдо ${item.dishName} просрочено" + "Нельзя травить гостей" + "Спишите блюдо")},
+            confirmButton = { TextButton(onClick = { onWriteOff(item)
+            onDismiss()} ) { Text("Списать") }}, dismissButton = {TextButton(onClick = onDismiss) {
+                Text("Закрыть")
+            }})
+        return
+    }
     var quantityText by remember { mutableStateOf("") }
     val quantity = quantityText.toIntOrNull() ?: 0
     val batchQuantity = item.dishBatchEntity.quantity
