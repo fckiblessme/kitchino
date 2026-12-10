@@ -34,6 +34,11 @@ import com.kitchino.app.employee.data.EmployeeDao
 import com.kitchino.app.employee.data.TrainingDao
 import com.kitchino.app.employee.data.AuditLogDao
 
+import com.kitchino.app.warehouse.data.dao.ReferenceDao
+import com.kitchino.app.warehouse.data.entity.CookingTechnologyEntity
+import com.kitchino.app.warehouse.data.entity.DishTypeEntity
+import com.kitchino.app.warehouse.data.entity.DishTypeTechnologyEntity
+import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
 
 private const val DEFAULT_MANAGER_PIN_HASH =
     "\$2a\$10\$kA5Q6W7MgwBzbspxdI5g2urbnhfF2KhO7MfgFikUrG2GqZh9exy3m"
@@ -63,6 +68,30 @@ val MIGRATION_2_3 = object : Migration(2, 3){
     }
 }
 
+private fun seedReferenceData(db: SupportSQLiteDatabase) {
+    db.execSQL(
+        "INSERT OR IGNORE INTO dish_type (id, name) VALUES " +
+                "(1, 'Закуски'), (2, 'Салаты'), (3, 'Супы'), (4, 'Основные блюда'), " +
+                "(5, 'Гарнир'), (6, 'Соус'), (7, 'Выпечка'), (8, 'Десерты')"
+    )
+    db.execSQL(
+        "INSERT OR IGNORE INTO cooking_technology (id, name) VALUES " +
+                "(1, 'Варка'), (2, 'Жарка'), (3, 'Тушение'), (4, 'Запекание'), (5, 'Гриль'), " +
+                "(6, 'На пару'), (7, 'Без термообработки'), (8, 'Заморозка'), (9, 'Взбивание')"
+    )
+    db.execSQL(
+        "INSERT OR IGNORE INTO dish_type_technology (idDishType, idTechnology) VALUES " +
+                "(1, 1), (1, 2), (1, 4), (1, 7), " +
+                "(2, 1), (2, 4), (2, 7), " +
+                "(3, 1), " +
+                "(4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), " +
+                "(5, 1), (5, 2), (5, 4), (5, 6), " +
+                "(6, 1), (6, 7), " +
+                "(7, 4), " +
+                "(8, 2), (8, 4), (8, 7), (8, 8), (8, 9)"
+    )
+}
+
 val MIGRATION_3_4 = object : Migration(3, 4) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `recipe` ADD COLUMN `isReadyMade` INTEGER NOT NULL DEFAULT 0")
@@ -73,21 +102,40 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
     }
 }
 
-val MIGRATION_4_5 = object: Migration(4,5) {
+val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `recipe` ADD COLUMN `priceKopecks` INTEGER")
         db.execSQL("ALTER TABLE `dish_batch` ADD COLUMN `basePriceKopecks` INTEGER")
     }
 }
+
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `dish_type` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)")
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_dish_type_name` ON `dish_type` (`name`)")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `cooking_technology` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)")
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_cooking_technology_name` ON `cooking_technology` (`name`)")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `dish_type_technology` (`idDishType` INTEGER NOT NULL, `idTechnology` INTEGER NOT NULL, PRIMARY KEY(`idDishType`, `idTechnology`), FOREIGN KEY(`idDishType`) REFERENCES `dish_type`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`idTechnology`) REFERENCES `cooking_technology`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_dish_type_technology_idTechnology` ON `dish_type_technology` (`idTechnology`)")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `recipe_step` (`idStep` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `idRecipe` INTEGER NOT NULL, `stepNumber` INTEGER NOT NULL, `text` TEXT NOT NULL, FOREIGN KEY(`idRecipe`) REFERENCES `recipe`(`idRecipe`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_recipe_step_idRecipe` ON `recipe_step` (`idRecipe`)")
+        seedReferenceData(db)
+        db.execSQL("UPDATE `recipe` SET `cookingTechnology` = 'Без термообработки' WHERE `cookingTechnology` = 'Сырое'")
+    }
+}
+
 @Database(entities = [DishBatchEntity::class, DiscountDecisionEntity::class,
     IngredientEntity::class, IngredientBatchEntity::class, RecipeEntity::class,
     RecipeIngredientEntity::class,ConsumptionLogEntity::class, AuditLogEntity::class,
-    EmployeeEntity::class, TrainingCardEntity::class, TrainingProgressEntity::class, SalesLogEntity::class], version = 5)
+    EmployeeEntity::class, TrainingCardEntity::class, TrainingProgressEntity::class, SalesLogEntity::class,
+    DishTypeEntity::class, CookingTechnologyEntity::class, DishTypeTechnologyEntity::class,
+    RecipeStepEntity::class], version = 6)
 @TypeConverters(Converters::class)
 abstract class AppDatabase  : RoomDatabase(){
+
     abstract fun returnDishBatchDao() : DishBatchDao
     abstract fun returnDiscountDecisionDao() : DiscountDecisionDao
-
+    abstract fun returnReferenceDao(): ReferenceDao
     abstract fun returnIngredientDao(): IngredientDao
     abstract fun returnIngredientBatchDao(): IngredientBatchDao
     abstract fun returnRecipeDao(): RecipeDao
@@ -109,11 +157,12 @@ abstract class AppDatabase  : RoomDatabase(){
                         context,
                         AppDatabase::class.java,
                         "app_database"
-                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                         .fallbackToDestructiveMigration()
                         .addCallback(object : RoomDatabase.Callback() {
                             override fun onCreate(db: SupportSQLiteDatabase) {
                                 super.onCreate(db)
+                                seedReferenceData(db)
                                 db.execSQL(
                                     "INSERT INTO employees (name, role, pinHash) VALUES (?, ?, ?)",
                                     arrayOf("admin", "MANAGER", DEFAULT_MANAGER_PIN_HASH)

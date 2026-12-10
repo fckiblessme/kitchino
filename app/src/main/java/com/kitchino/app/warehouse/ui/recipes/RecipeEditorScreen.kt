@@ -49,15 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kitchino.app.ui.theme.StartScreenColor
 import com.kitchino.app.warehouse.domain.RecipeValidationError
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
 
-private val DISH_CATEGORIES = listOf(
-    "Закуски", "Салаты", "Супы", "Основные блюда",
-    "Гарнир", "Соус", "Выпечка", "Десерты"
-)
-
-private val COOKING_TECHNOLOGIES = listOf(
-    "Варка", "Жарка", "Тушение", "Запекание", "Гриль", "На пару", "Сырое"
-)
 
 
 @Composable
@@ -214,16 +208,27 @@ private fun RecipeEditorForm(
         ChoiceField(
             label = "Вид блюда",
             value = uiState.attributes.category,
-            options = DISH_CATEGORIES,
-            onSelect = viewModel::setCategory
+            options = uiState.dishTypes,
+            onSelect = viewModel::setCategory,
+            readOnly = true
         )
 
         ChoiceField(
             label = "Технология приготовления",
             value = uiState.attributes.cookingTechnology,
-            options = COOKING_TECHNOLOGIES,
-            onSelect = viewModel::setCookingTechnology
+            options = uiState.allowedTechnologies,
+            onSelect = viewModel::setCookingTechnology,
+            readOnly = true
         )
+        if (uiState.attributes.category.isNotBlank() && uiState.allowedTechnologies.isEmpty()) {
+            Text(
+                text = "Для выбранного вида блюда нет разрешённых технологий. " +
+                        "Выберите вид блюда из списка.",
+                fontSize = 12.sp,
+                color = Color(0xFFF57C00)
+            )
+        }
+
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -289,6 +294,40 @@ private fun RecipeEditorForm(
             )
             Spacer(Modifier.size(8.dp))
             Text("Добавить ингредиент")
+        }
+        Spacer(Modifier.height(4.dp))
+
+        Text(
+            text = "Шаги приготовления",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = Color.Black
+        )
+
+        uiState.steps.forEachIndexed { index, row ->
+            StepEditorRow(
+                row = row,
+                stepNumber = index + 1,
+                callbacks = StepRowCallbacks(
+                    onTextChange = { text -> viewModel.setStepText(row.rowId, text) },
+                    onMoveUp = { viewModel.moveStepUp(row.rowId) },
+                    onMoveDown = { viewModel.moveStepDown(row.rowId) },
+                    onRemove = { viewModel.removeStepRow(row.rowId) }
+                ),
+                canRemove = uiState.steps.size > 1,
+                canMoveUp = index > 0,
+                canMoveDown = index < uiState.steps.size - 1
+            )
+        }
+
+        OutlinedButton(onClick = viewModel::addStepRow) {
+            Icon(
+                imageVector = Icons.Filled.Add,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(Modifier.size(8.dp))
+            Text("Добавить шаг")
         }
 
         val message = errorMessage(uiState.error)
@@ -412,7 +451,8 @@ private fun ChoiceField(
     label: String,
     value: String,
     options: List<String>,
-    onSelect: (String) -> Unit
+    onSelect: (String) -> Unit,
+    readOnly: Boolean = false
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -423,6 +463,7 @@ private fun ChoiceField(
             modifier = Modifier.fillMaxWidth(),
             label = { Text(label) },
             singleLine = true,
+            readOnly = readOnly,
             trailingIcon = {
                 IconButton(onClick = { expanded = true }) {
                     Icon(
@@ -448,6 +489,77 @@ private fun ChoiceField(
         }
     }
 }
+private data class StepRowCallbacks(
+    val onTextChange: (String) -> Unit,
+    val onMoveUp: () -> Unit,
+    val onMoveDown: () -> Unit,
+    val onRemove: () -> Unit
+)
+
+@Composable
+private fun StepEditorRow(
+    row: StepRow,
+    stepNumber: Int,
+    callbacks: StepRowCallbacks,
+    canRemove: Boolean,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Шаг $stepNumber",
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
+                )
+                Row {
+                    IconButton(onClick = callbacks.onMoveUp, enabled = canMoveUp) {
+                        Icon(
+                            imageVector = Icons.Filled.ArrowUpward,
+                            contentDescription = "Шаг вверх",
+                            tint = if (canMoveUp) Color.Black else Color.LightGray
+                        )
+                    }
+                    IconButton(onClick = callbacks.onMoveDown, enabled = canMoveDown) {
+                        Icon(
+                            imageVector = Icons.Filled.ArrowDownward,
+                            contentDescription = "Шаг вниз",
+                            tint = if (canMoveDown) Color.Black else Color.LightGray
+                        )
+                    }
+                    IconButton(onClick = callbacks.onRemove, enabled = canRemove) {
+                        Icon(
+                            imageVector = Icons.Filled.Delete,
+                            contentDescription = "Удалить шаг",
+                            tint = if (canRemove) Color.Black else Color.LightGray
+                        )
+                    }
+                }
+            }
+            OutlinedTextField(
+                value = row.text,
+                onValueChange = callbacks.onTextChange,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Описания шага") },
+                minLines = 2
+            )
+        }
+    }
+}
 
 private fun errorMessage(error: RecipeEditorError?): String? {
     return when (error) {
@@ -459,13 +571,21 @@ private fun errorMessage(error: RecipeEditorError?): String? {
 
 private fun validationMessage(reason: RecipeValidationError): String {
     return when (reason) {
+        RecipeValidationError.UNKNOWN_INGREDIENT ->
+            "Ингредиент не найден на складе, обновите список"
+        RecipeValidationError.UNKNOWN_DISH_TYPE ->
+            "Выберите вид блюда из списка"
+        RecipeValidationError.UNKNOWN_TECHNOLOGY ->
+            "Выберите технологию приготовления из списка"
+        RecipeValidationError.TECHNOLOGY_NOT_ALLOWED ->
+            "Эта технология не подходит для выбранного вида блюда"
+        RecipeValidationError.NO_STEPS ->
+            "Добавьте хотя бы один шаг приготовления"
         RecipeValidationError.EMPTY_NAME -> "Введите название блюда"
         RecipeValidationError.NO_INGREDIENTS -> "Добавьте хотя бы один ингредиент в состав"
         RecipeValidationError.NON_POSITIVE_AMOUNT ->
             "Количество каждого ингредиента должно быть больше нуля"
         RecipeValidationError.DUPLICATE_INGREDIENT ->
             "Один и тот же ингредиент добавлен в состав дважды"
-        RecipeValidationError.UNKNOWN_INGREDIENT ->
-            "Ингредиент не найден на складе, обновите список"
     }
 }

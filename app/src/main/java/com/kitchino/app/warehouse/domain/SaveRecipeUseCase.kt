@@ -4,6 +4,9 @@ import androidx.room.withTransaction
 import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
+import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
+import kotlin.collections.all
+import kotlin.collections.map
 
 
 enum class RecipeValidationError {
@@ -11,7 +14,11 @@ enum class RecipeValidationError {
     NO_INGREDIENTS,
     NON_POSITIVE_AMOUNT,
     DUPLICATE_INGREDIENT,
-    UNKNOWN_INGREDIENT
+    UNKNOWN_INGREDIENT,
+    UNKNOWN_DISH_TYPE,
+    UNKNOWN_TECHNOLOGY,
+    TECHNOLOGY_NOT_ALLOWED,
+    NO_STEPS
 }
 
 sealed interface SaveRecipeResult {
@@ -71,6 +78,22 @@ class SaveRecipeUseCase(private val database: AppDatabase) {
                     )
                 }
             )
+            recipeDao.clearRecipeSteps(recipeId)
+            val stepTexts = draft.steps
+                .map { it.text.trim() }
+                .filter { it.isNotEmpty() }
+            if (stepTexts.isNotEmpty()) {
+                recipeDao.insertRecipeSteps(
+                    stepTexts.mapIndexed { index, text ->
+                        RecipeStepEntity(
+                            idRecipe = recipeId,
+                            stepNumber = index + 1,
+                            text = text
+                        )
+                    }
+                )
+            }
+
             recipeId
         }
 
@@ -81,7 +104,7 @@ class SaveRecipeUseCase(private val database: AppDatabase) {
         }
     }
 
-    private fun validate(draft: RecipeDraft): RecipeValidationError? {
+    private suspend fun validate(draft: RecipeDraft): RecipeValidationError? {
         if (draft.attributes.dishName.isBlank()) {
             return RecipeValidationError.EMPTY_NAME
         }
@@ -97,6 +120,30 @@ class SaveRecipeUseCase(private val database: AppDatabase) {
         val ids = draft.composition.map { it.ingredientId }
         if (ids.distinct().size != ids.size) {
             return RecipeValidationError.DUPLICATE_INGREDIENT
+        }
+        if (draft.steps.all { it.text.isBlank() }) {
+            return RecipeValidationError.NO_STEPS
+        }
+
+        return validateReference(draft.attributes)
+    }
+
+    private suspend fun validateReference(attributes: RecipeAttributes): RecipeValidationError? {
+        val dishType = attributes.category.trim()
+        val technology = attributes.cookingTechnology.trim()
+        val referenceDao = database.returnReferenceDao()
+        if (dishType.isNotEmpty() && !referenceDao.dishTypeExists(dishType)) {
+            return RecipeValidationError.UNKNOWN_DISH_TYPE
+        }
+        if (technology.isNotEmpty()) {
+            if (!referenceDao.technologyExists(technology)) {
+                return RecipeValidationError.UNKNOWN_TECHNOLOGY
+            }
+            if (dishType.isNotEmpty() &&
+                !referenceDao.isTechnologyAllowed(dishType, technology)
+            ) {
+                return RecipeValidationError.TECHNOLOGY_NOT_ALLOWED
+            }
         }
         return null
     }

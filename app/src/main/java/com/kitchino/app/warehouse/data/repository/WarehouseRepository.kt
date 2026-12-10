@@ -11,13 +11,16 @@ import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import kotlinx.coroutines.flow.Flow
+import com.kitchino.app.warehouse.data.dao.ReferenceDao
+import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
 
 class WarehouseRepository(
     private val ingredientDao: IngredientDao,
     private val ingredientBatchDao: IngredientBatchDao,
     private val recipeDao: RecipeDao,
-    private val consumptionLogDao: ConsumptionLogDao
-    ){
+    private val consumptionLogDao: ConsumptionLogDao,
+    private val referenceDao: ReferenceDao
+){
     // Список всех ингредиентов
     fun observeAllIngredients(): Flow<List<IngredientEntity>> {
         return ingredientDao.getAllIngredients()
@@ -129,6 +132,51 @@ class WarehouseRepository(
         return consumptionLogDao.getFirstConsumptionDay(ingredientId)
     }
 
+
+    fun observeDishTypes(): Flow<List<String>> {
+        return referenceDao.observeDishTypes()
+    }
+    fun observeCookingTechnologies(): Flow<List<String>> {
+        return referenceDao.observeCookingTechnologies()
+    }
+    suspend fun technologiesForDishType(dishType: String): List<String> {
+        return referenceDao.technologiesForDishType(dishType)
+    }
+    suspend fun dishTypeExists(name: String): Boolean {
+        return referenceDao.dishTypeExists(name)
+    }
+    suspend fun technologyExists(name: String): Boolean {
+        return referenceDao.technologyExists(name)
+    }
+    suspend fun isTechnologyAllowed(dishType: String, technology: String): Boolean {
+        return referenceDao.isTechnologyAllowed(dishType, technology)
+    }
+    fun observeIngredientCategories(): Flow<List<String>> {
+        return ingredientDao.observeCategories()
+    }
+    fun observeIngredientSubcategories(): Flow<List<String>> {
+        return ingredientDao.observeSubcategories()
+    }
+    suspend fun getRecipeSteps(recipeId: Long): List<RecipeStepEntity> {
+        return recipeDao.getRecipeSteps(recipeId)
+    }
+    suspend fun setRecipeSteps(recipeId: Long, steps: List<String>) {
+        recipeDao.clearRecipeSteps(recipeId)
+        if (steps.isNotEmpty()) {
+            recipeDao.insertRecipeSteps(
+                steps.mapIndexed { index, text ->
+                    RecipeStepEntity(
+                        idRecipe = recipeId,
+                        stepNumber = index + 1,
+                        text = text.trim()
+                    )
+                }
+            )
+        }
+    }
+
+
+
     suspend fun updateRecipePrice(recipeId: Long, priceKopecks: Long){
         require(priceKopecks > 0) {
             "Цена должна быть больше нуля"
@@ -138,4 +186,5 @@ class WarehouseRepository(
             "Блюдо не найдено"
         }
     }
+
 }
