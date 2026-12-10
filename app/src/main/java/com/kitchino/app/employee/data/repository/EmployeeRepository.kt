@@ -7,6 +7,9 @@ import com.kitchino.app.employee.data.EmployeeEntity
 import com.kitchino.app.employee.data.TrainingCardEntity
 import com.kitchino.app.employee.data.TrainingDao
 import com.kitchino.app.employee.data.TrainingProgressEntity
+import com.kitchino.app.auth.PinHasher
+import com.kitchino.app.employee.domain.AuditChain
+import com.kitchino.app.employee.domain.LoginResult
 
 class EmployeeRepository (
     private val employeeDao: EmployeeDao,
@@ -65,16 +68,27 @@ class EmployeeRepository (
         employeeDao.findByName(name)
 
 
-    /**
-     * Вход по имени и PIN (FR-12).
-     * Успех — сотрудник; неудача — null. Оба исхода пишутся в журнал аудита.
-     */
-    suspend fun login(name: String, pin: String): EmployeeEntity? {
-        val employee = employeeDao.findByName(name)
-        if (employee == null || employee.pinHash != pin) { // Простая проверка (заглушка)
-            return null
+    suspend fun login(name: String, pin: String): LoginResult {
+        val trimmed = name.trim()
+        val employee = employeeDao.findByName(trimmed)
+        if (employee == null) {
+            writeAudit(UNKNOWN_ACTOR, "LOGIN_FAILED", "Сотрудник «$trimmed» не найден")
+            return LoginResult.NotFound
         }
-        return employee
+        if (!PinHasher.verify(pin, employee.pinHash)) {
+            writeAudit(employee.id, "LOGIN_FAILED", "Неверный PIN сотрудника ${employee.name}")
+            return LoginResult.WrongPin
+        }
+        writeAudit(employee.id, "LOGIN", "Вход: ${employee.name}, роль ${employee.role}")
+        return LoginResult.Success(employee)
+    }
+
+    private suspend fun writeAudit(actorId: Long, action: String, payload: String) {
+        auditLogDao.insertLog(AuditChain.append(auditLogDao.getLastLog(), actorId, action, payload))
+    }
+
+    companion object {
+        const val UNKNOWN_ACTOR = 0L
     }
 
 

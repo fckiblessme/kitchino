@@ -24,7 +24,9 @@ import com.kitchino.app.dishbatch.ui.DishBatchViewModel
 import com.kitchino.app.employee.EmployeeDependencies
 import com.kitchino.app.employee.data.Role
 import com.kitchino.app.employee.domain.Action
-import com.kitchino.app.employee.ui.TrainingScreen
+import com.kitchino.app.employee.ui.CookingGuideScreen
+import com.kitchino.app.employee.ui.CookingGuideViewModel
+import com.kitchino.app.employee.ui.CookingGuideViewModelFactory
 import com.kitchino.app.employee.ui.audit.AuditScreen
 import com.kitchino.app.employee.ui.audit.AuditViewModel
 import com.kitchino.app.employee.ui.audit.AuditViewModelFactory
@@ -255,8 +257,17 @@ fun AppNavHost(
             arguments = listOf(navArgument(Destination.ARG_RECIPE_ID) { type = NavType.LongType })
         ) { backStackEntry ->
             val recipeId = backStackEntry.arguments?.getLong(Destination.ARG_RECIPE_ID) ?: 0L
-            SubScreen(title = "Обучение", onBack = { navController.popBackStack() }) {
-                TrainingScreen(recipeId = recipeId)
+            SubScreen(title = " Пошаговое приготовление", onBack = { navController.popBackStack() }) {
+                val cookingVm: CookingGuideViewModel = viewModel(
+                    factory = CookingGuideViewModelFactory(
+                        repository = employeeDependencies.repository,
+                        warehouseApi = warehouseDependencies.warehouseApi,
+                        employeeId = employeeDependencies.sessionManager.currentId(),
+                        recipeId = recipeId,
+                        loadSteps = { id -> warehouseDependencies.repository.getRecipeSteps(id) }
+                    )
+                )
+                CookingGuideScreen(viewModel = cookingVm)
             }
         }
         composable(Destination.EmployeeManagementScreen.route) {
