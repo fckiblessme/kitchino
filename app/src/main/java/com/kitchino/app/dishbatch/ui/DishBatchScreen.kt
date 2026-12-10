@@ -1,6 +1,5 @@
 package com.kitchino.app.dishbatch.ui
 
-import android.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -102,6 +101,7 @@ private enum class BatchSort(val label: String) {
 @Composable
 fun DishBatchScreen(viewModel: DishBatchViewModel) {
     val batches by viewModel.activeBatchesWithDecisions.collectAsState()
+    val isSelling by viewModel.isSelling.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(viewModel) {
         viewModel.messages.collect {
@@ -110,8 +110,9 @@ fun DishBatchScreen(viewModel: DishBatchViewModel) {
     }
     DishBatchContent(
         batches = batches,
+        isSelling = isSelling,
         onApply = { item -> viewModel.applyDecision(item) },
-        onSell = { item, qty -> viewModel.recordSale(item, qty) },
+        onSell = { item, qty, onSuccess -> viewModel.recordSale(item, qty, onSuccess) },
         onWriteOff = { item -> viewModel.writeOffBatch(item) },
         snackbarHostState = snackbarHostState
     )
@@ -120,8 +121,9 @@ fun DishBatchScreen(viewModel: DishBatchViewModel) {
 @Composable
 fun DishBatchContent(
     batches: List<BatchUI>,
+    isSelling: Boolean = false,
     onApply: (BatchUI) -> Unit,
-    onSell: (BatchUI, Int) -> Unit,
+    onSell: (BatchUI, Int, ()->Unit) -> Unit,
     onWriteOff: (BatchUI) -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
@@ -254,6 +256,7 @@ fun DishBatchContent(
                     ) { item ->
                         SwipeableBatchCard(
                             item = item,
+                            isSelling = isSelling,
                             nowMillis = nowMillis,
                             snackbarHostState = snackbarHostState,
                             onApply = onApply,
@@ -291,10 +294,11 @@ private fun remainingText(remainingMs: Long): String = when {
 @Composable
 private fun SwipeableBatchCard(
     item: BatchUI,
+    isSelling: Boolean = false,
     nowMillis: Long,
     snackbarHostState: SnackbarHostState,
     onApply: (BatchUI) -> Unit,
-    onSell: (BatchUI, Int) -> Unit,
+    onSell: (BatchUI, Int, ()->Unit) -> Unit,
     onWriteOff: (BatchUI) -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -372,11 +376,12 @@ private fun SwipeableBatchCard(
     ) {
         DishBatchCard(
             item = item,
+            isSelling = isSelling,
             nowMillis = nowMillis,
             onApply = {
                 onApply(item)
             },
-            onSell = { qty -> onSell(item, qty) },
+            onSell = { qty, onSuccess -> onSell(item, qty, onSuccess) },
             onWriteOff = { onWriteOff(item)}
         )
     }
@@ -386,9 +391,10 @@ private fun SwipeableBatchCard(
 @Composable
 private fun DishBatchCard(
     item: BatchUI,
+    isSelling: Boolean = false,
     nowMillis: Long,
     onApply: () -> Unit,
-    onSell: (Int) -> Unit,
+    onSell: (Int, ()->Unit) -> Unit,
     onWriteOff: (BatchUI) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
@@ -507,6 +513,7 @@ private fun DishBatchCard(
             ) {
                 Button(
                     onClick = { showDialog = true },
+                    enabled = !isSelling,
                     shape = ButtonCorner,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = DishButtonColor,
@@ -524,9 +531,12 @@ private fun DishBatchCard(
             if (showDialog) {
                 SellDialog(
                     item = item,
+                    isSelling = isSelling,
                     onConfirm = onSell,
-                    onWriteOff = onWriteOff,
-                    onDismiss = { showDialog = false }
+                    onWriteOff = {batch -> onWriteOff(batch)},
+                    onDismiss = { if(!isSelling){
+                        showDialog = false
+                    } }
                 )
             }
         }
@@ -536,7 +546,8 @@ private fun DishBatchCard(
 @Composable
 private fun SellDialog(
     item: BatchUI,
-    onConfirm: (Int) -> Unit,
+    isSelling: Boolean = false,
+    onConfirm: (Int, ()->Unit) -> Unit,
     onWriteOff: (BatchUI) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -616,12 +627,14 @@ private fun SellDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onConfirm(quantity)
-                    onDismiss()
+                    onConfirm(quantity, onDismiss)
                 },
-                enabled = quantity in 1..batchQuantity
+                enabled = !isSelling && quantity in 1..batchQuantity
             ) {
-                Text("Продать")
+                Text(if(isSelling)
+                    "Сохраняем"
+                else
+                "Продать")
             }
         },
         dismissButton = {
@@ -661,32 +674,32 @@ private fun sampleBatch(
     employeeName = employeeName
 )
 
-@Preview(showBackground = true, widthDp = 360, name = "Три решения")
-@Composable
-private fun DishBatchContentPreview() {
-    KitchinoTheme {
-        DishBatchContent(
-            batches = listOf(
-                sampleBatch(1, DecisionType.NO_ACTION, null, "Срок годности еще не подходит к концу", "Борщ", "Админ"),
-                sampleBatch(2, DecisionType.DISCOUNT, 20.0, "Менее 50% от срока жизни блюда", "Паста Карбонара", "Иван Петров"),
-                sampleBatch(3, DecisionType.WRITE_OFF, null, "Менее 5% от срока жизни блюда", "Салат Цезарь", "Мария Смирнова", expiresInMs = 25 * 60_000L)
-            ),
-            onApply = {},
-            onSell = { _, _ -> },
-            onWriteOff = {}
-        )
-    }
-}
-
-@Preview(showBackground = true, widthDp = 360, name = "Пустой список")
-@Composable
-private fun DishBatchEmptyPreview() {
-    KitchinoTheme {
-        DishBatchContent(
-            batches = emptyList(),
-            onApply = {},
-            onSell = { _, _ -> },
-            onWriteOff = {}
-        )
-    }
-}
+//@Preview(showBackground = true, widthDp = 360, name = "Три решения")
+//@Composable
+//private fun DishBatchContentPreview() {
+//    KitchinoTheme {
+//        DishBatchContent(
+//            batches = listOf(
+//                sampleBatch(1, DecisionType.NO_ACTION, null, "Срок годности еще не подходит к концу", "Борщ", "Админ"),
+//                sampleBatch(2, DecisionType.DISCOUNT, 20.0, "Менее 50% от срока жизни блюда", "Паста Карбонара", "Иван Петров"),
+//                sampleBatch(3, DecisionType.WRITE_OFF, null, "Менее 5% от срока жизни блюда", "Салат Цезарь", "Мария Смирнова", expiresInMs = 25 * 60_000L)
+//            ),
+//            onApply = {},
+//            onSell = { _, _ -> },
+//            onWriteOff = {}
+//        )
+//    }
+//}
+//
+//@Preview(showBackground = true, widthDp = 360, name = "Пустой список")
+//@Composable
+//private fun DishBatchEmptyPreview() {
+//    KitchinoTheme {
+//        DishBatchContent(
+//            batches = emptyList(),
+//            onApply = {},
+//            onSell = { _, _ -> },
+//            onWriteOff = {}
+//        )
+//    }
+//}
