@@ -10,7 +10,7 @@ kotlin = "2.2.10"
 composeBom = "2024.09.00"
 roomRuntime = "2.6.1"
 runtimeLivedata = "1.6.5"
-ksp = "2.2.10-1.0.13"
+ksp = "2.2.10-2.0.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

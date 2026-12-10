@@ -9,6 +9,9 @@ import java.security.MessageDigest
  */
 object AuditChain {
 
+    private const val HASH_ALGORITHM = "SHA-256"
+    private const val HEX_FORMAT = "%02x"
+
     fun computeHash(
         prevHash: String,
         actorId: Long,
@@ -17,8 +20,8 @@ object AuditChain {
         timestamp: Long
     ): String {
         val raw = "$prevHash|$actorId|$action|$payload|$timestamp"
-        val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray())
-        return digest.joinToString("") { "%02x".format(it) }
+        val digest = MessageDigest.getInstance(HASH_ALGORITHM).digest(raw.toByteArray())
+        return digest.joinToString("") { HEX_FORMAT.format(it) }
     }
 
     /** Создать запись, сцепленную с предыдущей (FR-14) */

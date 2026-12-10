@@ -22,12 +22,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Принимающая сторона обмена ПР №3 (Р2): отдельный процесс :auditd -->
         <service
-            android:name=".audit.AuditLogService"
-            android:exported="false"
-            android:process=":auditd" />
+            android:name=".employee.service.AuditService"
+            android:process=":audit_process" />
     </application>
+
 
 </manifest>

@@ -1,5 +1,7 @@
 package com.kitchino.app
 
+import android.os.StrictMode
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -30,7 +32,13 @@ import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import kotlinx.coroutines.launch
+import com.kitchino.app.BuildConfig
+import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
+import com.kitchino.app.employee.service.AuditService
+import com.kitchino.app.navigation.AppNavHost
+
 import java.io.File
+
 
 
 class MainActivity : ComponentActivity() {
@@ -72,6 +80,25 @@ class MainActivity : ComponentActivity() {
         Log.d("Kitchino", "Запуск: версия ${BuildConfig.VERSION_NAME} " +
                 "(${BuildConfig.BUILD_TYPE}), SHA ${BuildConfig.GIT_SHA}")
         enableEdgeToEdge()
+
+        val serviceIntent = Intent(this, AuditService::class.java)
+        startService(serviceIntent)
+
+        StrictMode.setThreadPolicy(
+            StrictMode.ThreadPolicy.Builder()
+                .detectDiskReads()
+                .detectDiskWrites()
+                .detectNetwork()
+                .penaltyLog()
+                .build()
+        )
+        StrictMode.setVmPolicy(
+            StrictMode.VmPolicy.Builder()
+                .detectLeakedSqlLiteObjects()
+                .detectLeakedClosableObjects()
+                .penaltyLog()
+                .build()
+        )
 
         lifecycleScope.launch {
             val employeeDao = database.returnEmployeeDao()

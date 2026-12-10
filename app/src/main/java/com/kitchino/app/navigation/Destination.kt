@@ -11,6 +11,7 @@ sealed class Destination(val route: String) {
     data object Recipes: Destination(ROUTE_RECIPES_SCREEN)
     data object AuditScreen : Destination(ROUTE_AUDIT_SCREEN)
     data object TrainingScreen : Destination(TRAINING_SCREEN_PATTERN)
+    data object EmployeeManagementScreen : Destination(ROUTE_EMPLOYEE_MANAGEMENT_SCREEN)
 
     companion object{
         private const val ROUTE_START_SCREEN = "start_screen"
@@ -25,6 +26,8 @@ sealed class Destination(val route: String) {
         const val TRAINING_SCREEN_PATTERN = "training_screen/{$ARG_RECIPE_ID}"
         const val RECIPE_EDITOR_PATTERN = "recipe_editor/{$ARG_RECIPE_ID}"
         fun trainingRoute(recipeId: Long): String = "training_screen/$recipeId"
+        private const val ROUTE_EMPLOYEE_MANAGEMENT_SCREEN = "employee_management_screen"
         fun editorRoute(recipeId: Long): String = "recipe_editor/$recipeId"
+
     }
 }
