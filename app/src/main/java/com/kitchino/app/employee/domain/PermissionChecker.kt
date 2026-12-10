@@ -7,6 +7,7 @@ class PermissionChecker {
 
         if (action == Action.MAKE_DISH) {
             return role == Role.COOK || role == Role.CASHIER || role == Role.MANAGER
+
         }
 
         if (action == Action.WRITE_OFF_PRODUCTS) {

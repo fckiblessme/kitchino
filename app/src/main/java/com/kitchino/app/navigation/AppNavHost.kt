@@ -1,11 +1,14 @@
 package com.kitchino.app.navigation
 
+
 import android.widget.Toast
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -19,6 +22,7 @@ import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.dishbatch.ui.DishBatchScreen
 import com.kitchino.app.dishbatch.ui.DishBatchViewModel
 import com.kitchino.app.employee.EmployeeDependencies
+import com.kitchino.app.employee.data.Role
 import com.kitchino.app.employee.domain.Action
 import com.kitchino.app.employee.ui.TrainingScreen
 import com.kitchino.app.employee.ui.audit.AuditScreen
@@ -38,6 +42,9 @@ import com.kitchino.app.warehouse.ui.ingredients.IngredientsViewModel
 import com.kitchino.app.warehouse.ui.ingredients.IngredientsViewModelFactory
 import com.kitchino.app.warehouse.ui.recipes.MakeDishViewModel
 import com.kitchino.app.warehouse.ui.recipes.MakeDishViewModelFactory
+import com.kitchino.app.warehouse.ui.recipes.RecipeEditorScreen
+import com.kitchino.app.warehouse.ui.recipes.RecipeEditorViewModel
+import com.kitchino.app.warehouse.ui.recipes.RecipeEditorViewModelFactory
 import com.kitchino.app.warehouse.ui.recipes.RecipesScreen
 import com.kitchino.app.warehouse.ui.recipes.RecipesViewModel
 import com.kitchino.app.warehouse.ui.recipes.RecipesViewModelFactory
@@ -64,6 +71,8 @@ fun AppNavHost(
     )
 
     val authState by authViewModel.state.collectAsState()
+    val currentUser = (authState as? AuthViewModel.State.LoggedIn)?.user
+    val canEditRecipes = currentUser?.role == Role.MANAGER
     LaunchedEffect(authState) {
         val s = authState
         if (s is AuthViewModel.State.LoggedIn) {
@@ -111,7 +120,6 @@ fun AppNavHost(
             )
         }
 
-
         composable(Destination.MenuScreen.route) {
             MenuScreen(
                 viewModel = authViewModel,
@@ -120,13 +128,14 @@ fun AppNavHost(
                         Action.MAKE_DISH ->
                             navController.navigate(Destination.Recipes.route)
                         Action.EDIT_RECIPE ->
-                            navController.navigate(Destination.Recipes.route)
+                            navController.navigate(Destination.editorRoute(0L))
                         Action.WRITE_OFF_PRODUCTS ->
                             navController.navigate(Destination.IngredientsScreen.route)
                         Action.APPLICATION_DISCOUNT ->
                             navController.navigate(Destination.DishBatchScreen.route)
                         Action.VIEW_AUDIT -> navController.navigate(Destination.AuditScreen.route)
                         Action.EMPLOYEE_MANAGEMENT -> navController.navigate(Destination.EmployeeManagementScreen.route)
+
                     }
                 },
                 onLogout = {
@@ -154,7 +163,7 @@ fun AppNavHost(
                     )
                 )
                 val state by vm.uiState.collectAsState()
-                IngredientsScreen(uiState = state)
+                IngredientsScreen(uiState = state, viewModel = vm)
             }
         }
 
@@ -171,13 +180,56 @@ fun AppNavHost(
                     )
                 )
                 val state by recipesVm.uiState.collectAsState()
-                RecipesScreen(uiState = state, makeDishViewModel = makeDishVm,  onStartTraining = { recipeId ->
-                    navController.navigate(Destination.trainingRoute(recipeId))
-            }
+                RecipesScreen(
+                    uiState = state,
+                    makeDishViewModel = makeDishVm,
+                    canEditRecipes = canEditRecipes,
+                    onCreateRecipe = {
+                        navController.navigate(Destination.editorRoute(0L))
+                    },
+                    onEditRecipe = { id ->
+                        navController.navigate(Destination.editorRoute(id))
+                    },
+                    onStartTraining = { recipeId ->
+                        navController.navigate(Destination.trainingRoute(recipeId))
+                    },
+                    onApplyFilter = { filter ->
+                        recipesVm.applyFilter(filter)
+                    }
                 )
-        }
+            }
         }
 
+        composable(
+            route = Destination.RECIPE_EDITOR_PATTERN,
+            arguments = listOf(navArgument(Destination.ARG_RECIPE_ID) { type = NavType.LongType })
+        ) { backStackEntry ->
+            val recipeId = backStackEntry.arguments?.getLong(Destination.ARG_RECIPE_ID) ?: 0L
+            val editorTitle = if (recipeId == 0L) "Новый рецепт" else "Редактор рецепта"
+            SubScreen(title = editorTitle, onBack = { navController.popBackStack() }) {
+                if (!canEditRecipes) {
+                    Text(
+                        text = "Недостаточно прав: редактирование рецептов доступно менеджеру",
+                        color = Color.DarkGray
+                    )
+                } else {
+                    val editorVm: RecipeEditorViewModel = viewModel(
+                        factory = RecipeEditorViewModelFactory(
+                            recipeId = recipeId,
+                            repository = warehouseDependencies.repository,
+                            saveRecipeUseCase = warehouseDependencies.saveRecipeUseCase,
+                            deleteRecipeUseCase = warehouseDependencies.deleteRecipeUseCase
+                        )
+                    )
+                    val editorState by editorVm.uiState.collectAsState()
+                    RecipeEditorScreen(
+                        uiState = editorState,
+                        viewModel = editorVm,
+                        onFinished = { navController.popBackStack() }
+                    )
+                }
+            }
+        }
         composable(Destination.AuditScreen.route) {
             SubScreen(title = "Журнал аудита", onBack = { navController.popBackStack() }) {
                 val auditVm: AuditViewModel = viewModel(
@@ -228,4 +280,3 @@ fun AppNavHost(
     }
     }
 }
-

@@ -1,0 +1,24 @@
+detekt-cli 1.23.8; commit c6e3263 (после исправления); command: ./tools/detekt/dishbatch.sh gate docs/quality/pz03/detekt-gate-after.txt
+......................
+
+22 kotlin files were analyzed.
+Complexity Report:
+	- 976 lines of code (loc)
+	- 789 source lines of code (sloc)
+	- 565 logical lines of code (lloc)
+	- 54 comment lines of code (cloc)
+	- 123 cyclomatic complexity (mcc)
+	- 82 cognitive complexity
+	- 0 number of total code smells
+	- 6% comment source ratio
+	- 217 mcc per 1,000 lloc
+	- 0 code smells per 1,000 lloc
+
+Project Statistics:
+	- number of properties: 110
+	- number of functions: 47
+	- number of classes: 33
+	- number of packages: 4
+	- number of kt files: 22
+
+Successfully generated plain text report at file:///Users/say10onme/kitchino/docs/quality/pz03/detekt-gate-after.txt

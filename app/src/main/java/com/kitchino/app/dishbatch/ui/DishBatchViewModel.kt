@@ -3,6 +3,8 @@ package com.kitchino.app.dishbatch.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.kitchino.app.audit.AuditEvent
+import com.kitchino.app.audit.AuditEventSender
 import com.kitchino.app.core.contracts.AuditApi
 import com.kitchino.app.core.contracts.EmployeeApi
 import com.kitchino.app.dishbatch.data.DecisionType
@@ -15,15 +17,33 @@ import com.kitchino.app.dishbatch.data.SalesLogEntity
 import com.kitchino.app.dishbatch.data.Status
 import com.kitchino.app.dishbatch.domain.DiscountDecision
 import com.kitchino.app.dishbatch.domain.DiscountDecisionProvider
+import com.kitchino.app.dishbatch.domain.HysteresisDiscountDecision
+import com.kitchino.app.dishbatch.domain.SalesVelocity
+import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
+import com.kitchino.app.employee.data.EmployeeDao
+import com.kitchino.app.warehouse.data.dao.RecipeDao
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5_000L
+
 data class BatchUI (
     val dishBatchEntity: DishBatchEntity,
-    val discountDecision: DiscountDecision
+    val discountDecision: DiscountDecision,
+    val dishName: String,
+    val employeeName: String,
+    val appliedDiscountPercent: Double? = null
+)
+
+private fun DiscountDecisionEntity.toDomainDecision() = DiscountDecision(
+    decisionType = decisionType,
+    discountPercent = discountPercent,
+    discountReason = reason.orEmpty()
 )
 
 class DishBatchViewModel(
@@ -32,23 +52,64 @@ class DishBatchViewModel(
     private val salesLogDao: SalesLogDao,
     private val decisionProvider: DiscountDecisionProvider,
     private val auditApi: AuditApi,
-    private val employeeApi: EmployeeApi
+    private val employeeApi: EmployeeApi,
+    private val recipeDao: RecipeDao,
+    private val employeeDao: EmployeeDao,
+    private val auditEventSender: AuditEventSender
 ) : ViewModel() {
-
-    val activeBatchesWithDecisions: StateFlow<List<BatchUI>> = batchDao.getAllBatches()
+    private val _messages = Channel<String>(Channel.BUFFERED)
+    val messages = _messages.receiveAsFlow()
+    val activeBatchesWithDecisions: StateFlow<List<BatchUI>> = batchDao.getLiveBatches()
         .map { batches ->
             val now = System.currentTimeMillis()
-            batches.map { batch -> BatchUI(batch, decisionProvider.recommendAction(batch, now)) }
+            val windowStart = now - SalesVelocity.OBSERVATION_WINDOW_MILLIS.toLong()
+            batches.map { batch ->
+                val dish = recipeDao.getRecipeById(batch.idDish)
+                val employee = employeeDao.findById(batch.idEmployee)
+                val sold = salesLogDao.getSoldQuantitySince(batch.idDish, windowStart)
+                val earliestSale = salesLogDao.getEarliestSale(batch.idDish, windowStart)
+                val velocity = SalesVelocity.calculatePortionsPerHour(
+                    sold, earliestSale, now, SalesVelocity.OBSERVATION_WINDOW_MILLIS
+                )
+                val previous = decisionDao.getLatestDecisionByBatch(batch.idDishBatch)?.toDomainDecision()
+                val decision = HysteresisDiscountDecision(
+                    previous,
+                    VelocityDiscountDecision(velocity, base = decisionProvider)
+                ).recommendAction(batch, now)
+                BatchUI(
+                    dishBatchEntity = batch,
+                    discountDecision = decision,
+                    dishName = dish?.dishName ?: "Блюдо #${batch.idDish}",
+                    employeeName = employee?.name ?: "Сотрудник #${batch.idEmployee}",
+                    appliedDiscountPercent = if(batch.status == Status.WITH_SALE && previous?.decisionType == DecisionType.DISCOUNT) {
+                        previous.discountPercent
+                    } else {
+                        null
+                    }
+                )
+            }
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS), emptyList())
 
     fun applyDecision(item: BatchUI) = viewModelScope.launch {
+        val empId = employeeApi.getCurrentEmployeeId()
+        val action = when (item.discountDecision.decisionType) {
+            DecisionType.WRITE_OFF -> "WRITE_OFF_PRODUCTS"
+            DecisionType.DISCOUNT -> "APPLICATION_DISCOUNT"
+            DecisionType.NO_ACTION -> {_messages.send("Для этой партии нет рекомендованного действия")
+            return@launch}
+        }
+        if(!employeeApi.hasPermission(empId, action)) {
+            _messages.send("Недостаточно прав для этого действия")
+            return@launch
+        }
+        val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
         decisionDao.insertNewDecision(
             DiscountDecisionEntity(
                 0, item.dishBatchEntity.idDishBatch,
                 item.discountDecision.decisionType,
                 item.discountDecision.discountPercent,
-                System.currentTimeMillis(), "System",
+                System.currentTimeMillis(), author,
                 item.discountDecision.discountReason
             )
         )
@@ -60,11 +121,54 @@ class DishBatchViewModel(
             DecisionType.NO_ACTION -> {}
         }
 
-        val empId = employeeApi.getCurrentEmployeeId()
         auditApi.logAction(
             actorId = empId,
             action = item.discountDecision.decisionType.name,
             payload = "batch=${item.dishBatchEntity.idDishBatch} reason=${item.discountDecision.discountReason}"
+        )
+
+        auditEventSender.send(
+            listOf(
+                AuditEvent(
+                    batchId = item.dishBatchEntity.idDishBatch,
+                    action = item.discountDecision.decisionType.name,
+                    discountPercent = item.discountDecision.discountPercent,
+                    reason = item.discountDecision.discountReason
+                )
+            )
+        )
+    }
+
+    fun writeOffBatch(item: BatchUI) = viewModelScope.launch {
+        val empId = employeeApi.getCurrentEmployeeId()
+        if (!employeeApi.hasPermission(empId, "WRITE_OFF_PRODUCTS")){
+            _messages.send("Недостаточно прав для списания")
+            return@launch
+        }
+        val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
+        decisionDao.insertNewDecision(
+            DiscountDecisionEntity(
+                0, item.dishBatchEntity.idDishBatch,
+                DecisionType.WRITE_OFF, null,
+                System.currentTimeMillis(), author,
+                "Списано вручную (свайп)"
+            )
+        )
+        batchDao.updateExistingBatch(item.dishBatchEntity.copy(status = Status.WRITTEN_OFF))
+        auditApi.logAction(
+            actorId = empId,
+            action = DecisionType.WRITE_OFF.name,
+            payload = "batch=${item.dishBatchEntity.idDishBatch} reason=manual_swipe"
+        )
+        auditEventSender.send(
+            listOf(
+                AuditEvent(
+                    batchId = item.dishBatchEntity.idDishBatch,
+                    action = DecisionType.WRITE_OFF.name,
+                    discountPercent = null,
+                    reason = "Списано вручную (свайп)"
+                )
+            )
         )
     }
 
@@ -94,12 +198,16 @@ class DishBatchViewModelFactory(
     private val salesLogDao: SalesLogDao,
     private val decisionProvider: DiscountDecisionProvider,
     private val auditApi: AuditApi,
-    private val employeeApi: EmployeeApi
+    private val employeeApi: EmployeeApi,
+    private val recipeDao: RecipeDao,
+    private val employeeDao: EmployeeDao,
+    private val auditEventSender: AuditEventSender
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         @Suppress("UNCHECKED_CAST")
         return DishBatchViewModel(
-            batchDao, decisionDao, salesLogDao, decisionProvider, auditApi, employeeApi
+            batchDao, decisionDao, salesLogDao, decisionProvider, auditApi, employeeApi,
+            recipeDao, employeeDao, auditEventSender
         ) as T
     }
 }

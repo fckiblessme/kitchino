@@ -1,0 +1,11 @@
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+
+style:
+  UnusedParameter:
+    active: true
+
+complexity:
+  LongParameterList:
+    active: true

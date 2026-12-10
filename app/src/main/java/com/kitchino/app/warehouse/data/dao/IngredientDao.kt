@@ -38,4 +38,9 @@ interface IngredientDao {
     @Delete
     suspend fun deleteIngredient(ingredient: IngredientEntity)
 
+    @Query("select distinct category from ingredient where category != '' order by category")
+    fun observeCategories(): Flow<List<String>>
+
+    @Query("select distinct subcategory from ingredient where subcategory != '' order by subcategory")
+    fun observeSubcategories(): Flow<List<String>>
 }

@@ -1,0 +1,26 @@
+detekt-cli 1.23.8; commit e18cf10 (до исправления); command: ./tools/detekt/dishbatch.sh gate docs/quality/pz03/detekt-gate-before.txt
+MagicNumber - [rateBoost] at dishbatch/domain/DaySimulation.kt:45:9 - Signature=DaySimulation.kt$DaySimulation$20.0
+MagicNumber - [rateBoost] at dishbatch/domain/DaySimulation.kt:45:17 - Signature=DaySimulation.kt$DaySimulation$1.5
+MagicNumber - [rateBoost] at dishbatch/domain/DaySimulation.kt:46:9 - Signature=DaySimulation.kt$DaySimulation$50.0
+MagicNumber - [rateBoost] at dishbatch/domain/DaySimulation.kt:46:17 - Signature=DaySimulation.kt$DaySimulation$2.5
+MagicNumber - [simulateDish] at dishbatch/domain/DaySimulation.kt:102:72 - Signature=DaySimulation.kt$DaySimulation$100.0
+MagicNumber - [simulateDish] at dishbatch/domain/DaySimulation.kt:111:43 - Signature=DaySimulation.kt$DaySimulation$3_600_000.0
+MagicNumber - [hoursUntilExpiry] at dishbatch/domain/VelocityDiscountDecision.kt:19:76 - Signature=VelocityDiscountDecision.kt$VelocityDiscountDecision$3_600_000.0
+MagicNumber - [recommendAction] at dishbatch/domain/VelocityDiscountDecision.kt:24:61 - Signature=VelocityDiscountDecision.kt$VelocityDiscountDecision$20.0
+MagicNumber - [recommendAction] at dishbatch/domain/VelocityDiscountDecision.kt:26:57 - Signature=VelocityDiscountDecision.kt$VelocityDiscountDecision$50.0
+MagicNumber - [recommendAction] at dishbatch/domain/VelocityDiscountDecision.kt:29:65 - Signature=VelocityDiscountDecision.kt$VelocityDiscountDecision$50.0
+MagicNumber - [recommendAction] at dishbatch/domain/ExpiryDiscountDecision.kt:30:44 - Signature=ExpiryDiscountDecision.kt$ExpiryDiscountDecision$50.0
+MagicNumber - [recommendAction] at dishbatch/domain/ExpiryDiscountDecision.kt:35:44 - Signature=ExpiryDiscountDecision.kt$ExpiryDiscountDecision$20.0
+MagicNumber - [rounded] at dishbatch/domain/DiscountThresholds.kt:18:42 - Signature=DiscountThresholds.kt$DiscountThresholds$1000.0
+MagicNumber - [rounded] at dishbatch/domain/DiscountThresholds.kt:18:52 - Signature=DiscountThresholds.kt$DiscountThresholds$10.0
+MagicNumber - [activeBatchesWithDecisions] at dishbatch/ui/DishBatchViewModel.kt:81:65 - Signature=DishBatchViewModel.kt$DishBatchViewModel$5000
+MagicNumber - [lifeHours] at experiment/DishBatchProcessing.kt:28:29 - Signature=DishBatchProcessing.kt$DishBatchProcessing$4L
+MagicNumber - [lifeHours] at experiment/DishBatchProcessing.kt:28:49 - Signature=DishBatchProcessing.kt$DishBatchProcessing$45
+MagicNumber - [lifeMillis] at experiment/DishBatchProcessing.kt:29:42 - Signature=DishBatchProcessing.kt$DishBatchProcessing$3_600_000L
+MagicNumber - [elapsedRatio] at experiment/DishBatchProcessing.kt:30:54 - Signature=DishBatchProcessing.kt$DishBatchProcessing$1.05
+MagicNumber - [quantity] at experiment/DishBatchProcessing.kt:33:47 - Signature=DishBatchProcessing.kt$DishBatchProcessing$30
+MagicNumber - [velocity] at experiment/DishBatchProcessing.kt:34:54 - Signature=DishBatchProcessing.kt$DishBatchProcessing$0.15
+MagicNumber - [velocity] at experiment/DishBatchProcessing.kt:34:70 - Signature=DishBatchProcessing.kt$DishBatchProcessing$0.2
+MagicNumber - [velocity] at experiment/DishBatchProcessing.kt:34:98 - Signature=DishBatchProcessing.kt$DishBatchProcessing$6.0
+MagicNumber - [buildBatches] at experiment/DishBatchProcessing.kt:39:54 - Signature=DishBatchProcessing.kt$DishBatchProcessing$50
+MagicNumber - [buildBatches] at experiment/DishBatchProcessing.kt:40:58 - Signature=DishBatchProcessing.kt$DishBatchProcessing$10

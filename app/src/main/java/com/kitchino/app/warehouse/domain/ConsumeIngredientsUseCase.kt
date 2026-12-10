@@ -3,16 +3,25 @@ package com.kitchino.app.warehouse.domain
 import androidx.room.withTransaction
 import com.kitchino.app.core.contracts.ConsumeResult
 import com.kitchino.app.core.contracts.MissingIngredient
+import com.kitchino.app.core.contracts.EmployeeApi
 import com.kitchino.app.data.AppDatabase
+import com.kitchino.app.dishbatch.data.DishBatchEntity
+import com.kitchino.app.dishbatch.data.Status
 import com.kitchino.app.warehouse.data.entity.ConsumptionLogEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import kotlin.collections.isNotEmpty
 import android.util.Log
 import com.kitchino.app.BuildConfig
+import java.util.concurrent.TimeUnit
 
 class ConsumeIngredientsUseCase(
-    private val database: AppDatabase
+    private val database: AppDatabase,
+    private val employeeApi: EmployeeApi,
+    private val reportWriter: ConsumptionReportWriter? = null
 ) {
+
+    // Срок жизни приготовленного блюда (2 часа) — вынесен в константу, чтобы легко менять
+    private val dishShelfLifeMs: Long = TimeUnit.HOURS.toMillis(2L)
 
     suspend fun execute(recipeId: Long, batchSize: Int): ConsumeResult {
         // Проверка количества порций
@@ -31,7 +40,7 @@ class ConsumeIngredientsUseCase(
         val composition = database.returnRecipeDao().getRecipeComposition(recipeId)
         if (composition.isEmpty()) {
             // Рецепт без состава
-            return ConsumeResult.Success
+            return ConsumeResult.Success()
         }
 
         // Проверка хватает ли ингредиентов
@@ -42,6 +51,7 @@ class ConsumeIngredientsUseCase(
 
         // Списание ингредиентов
         val now = System.currentTimeMillis()
+        val employeeId = employeeApi.getCurrentEmployeeId()
         database.withTransaction {
             for (component in composition) {
                 // Вычисление размера списания
@@ -60,9 +70,39 @@ class ConsumeIngredientsUseCase(
                     )
                 )
             }
+
+            // Создание партии готовых блюд — именно она попадает на экран DishBatchScreen
+            database.returnDishBatchDao().insertNewBatch(
+                DishBatchEntity(
+                    idDish = recipeId, // в текущей схеме idDish = id рецепта
+                    idEmployee = employeeId,
+                    quantity = batchSize,
+                    madeAt = now,
+                    expiresAt = now + dishShelfLifeMs,
+                    status = Status.ACTIVE,
+                    basePriceKopecks = recipe.priceKopecks
+                )
+            )
         }
 
-        return ConsumeResult.Success
+        var reportPath: String? = null
+        var reportError: String? = null
+        val writer = reportWriter
+        if (writer != null) {
+            val rows = composition.map { component ->
+                ReportRow(
+                    ingredient = component.idIngredient.toString(),
+                    amount = component.amountPerUnit * batchSize,
+                    timestamp = now
+                )
+            }
+            when (val reportResult = writer.write(rows)) {
+                is ReportWriteResult.Ok -> reportPath = reportResult.path
+                is ReportWriteResult.Error -> reportError = reportResult.message
+            }
+        }
+
+        return ConsumeResult.Success(reportPath = reportPath, reportError = reportError)
     }
 
     // Проверка чего и сколько не хватает для списания

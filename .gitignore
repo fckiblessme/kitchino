@@ -33,3 +33,7 @@ google-services.json
 
 # Android Profiling
 *.hprof
+	ools/warehouse/out/
+
+# Local detekt CLI cache
+.detekt/
