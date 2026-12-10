@@ -18,6 +18,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Yellow
 import androidx.compose.ui.layout.ContentScale
@@ -40,17 +42,25 @@ onRegisterClick: () -> Unit){
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(color = StartScreenColor),
+                .background(color = MaterialTheme.colorScheme.background),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(R.drawable.logo),
-                contentDescription = "Логотип Кухняо",
+            Spacer(modifier = Modifier.height(220.dp))
+            androidx.compose.foundation.layout.Box(
                 modifier = Modifier
-                    .padding(top = 220.dp)
-                    .size(180.dp),
-                contentScale = ContentScale.Fit
-            )
+                    .size(180.dp)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(percent = 30))
+            ) {
+                // У исходника белые поля: увеличиваем изображение внутри обрезанной рамки.
+                Image(
+                    painter = painterResource(R.drawable.logo),
+                    contentDescription = "Логотип Кухняо",
+                    modifier = Modifier
+                        .matchParentSize()
+                        .graphicsLayer(scaleX = 1.22f, scaleY = 1.22f),
+                    contentScale = ContentScale.Crop
+                )
+            }
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(text = "Кухняо",
@@ -68,7 +78,7 @@ onRegisterClick: () -> Unit){
                 ) {
                 Text(
                     text = "Вход",
-                    color = StartScreenColor,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -85,7 +95,7 @@ onRegisterClick: () -> Unit){
                 ) {
                 Text(
                     text = "Регистрация",
-                    color = StartScreenColor,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )

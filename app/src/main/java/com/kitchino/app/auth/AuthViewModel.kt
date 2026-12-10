@@ -65,7 +65,12 @@ class AuthViewModel(private val dao: EmployeeDao) : ViewModel() {
             val id = dao.insertEmployee(
                 EmployeeEntity(name = name, role = role, pinHash = hash)
             )
-            _state.value = State.Registered(id)
+            val user = dao.findById(id)
+            if(user == null) {
+                _state.value = State.Error("Сотрудник создан, но вход не выполнен. Войдите через экран входа.")
+                return@launch
+            }
+            _state.value = State.LoggedIn(user)
         } catch (e: Exception){
             _state.value = State.Error(e.message ?: "Ошибка")
         }

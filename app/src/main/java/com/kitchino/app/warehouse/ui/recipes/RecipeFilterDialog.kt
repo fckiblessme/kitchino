@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,9 +44,9 @@ fun RecipeFilterDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = {
-            Text("Фильтрация рецептов", fontWeight = FontWeight.Bold, color = Color.Black)
+            Text("Фильтрация рецептов", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
         },
         text = {
             LazyVerticalGrid(
@@ -81,7 +82,7 @@ fun RecipeFilterDialog(
                     )
                 }
             ) {
-                Text("Применить", color = Color.Black, fontWeight = FontWeight.Bold)
+                Text("Применить", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -89,10 +90,10 @@ fun RecipeFilterDialog(
                 TextButton(
                     onClick = { onApply(RecipeFilter()) }
                 ) {
-                    Text("Сбросить", color = Color.DarkGray)
+                    Text("Сбросить", color = MaterialTheme.colorScheme.primary)
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Отмена", color = Color.DarkGray)
+                    Text("Отмена", color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -109,13 +110,13 @@ private fun LazyGridScope.chipSection(
         Text(
             text = title,
             fontWeight = FontWeight.Bold,
-            color = Color.Black,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(top = 8.dp)
         )
     }
     if (options.isEmpty()) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            Text("Нет вариантов", fontSize = 12.sp, color = Color.DarkGray)
+            Text("Нет вариантов", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     items(options) { option ->
@@ -126,8 +127,8 @@ private fun LazyGridScope.chipSection(
             },
             label = { Text(option) },
             colors = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = Color.Black,
-                selectedLabelColor = Color.White
+                selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer
             )
         )
     }

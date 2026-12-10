@@ -45,7 +45,7 @@ fun RecipeDetailScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(StartScreenColor)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -61,7 +61,7 @@ fun RecipeDetailScreen(
                     Icon(
                         imageVector = Icons.Filled.ArrowBack,
                         contentDescription = "Назад",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -70,14 +70,14 @@ fun RecipeDetailScreen(
             Text(
                 text = recipe.dishName,
                 style = MaterialTheme.typography.headlineLarge,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Bold
             )
             if (recipe.description.isNotBlank()) {
                 Text(
                     text = recipe.description,
                     fontSize = 14.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -88,7 +88,7 @@ fun RecipeDetailScreen(
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f),
                 shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Box(
@@ -97,7 +97,7 @@ fun RecipeDetailScreen(
                 ) {
                     Text(
                         text = "Изображение блюда",
-                        color = Color.LightGray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -108,12 +108,12 @@ fun RecipeDetailScreen(
                 text = "Ингредиенты",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(Modifier.height(8.dp))
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
@@ -126,7 +126,7 @@ fun RecipeDetailScreen(
                         Text(
                             text = "— состав не указан",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.DarkGray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
                         recipe.ingredients.forEach { ingredient ->
@@ -137,12 +137,12 @@ fun RecipeDetailScreen(
                                 Text(
                                     text = "• ${ingredient.name}",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
                                     text = "${ingredient.amountPerUnit} ${ingredient.unit}",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.DarkGray
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -156,12 +156,12 @@ fun RecipeDetailScreen(
                 text = "Шаги приготовления",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(Modifier.height(8.dp))
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
@@ -174,24 +174,22 @@ fun RecipeDetailScreen(
                         Text(
                             text = "Шаги приготовления не добавлены.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.DarkGray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
                         recipe.steps.forEachIndexed { index, step ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
+                            Row(modifier = Modifier.fillMaxWidth()) {
                                 Text(
                                     text = "${index + 1}.",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.Black,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(end = 8.dp)
                                 )
                                 Text(
                                     text = step,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.Black
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -213,8 +211,8 @@ fun RecipeDetailScreen(
                 onClick = onMakeDish,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Black,
-                    contentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Text("Приготовить")

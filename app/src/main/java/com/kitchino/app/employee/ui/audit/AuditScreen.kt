@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +48,12 @@ fun AuditScreen(uiState: AuditUiState,  onSendMessage: (String) -> Unit, onExpor
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (uiState.tamperedId == null) LightGreen else LightRed
+                containerColor = if (uiState.tamperedId == null) LightGreen else LightRed,
+                contentColor = if (uiState.tamperedId == null) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onErrorContainer
+                }
             )
         ) {
             Text(
@@ -79,7 +85,8 @@ fun AuditScreen(uiState: AuditUiState,  onSendMessage: (String) -> Unit, onExpor
                 Button(
                     onClick = { onExportFile(true) }, // true = с ошибкой
                     colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                        containerColor = androidx.compose.ui.graphics.Color.Red
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
                     ),
                     modifier = Modifier.weight(1f)
                 ) {

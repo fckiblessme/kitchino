@@ -17,7 +17,10 @@ data class SalesLogEntity(
     // Количество
     val quantity: Int,
     // Время продажи
-    val timestamp: Long
+    val timestamp: Long,
+    val unitPriceKopecks: Long? = null,
+    val appliedDiscountPercent: Double? = null,
+    val totalKopecks: Long? = null
 )
 
 

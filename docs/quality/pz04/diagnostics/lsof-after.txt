@@ -1,11 +1,11 @@
-# lsof -p 17800 -a -Fn   (всего строк: 443)
-p17800
+# lsof -p 36999 -a -Fn   (всего строк: 443)
+p36999
 fcwd
 n/Users/say10onme/kitchino/app
 ftxt
 n/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java
 ftxt
-n/private/var/folders/q5/fg3pcrks5650sp5k49f84kjr0000gn/T/hsperfdata_say10onme/17800
+n/private/var/folders/q5/fg3pcrks5650sp5k49f84kjr0000gn/T/hsperfdata_say10onme/36999
 ftxt
 n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libjli.dylib
 ftxt
@@ -17,13 +17,13 @@ n/System/Library/CoreServices/SystemVersion.bundle/English.lproj/SystemVersion.s
 ftxt
 n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libjava.dylib
 ftxt
-n/private/var/db/diagnostics/logd/.plist-cache.Pxz89F2x
+n/private/var/db/diagnostics/logd/.plist-cache.rhuZpAbp
 ftxt
-n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libzip.dylib
+n/usr/lib/dyld
 ftxt
 n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libextnet.dylib
 ftxt
-n/usr/lib/dyld
+n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libzip.dylib
 ftxt
 n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/libnet.dylib
 ftxt
@@ -39,9 +39,9 @@ n/usr/share/icu/icudt78l.dat
 f0
 n
 f1
-n->0x4b1d8ac1f0a324e2
+n->0xb26721cf0a4d2d0
 f2
-n->0xd0db30707b50ba00
+n->0xcbf13e9d7b1e8d87
 f3
 n/Applications/Android Studio.app/Contents/jbr/Contents/Home/lib/modules
 f4
@@ -345,9 +345,9 @@ n/Users/say10onme/kitchino/app/build/tmp/.cache/expanded/zip_27729b840c216bdc69a
 f153
 n
 f154
-n[ctl com.apple.netsrc id 7 unit 39]
+n[ctl com.apple.netsrc id 10 unit 66]
 f155
-n->0x28e344dd28ca34cc
+n->0x45e1c4132226461b
 f156
 n/Users/say10onme/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/lib/gradle-classloaders-9.6.0.jar
 f157
@@ -429,16 +429,16 @@ n/dev/urandom
 f195
 n->(none)
 f196
-nlocalhost:61584->localhost:61583
+nlocalhost:54445->localhost:54444
 f197
 ncount=0, state=0xa
 f198
-n->0x7d1d9c1cf2cc8c06
+n->0x941f244d74a71951
 f199
-n->0xaeacaf6e4d847bbb
+n->0xa1a38175ee45f015
 f201
-n->0xa22a667c42b93114
+n->0xc9cf7a6777de9c74
 f202
-n->0x603efe61dfea8650
+n->0xb1b2b0d0773a5f46
 f204
 n
