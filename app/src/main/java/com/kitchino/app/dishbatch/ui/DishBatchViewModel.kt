@@ -176,11 +176,29 @@ class DishBatchViewModel(
         if (soldQuantity <= 0) return
         val sold = minOf(soldQuantity, item.dishBatchEntity.quantity)
         viewModelScope.launch {
+            if(item.dishBatchEntity.expiresAt <= System.currentTimeMillis()) {
+                _messages.send("Нельзя травить гостей просрочкой. Спишите блюдо")
+                return@launch
+            }
+            val unitPrice = calculateBatchUnitPrice(
+                item.dishBatchEntity.basePriceKopecks,
+                item.appliedDiscountPercent
+            )
+
+            val total = try {
+                unitPrice?.let { Math.multiplyExact(it, sold.toLong())}
+            } catch (e: ArithmeticException) {
+                _messages.send("Слишком большая сумма продажи")
+                return@launch
+            }
             salesLogDao.insertNewSale(
                 SalesLogEntity(
                     idDish = item.dishBatchEntity.idDish,
                     quantity = sold,
-                    timestamp = System.currentTimeMillis()
+                    timestamp = System.currentTimeMillis(),
+                    unitPriceKopecks = unitPrice,
+                    appliedDiscountPercent = item.appliedDiscountPercent,
+                    totalKopecks = total
                 )
             )
             val newQuantity = item.dishBatchEntity.quantity - sold
@@ -188,6 +206,15 @@ class DishBatchViewModel(
             batchDao.updateExistingBatch(
                 item.dishBatchEntity.copy(quantity = newQuantity, status = newStatus)
             )
+            val empId = employeeApi.getCurrentEmployeeId()
+            val unitPriceText = unitPrice?.let {
+                java.math.BigDecimal.valueOf(it, 2).toPlainString().replace('.', ',') +
+                        "Р"
+            } ?: "не задана"
+            val totalText = total?.let { java.math.BigDecimal.valueOf(it, 2).toPlainString().replace('.', ',')+ "Р"} ?: "неизвестна"
+            auditApi.logAction(actorId = empId, action = "SALE", payload = "Продажа: ${item.dishName};" +
+            "партия №${item.dishBatchEntity.idDishBatch};" + "количество: $sold;" + "цена за порцию: ${unitPriceText};" + "скидка: ${item.appliedDiscountPercent ?: 0.0}%;" +
+            "сумма: $totalText")
         }
     }
 }
