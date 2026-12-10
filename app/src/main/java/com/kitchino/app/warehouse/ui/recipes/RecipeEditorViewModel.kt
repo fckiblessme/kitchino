@@ -9,6 +9,7 @@ import com.kitchino.app.warehouse.domain.DeleteRecipeUseCase
 import com.kitchino.app.warehouse.domain.RecipeAttributes
 import com.kitchino.app.warehouse.domain.RecipeCompositionDraft
 import com.kitchino.app.warehouse.domain.RecipeDraft
+import com.kitchino.app.warehouse.domain.RecipeStepDraft
 import com.kitchino.app.warehouse.domain.RecipeValidationError
 import com.kitchino.app.warehouse.domain.SaveRecipeResult
 import com.kitchino.app.warehouse.domain.SaveRecipeUseCase
@@ -37,6 +38,11 @@ data class CompositionRow(
     val amount: String = ""
 )
 
+data class StepRow(
+    val rowId: Long,
+    val text: String = ""
+)
+
 enum class RecipeEditorStatus {
     LOADING,
     NEW,
@@ -54,7 +60,11 @@ sealed interface RecipeEditorError {
 data class RecipeEditorUiState(
     val attributes: RecipeAttributes = RecipeAttributes(),
     val ingredients: List<IngredientOption> = emptyList(),
+    val dishTypes: List<String> = emptyList(),
+    val allTechnologies: List<String> = emptyList(),
+    val allowedTechnologies: List<String> = emptyList(),
     val composition: List<CompositionRow> = emptyList(),
+    val steps: List<StepRow> = emptyList(),
     val status: RecipeEditorStatus = RecipeEditorStatus.LOADING,
     val isSaving: Boolean = false,
     val error: RecipeEditorError? = null
@@ -86,11 +96,17 @@ class RecipeEditorViewModel(
                     unit = entity.unit
                 )
             }
+            val dishTypes = repository.observeDishTypes().first()
+            val allTechnologies = repository.observeCookingTechnologies().first()
 
             if (recipeId == 0L) {
                 _uiState.value = RecipeEditorUiState(
                     ingredients = ingredients,
+                    dishTypes = dishTypes,
+                    allTechnologies = allTechnologies,
+                    allowedTechnologies = allTechnologies,
                     composition = listOf(newRow()),
+                    steps = listOf(newStepRow()),
                     status = RecipeEditorStatus.NEW
                 )
                 return@launch
@@ -100,6 +116,8 @@ class RecipeEditorViewModel(
             if (recipe == null) {
                 _uiState.value = RecipeEditorUiState(
                     ingredients = ingredients,
+                    dishTypes = dishTypes,
+                    allTechnologies = allTechnologies,
                     status = RecipeEditorStatus.MISSING
                 )
                 return@launch
@@ -111,6 +129,9 @@ class RecipeEditorViewModel(
                     amount = formatAmount(component.amountPerUnit)
                 )
             }
+            val stepRows = repository.getRecipeSteps(recipeId).map { step ->
+                newStepRow(text = step.text)
+            }
 
             _uiState.value = RecipeEditorUiState(
                 attributes = RecipeAttributes(
@@ -121,9 +142,75 @@ class RecipeEditorViewModel(
                     isReadyMade = recipe.isReadyMade
                 ),
                 ingredients = ingredients,
+                dishTypes = dishTypes,
+                allTechnologies = allTechnologies,
+                allowedTechnologies = technologiesFor(recipe.category, allTechnologies),
                 composition = if (rows.isEmpty()) listOf(newRow()) else rows,
+                steps = if (stepRows.isEmpty()) listOf(newStepRow()) else stepRows,
                 status = RecipeEditorStatus.READY
             )
+        }
+    }
+
+    fun addStepRow() {
+        update { it.copy(steps = it.steps + newStepRow(), error = null) }
+    }
+
+    fun removeStepRow(rowId: Long) {
+        update { state ->
+            if (state.steps.size <= 1) {
+                state
+            } else {
+                state.copy(
+                    steps = state.steps.filterNot { row -> row.rowId == rowId },
+                    error = null
+                )
+            }
+        }
+    }
+
+    fun setStepText(rowId: Long, text: String) {
+        update { state ->
+            state.copy(
+                steps = state.steps.map { row ->
+                    if (row.rowId == rowId) {
+                        row.copy(text = text.take(MAX_DESCRIPTION_LENGTH))
+                    } else {
+                        row
+                    }
+                },
+                error = null
+            )
+        }
+    }
+
+    fun moveStepUp(rowId: Long) {
+        update { state ->
+            val index = state.steps.indexOfFirst { it.rowId == rowId }
+            if (index <= 0) {
+                state
+            } else {
+                val steps = state.steps.toMutableList()
+                val temp = steps[index - 1]
+                steps[index - 1] = steps[index]
+                steps[index] = temp
+                state.copy(steps = steps.toList(), error = null)
+            }
+        }
+    }
+
+    fun moveStepDown(rowId: Long) {
+        update { state ->
+            val index = state.steps.indexOfFirst { it.rowId == rowId }
+            if (index < 0 || index >= state.steps.size - 1) {
+                state
+            } else {
+                val steps = state.steps.toMutableList()
+                val temp = steps[index + 1]
+                steps[index + 1] = steps[index]
+                steps[index] = temp
+                state.copy(steps = steps.toList(), error = null)
+            }
         }
     }
 
@@ -136,7 +223,39 @@ class RecipeEditorViewModel(
     }
 
     fun setCategory(value: String) {
-        updateAttributes { it.copy(category = value.take(MAX_TEXT_LENGTH)) }
+        val category = value.take(MAX_TEXT_LENGTH)
+        updateAttributes { it.copy(category = category) }
+        reloadAllowedTechnologies(category)
+    }
+
+    private fun reloadAllowedTechnologies(category: String) {
+        viewModelScope.launch {
+            val technologies = technologiesFor(category, _uiState.value.allTechnologies)
+            update { state ->
+                val current = state.attributes.cookingTechnology
+                val mustReset = technologies.isNotEmpty() && current !in technologies
+                state.copy(
+                    allowedTechnologies = technologies,
+                    attributes = if (mustReset) {
+                        state.attributes.copy(cookingTechnology = "")
+                    } else {
+                        state.attributes
+                    },
+                    error = null
+                )
+            }
+        }
+    }
+
+    private suspend fun technologiesFor(
+        category: String,
+        allTechnologies: List<String>
+    ): List<String> {
+        return if (category.isBlank()) {
+            allTechnologies
+        } else {
+            repository.technologiesForDishType(category)
+        }
     }
 
     fun setCookingTechnology(value: String) {
@@ -277,6 +396,12 @@ class RecipeEditorViewModel(
         return row
     }
 
+    private fun newStepRow(text: String = ""): StepRow {
+        val row = StepRow(rowId = nextRowId, text = text)
+        nextRowId += 1
+        return row
+    }
+
     private fun sanitizeAmount(raw: String): String {
         val filtered = raw
             .filter { it.isDigit() || it == '.' || it == ',' }
@@ -293,6 +418,7 @@ class RecipeEditorViewModel(
     }
 }
 
+
 private fun formatAmount(value: Double): String {
     return if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
 }
@@ -305,10 +431,14 @@ private fun RecipeEditorUiState.toDraft(recipeId: Long): RecipeDraft {
             amountPerUnit = row.amount.toDoubleOrNull() ?: 0.0
         )
     }
+    val draftSteps = steps
+        .map { RecipeStepDraft(text = it.text.trim()) }
+        .filter { it.text.isNotEmpty() }
     return RecipeDraft(
         id = if (status == RecipeEditorStatus.NEW) 0L else recipeId,
         attributes = attributes,
-        composition = draftComposition
+        composition = draftComposition,
+        steps = draftSteps
     )
 }
 

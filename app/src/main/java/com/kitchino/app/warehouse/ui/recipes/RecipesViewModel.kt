@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.Flow
 
 private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5000L
 
@@ -27,7 +28,8 @@ data class RecipeWithComposition(
     val description: String,
     val category: String,
     val cookingTechnology: String,
-    val ingredients: List<RecipeIngredientDisplay>
+    val ingredients: List<RecipeIngredientDisplay>,
+    val steps: List<String> = emptyList()
 )
 
 data class RecipeFilter(
@@ -42,11 +44,22 @@ data class RecipeFilter(
     }
 }
 
+private data class FilterOptions(
+    val dishTypes: List<String>,
+    val technologies: List<String>,
+    val categories: List<String>,
+    val subcategories: List<String>
+)
+
 data class RecipesUiState(
     val isLoading: Boolean = true,
     val recipes: List<RecipeWithComposition> = emptyList(),
     val filteredRecipes: List<RecipeWithComposition> = emptyList(),
-    val currentFilter: RecipeFilter = RecipeFilter()
+    val currentFilter: RecipeFilter = RecipeFilter(),
+    val availableDishTypes: List<String> = emptyList(),
+    val availableCookingTechnologies: List<String> = emptyList(),
+    val availableIngredientCategories: List<String> = emptyList(),
+    val availableIngredientSubcategories: List<String> = emptyList()
 )
 
 class RecipesViewModel(
@@ -55,7 +68,7 @@ class RecipesViewModel(
 
     private val _filter = MutableStateFlow(RecipeFilter())
 
-    val uiState: StateFlow<RecipesUiState> = combine(
+    private val recipes: Flow<List<RecipeWithComposition>> =
         repository.observeAllRecipes().map { recipes ->
             recipes.map { recipe ->
                 val composition = repository.getRecipeComposition(recipe.idRecipe)
@@ -70,30 +83,48 @@ class RecipesViewModel(
                         subcategory = ingredient.subcategory
                     )
                 }
+                val steps = repository.getRecipeSteps(recipe.idRecipe)
+                    .sortedBy { it.stepNumber }
+                    .map { it.text }
                 RecipeWithComposition(
                     recipeId = recipe.idRecipe,
                     dishName = recipe.dishName,
                     description = recipe.description,
                     category = recipe.category,
                     cookingTechnology = recipe.cookingTechnology,
-                    ingredients = display
+                    ingredients = display,
+                    steps = steps
                 )
             }
-        },
+        }
+
+    private val filterOptions: Flow<FilterOptions> = combine(
+        repository.observeDishTypes(),
+        repository.observeCookingTechnologies(),
+        repository.observeIngredientCategories(),
+        repository.observeIngredientSubcategories()
+    ) { dishTypes, technologies, categories, subcategories ->
+        FilterOptions(dishTypes, technologies, categories, subcategories)
+    }
+
+    val uiState: StateFlow<RecipesUiState> = combine(
+        recipes,
+        filterOptions,
         _filter
-    ) { allRecipes, filter ->
+    ) { allRecipes, options, filter ->
         val filtered = allRecipes.filter { recipe ->
-            val matchesType = filter.dishTypes.isEmpty() || recipe.category in filter.dishTypes
-            val matchesTech = filter.cookingTechnologies.isEmpty() || recipe.cookingTechnology in filter.cookingTechnologies
-
-            val matchesCat = filter.ingredientCategories.isEmpty() || filter.ingredientCategories.all { cat ->
-                recipe.ingredients.any { it.category == cat }
-            }
-
-            val matchesSub = filter.ingredientSubcategories.isEmpty() || filter.ingredientSubcategories.all { sub ->
-                recipe.ingredients.any { it.subcategory == sub }
-            }
-
+            val matchesType = filter.dishTypes.isEmpty() ||
+                    recipe.category in filter.dishTypes
+            val matchesTech = filter.cookingTechnologies.isEmpty() ||
+                    recipe.cookingTechnology in filter.cookingTechnologies
+            val matchesCat = filter.ingredientCategories.isEmpty() ||
+                    filter.ingredientCategories.all { cat ->
+                        recipe.ingredients.any { it.category == cat }
+                    }
+            val matchesSub = filter.ingredientSubcategories.isEmpty() ||
+                    filter.ingredientSubcategories.all { sub ->
+                        recipe.ingredients.any { it.subcategory == sub }
+                    }
             matchesType && matchesTech && matchesCat && matchesSub
         }
 
@@ -101,7 +132,11 @@ class RecipesViewModel(
             isLoading = false,
             recipes = allRecipes,
             filteredRecipes = filtered,
-            currentFilter = filter
+            currentFilter = filter,
+            availableDishTypes = options.dishTypes,
+            availableCookingTechnologies = options.technologies,
+            availableIngredientCategories = options.categories,
+            availableIngredientSubcategories = options.subcategories
         )
     }.stateIn(
         scope = viewModelScope,

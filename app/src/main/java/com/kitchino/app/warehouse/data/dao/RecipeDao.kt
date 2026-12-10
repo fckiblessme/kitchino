@@ -6,6 +6,7 @@ import androidx.room.Query
 import androidx.room.Update
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
+import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -45,4 +46,17 @@ interface RecipeDao {
     // Удаление рецепта целиком
     @Query("delete from recipe where idRecipe = :recipeId")
     suspend fun deleteRecipe(recipeId: Long)
+
+    // Шаги приготовления рецепта по порядку
+    @Query("select * from recipe_step where idRecipe = :recipeId order by stepNumber")
+    suspend fun getRecipeSteps(recipeId: Long): List<RecipeStepEntity>
+
+    // Добавление шагов
+    @Insert
+    suspend fun insertRecipeSteps(steps: List<RecipeStepEntity>)
+
+    // Удаление всех шагов рецепта
+    @Query("delete from recipe_step where idRecipe = :recipeId")
+    suspend fun clearRecipeSteps(recipeId: Long)
+
 }
