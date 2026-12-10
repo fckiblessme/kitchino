@@ -79,7 +79,8 @@ class ConsumeIngredientsUseCase(
                     quantity = batchSize,
                     madeAt = now,
                     expiresAt = now + dishShelfLifeMs,
-                    status = Status.ACTIVE
+                    status = Status.ACTIVE,
+                    basePriceKopecks = recipe.priceKopecks
                 )
             )
         }

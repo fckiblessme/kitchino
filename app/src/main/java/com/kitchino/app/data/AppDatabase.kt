@@ -70,17 +70,17 @@ val MIGRATION_2_3 = object : Migration(2, 3){
 
 private fun seedReferenceData(db: SupportSQLiteDatabase) {
     db.execSQL(
-        "INSERT INTO dish_type (id, name) VALUES " +
+        "INSERT OR IGNORE INTO dish_type (id, name) VALUES " +
                 "(1, 'Закуски'), (2, 'Салаты'), (3, 'Супы'), (4, 'Основные блюда'), " +
                 "(5, 'Гарнир'), (6, 'Соус'), (7, 'Выпечка'), (8, 'Десерты')"
     )
     db.execSQL(
-        "INSERT INTO cooking_technology (id, name) VALUES " +
+        "INSERT OR IGNORE INTO cooking_technology (id, name) VALUES " +
                 "(1, 'Варка'), (2, 'Жарка'), (3, 'Тушение'), (4, 'Запекание'), (5, 'Гриль'), " +
                 "(6, 'На пару'), (7, 'Без термообработки'), (8, 'Заморозка'), (9, 'Взбивание')"
     )
     db.execSQL(
-        "INSERT INTO dish_type_technology (idDishType, idTechnology) VALUES " +
+        "INSERT OR IGNORE INTO dish_type_technology (idDishType, idTechnology) VALUES " +
                 "(1, 1), (1, 2), (1, 4), (1, 7), " +
                 "(2, 1), (2, 4), (2, 7), " +
                 "(3, 1), " +
@@ -104,6 +104,13 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
 
 val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `recipe` ADD COLUMN `priceKopecks` INTEGER")
+        db.execSQL("ALTER TABLE `dish_batch` ADD COLUMN `basePriceKopecks` INTEGER")
+    }
+}
+
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `dish_type` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)")
         db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_dish_type_name` ON `dish_type` (`name`)")
         db.execSQL("CREATE TABLE IF NOT EXISTS `cooking_technology` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)")
@@ -117,14 +124,12 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
     }
 }
 
-
-
 @Database(entities = [DishBatchEntity::class, DiscountDecisionEntity::class,
     IngredientEntity::class, IngredientBatchEntity::class, RecipeEntity::class,
     RecipeIngredientEntity::class,ConsumptionLogEntity::class, AuditLogEntity::class,
     EmployeeEntity::class, TrainingCardEntity::class, TrainingProgressEntity::class, SalesLogEntity::class,
     DishTypeEntity::class, CookingTechnologyEntity::class, DishTypeTechnologyEntity::class,
-    RecipeStepEntity::class], version = 5)
+    RecipeStepEntity::class], version = 6)
 @TypeConverters(Converters::class)
 abstract class AppDatabase  : RoomDatabase(){
 
@@ -152,7 +157,7 @@ abstract class AppDatabase  : RoomDatabase(){
                         context,
                         AppDatabase::class.java,
                         "app_database"
-                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                         .fallbackToDestructiveMigration()
                         .addCallback(object : RoomDatabase.Callback() {
                             override fun onCreate(db: SupportSQLiteDatabase) {

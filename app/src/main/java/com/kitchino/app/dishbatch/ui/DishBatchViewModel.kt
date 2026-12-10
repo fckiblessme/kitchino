@@ -22,9 +22,11 @@ import com.kitchino.app.dishbatch.domain.SalesVelocity
 import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
 import com.kitchino.app.employee.data.EmployeeDao
 import com.kitchino.app.warehouse.data.dao.RecipeDao
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -34,7 +36,8 @@ data class BatchUI (
     val dishBatchEntity: DishBatchEntity,
     val discountDecision: DiscountDecision,
     val dishName: String,
-    val employeeName: String
+    val employeeName: String,
+    val appliedDiscountPercent: Double? = null
 )
 
 private fun DiscountDecisionEntity.toDomainDecision() = DiscountDecision(
@@ -54,7 +57,8 @@ class DishBatchViewModel(
     private val employeeDao: EmployeeDao,
     private val auditEventSender: AuditEventSender
 ) : ViewModel() {
-
+    private val _messages = Channel<String>(Channel.BUFFERED)
+    val messages = _messages.receiveAsFlow()
     val activeBatchesWithDecisions: StateFlow<List<BatchUI>> = batchDao.getLiveBatches()
         .map { batches ->
             val now = System.currentTimeMillis()
@@ -76,7 +80,12 @@ class DishBatchViewModel(
                     dishBatchEntity = batch,
                     discountDecision = decision,
                     dishName = dish?.dishName ?: "Блюдо #${batch.idDish}",
-                    employeeName = employee?.name ?: "Сотрудник #${batch.idEmployee}"
+                    employeeName = employee?.name ?: "Сотрудник #${batch.idEmployee}",
+                    appliedDiscountPercent = if(batch.status == Status.WITH_SALE && previous?.decisionType == DecisionType.DISCOUNT) {
+                        previous.discountPercent
+                    } else {
+                        null
+                    }
                 )
             }
         }
@@ -84,6 +93,16 @@ class DishBatchViewModel(
 
     fun applyDecision(item: BatchUI) = viewModelScope.launch {
         val empId = employeeApi.getCurrentEmployeeId()
+        val action = when (item.discountDecision.decisionType) {
+            DecisionType.WRITE_OFF -> "WRITE_OFF_PRODUCTS"
+            DecisionType.DISCOUNT -> "APPLICATION_DISCOUNT"
+            DecisionType.NO_ACTION -> {_messages.send("Для этой партии нет рекомендованного действия")
+            return@launch}
+        }
+        if(!employeeApi.hasPermission(empId, action)) {
+            _messages.send("Недостаточно прав для этого действия")
+            return@launch
+        }
         val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
         decisionDao.insertNewDecision(
             DiscountDecisionEntity(
@@ -122,6 +141,10 @@ class DishBatchViewModel(
 
     fun writeOffBatch(item: BatchUI) = viewModelScope.launch {
         val empId = employeeApi.getCurrentEmployeeId()
+        if (!employeeApi.hasPermission(empId, "WRITE_OFF_PRODUCTS")){
+            _messages.send("Недостаточно прав для списания")
+            return@launch
+        }
         val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
         decisionDao.insertNewDecision(
             DiscountDecisionEntity(

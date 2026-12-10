@@ -4,13 +4,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import java.math.BigDecimal
 
 private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5000L
 
@@ -29,7 +34,8 @@ data class RecipeWithComposition(
     val category: String,
     val cookingTechnology: String,
     val ingredients: List<RecipeIngredientDisplay>,
-    val steps: List<String> = emptyList()
+    val steps: List<String> = emptyList(),
+    val priceKopecks: Long? = null
 )
 
 data class RecipeFilter(
@@ -93,7 +99,8 @@ class RecipesViewModel(
                     category = recipe.category,
                     cookingTechnology = recipe.cookingTechnology,
                     ingredients = display,
-                    steps = steps
+                    steps = steps,
+                    priceKopecks = recipe.priceKopecks
                 )
             }
         }
@@ -143,6 +150,36 @@ class RecipesViewModel(
         started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
         initialValue = RecipesUiState()
     )
+    private val _priceMessages = Channel<String>(Channel.BUFFERED)
+    val priceMessages = _priceMessages.receiveAsFlow()
+
+    fun saveRecipePrice(recipeId: Long, priceText: String) = viewModelScope.launch {
+        val normalized = priceText.trim().replace(',', '.')
+        if(!Regex("[0-9]+([.][0-9]{1,2})?").matches(normalized)){
+            _priceMessages.send("Введите цену, например 250 или 250,50")
+            return@launch
+        }
+        val kopecks: Long = try {
+            BigDecimal(normalized).movePointRight(2).longValueExact()
+        } catch (e: ArithmeticException) {
+            _priceMessages.send("Слишком большая цена")
+            return@launch
+        }
+
+        if (kopecks <= 0) {
+            _priceMessages.send("Цена должна быть больше нуля")
+            return@launch
+        }
+        try {
+            repository.updateRecipePrice(recipeId, kopecks)
+            _priceMessages.send("Цена сохранена")
+        } catch (e: CancellationException){
+            throw e
+        } catch (e: Exception) {
+            _priceMessages.send("Не удалось сохранить цену")
+        }
+    }
+
 
     fun applyFilter(filter: RecipeFilter) {
         _filter.value = filter

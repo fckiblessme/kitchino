@@ -56,7 +56,8 @@ class SaveRecipeUseCase(private val database: AppDatabase) {
                 description = draft.attributes.description.trim(),
                 isReadyMade = draft.attributes.isReadyMade,
                 category = draft.attributes.category.trim(),
-                cookingTechnology = draft.attributes.cookingTechnology.trim()
+                cookingTechnology = draft.attributes.cookingTechnology.trim(),
+                priceKopecks = draft.attributes.priceKopecks
             )
 
             val recipeId: Long

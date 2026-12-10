@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 
 private const val MAX_NAME_LENGTH = 80
 private const val MAX_DESCRIPTION_LENGTH = 600
@@ -59,6 +60,8 @@ sealed interface RecipeEditorError {
 
 data class RecipeEditorUiState(
     val attributes: RecipeAttributes = RecipeAttributes(),
+    val priceText: String = "",
+    val priceError: String? = null,
     val ingredients: List<IngredientOption> = emptyList(),
     val dishTypes: List<String> = emptyList(),
     val allTechnologies: List<String> = emptyList(),
@@ -139,8 +142,11 @@ class RecipeEditorViewModel(
                     description = recipe.description,
                     category = recipe.category,
                     cookingTechnology = recipe.cookingTechnology,
-                    isReadyMade = recipe.isReadyMade
+                    isReadyMade = recipe.isReadyMade,
+                    priceKopecks = recipe.priceKopecks
                 ),
+                priceText = recipe.priceKopecks?.let { BigDecimal.valueOf(it, 2)
+                    .toPlainString().replace('.', ',')} ?: "",
                 ingredients = ingredients,
                 dishTypes = dishTypes,
                 allTechnologies = allTechnologies,
@@ -212,6 +218,12 @@ class RecipeEditorViewModel(
                 state.copy(steps = steps.toList(), error = null)
             }
         }
+    }
+
+
+
+    fun setPriceText(value: String) {
+        update { it.copy(priceText = value, priceError = null) }
     }
 
     fun setDishName(value: String) {
@@ -307,11 +319,21 @@ class RecipeEditorViewModel(
     }
 
     fun save(onSaved: () -> Unit) {
-        val state = _uiState.value
-        if (state.isSaving) {
+        val current = _uiState.value
+        if (current.isSaving) {
             return
         }
-        update { it.copy(isSaving = true, error = null) }
+        val price = parseRecipePrice(current.priceText)
+        if (price is RecipePriceInput.Invalid) {
+            update { it.copy(priceError = price.message) }
+            return
+        }
+        val priceKopecks = (price as RecipePriceInput.Valid).kopecks
+        val state = current.copy(
+            attributes = current.attributes.copy(priceKopecks = priceKopecks)
+        )
+
+        update { it.copy(isSaving = true, error = null, priceError = null) }
         viewModelScope.launch {
             val draft = state.toDraft(recipeId)
             try {

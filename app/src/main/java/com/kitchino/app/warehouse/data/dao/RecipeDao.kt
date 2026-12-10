@@ -47,6 +47,7 @@ interface RecipeDao {
     @Query("delete from recipe where idRecipe = :recipeId")
     suspend fun deleteRecipe(recipeId: Long)
 
+
     // Шаги приготовления рецепта по порядку
     @Query("select * from recipe_step where idRecipe = :recipeId order by stepNumber")
     suspend fun getRecipeSteps(recipeId: Long): List<RecipeStepEntity>
@@ -58,5 +59,9 @@ interface RecipeDao {
     // Удаление всех шагов рецепта
     @Query("delete from recipe_step where idRecipe = :recipeId")
     suspend fun clearRecipeSteps(recipeId: Long)
+
+
+    @Query("UPDATE recipe SET priceKopecks = :priceKopecks WHERE idRecipe = :recipeId")
+    suspend fun updateRecipePrice(recipeId: Long, priceKopecks: Long): Int
 
 }

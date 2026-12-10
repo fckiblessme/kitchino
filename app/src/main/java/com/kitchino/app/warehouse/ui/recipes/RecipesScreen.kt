@@ -1,5 +1,6 @@
 package com.kitchino.app.warehouse.ui.recipes
 
+import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -223,6 +224,13 @@ private fun CompactRecipeCard(
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
                 )
+                Text(text = recipe.priceKopecks?.let {
+                    kopecks ->
+                    val rubles = java.math.BigDecimal.valueOf(kopecks, 2).toPlainString()
+                        .replace('.', ',')
+                    "$rubles Р за порцию"
+                } ?: "Цена не задана", style = MaterialTheme.typography.bodyMedium,
+                    color = Color.DarkGray)
                 if (recipe.description.isNotBlank()) {
                     Text(
                         text = recipe.description,
