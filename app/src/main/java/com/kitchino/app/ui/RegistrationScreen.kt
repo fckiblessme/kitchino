@@ -49,7 +49,7 @@ import com.kitchino.app.ui.theme.StartScreenButtons
 import com.kitchino.app.ui.theme.StartScreenColor
 
 @Composable
-fun RegistrationScreen(onLoginClick: () -> Unit = {}, viewModel: AuthViewModel) {
+fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
     var name by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
     var confirmPin by remember { mutableStateOf("") }
@@ -58,9 +58,8 @@ fun RegistrationScreen(onLoginClick: () -> Unit = {}, viewModel: AuthViewModel) 
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(state) {
-        if(state is AuthViewModel.State.Registered){
-            onLoginClick()
-            viewModel.reset()
+        if(state is AuthViewModel.State.LoggedIn){
+            onMenuClick()
         }
     }
     Box(
