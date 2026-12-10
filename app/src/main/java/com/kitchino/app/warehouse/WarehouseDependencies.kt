@@ -19,7 +19,8 @@ class WarehouseDependencies(
         ingredientDao = database.returnIngredientDao(),
         ingredientBatchDao = database.returnIngredientBatchDao(),
         recipeDao = database.returnRecipeDao(),
-        consumptionLogDao = database.returnConsumptionLogDao()
+        consumptionLogDao = database.returnConsumptionLogDao(),
+        referenceDao = database.returnReferenceDao()
     )
 
     val consumeIngredientsUseCase: ConsumeIngredientsUseCase =

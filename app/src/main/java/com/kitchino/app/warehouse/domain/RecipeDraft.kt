@@ -16,8 +16,14 @@ data class RecipeCompositionDraft(
 )
 
 
+data class RecipeStepDraft(
+    val text: String
+)
+
+
 data class RecipeDraft(
     val id: Long,
     val attributes: RecipeAttributes,
-    val composition: List<RecipeCompositionDraft>
+    val composition: List<RecipeCompositionDraft>,
+    val steps: List<RecipeStepDraft> = emptyList()
 )

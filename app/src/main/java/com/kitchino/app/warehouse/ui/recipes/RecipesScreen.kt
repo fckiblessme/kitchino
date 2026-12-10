@@ -165,12 +165,17 @@ fun RecipesScreen(
     if (showFilterDialog) {
         RecipeFilterDialog(
             currentFilter = uiState.currentFilter,
+            dishTypes = uiState.availableDishTypes,
+            cookingTechnologies = uiState.availableCookingTechnologies,
+            ingredientCategories = uiState.availableIngredientCategories,
+            ingredientSubcategories = uiState.availableIngredientSubcategories,
             onApply = { filter ->
                 onApplyFilter(filter)
                 showFilterDialog = false
             },
             onDismiss = { showFilterDialog = false }
         )
+
     }
 
     recipeToCookId?.let { recipeId ->
