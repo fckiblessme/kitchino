@@ -8,82 +8,92 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun TrainingScreen(viewModel: TrainingViewModel) {
+fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
     val state by viewModel.uiState.collectAsState()
 
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         when {
-            state.loading -> CircularProgressIndicator()
+            state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
 
-            state.message != null -> {
-                Text(state.message!!, style = MaterialTheme.typography.titleMedium)
+            state.steps.isEmpty() -> {
+                Text(state.message ?: "Нет шагов", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(16.dp))
                 Button(onClick = { viewModel.load() }) { Text("Обновить") }
             }
 
-            state.finished -> {
-                Text("Обучение завершено!", style = MaterialTheme.typography.headlineMedium)
-                Spacer(Modifier.height(8.dp))
-                Text("Карточки вернутся в следующие сроки по SM-2", style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(16.dp))
-                Button(onClick = { viewModel.load() }) { Text("Проверить снова") }
-            }
-
             else -> {
-                val card = state.current ?: return@Column
+                Text("Приготовление по шагам", style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(4.dp))
                 Text(
-                    "Осталось: ${state.remaining}",
+                    "Выполнено ${state.completed} из ${state.total}",
                     style = MaterialTheme.typography.labelLarge
                 )
                 Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(
+                    progress = { state.progress },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(16.dp))
 
-                Card(
-                    modifier = Modifier.fillMaxWidth().height(200.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(16.dp),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(card.question, style = MaterialTheme.typography.headlineSmall)
-                        if (state.showAnswer) {
-                            Spacer(Modifier.height(16.dp))
+                if (!state.finished) {
+                    Text(
+                        "Шаг ${state.index + 1} из ${state.total}",
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Card(modifier = Modifier.fillMaxWidth().height(200.dp)) {
+                        Box(
+                            modifier = Modifier.fillMaxSize().padding(16.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
                             Text(
-                                card.answer,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.primary
+                                state.current?.text ?: "",
+                                style = MaterialTheme.typography.bodyLarge
                             )
                         }
                     }
+                    Spacer(Modifier.height(16.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { viewModel.completeStep() },
+                            modifier = Modifier.weight(2f)
+                        ) { Text("Выполнил, далее") }
+                        OutlinedButton(
+                            onClick = { viewModel.skipStep() },
+                            modifier = Modifier.weight(1f)
+                        ) { Text("Пропустить") }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                } else {
+                    Text("Все шаги отмечены. Можно завершать.", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(16.dp))
                 }
 
-                Spacer(Modifier.height(24.dp))
+                Text("Сколько порций готовим?", style = MaterialTheme.typography.labelLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { viewModel.changeBatchSize(-1) }) { Text("−") }
+                    Text("${state.batchSize}", style = MaterialTheme.typography.titleLarge)
+                    TextButton(onClick = { viewModel.changeBatchSize(+1) }) { Text("+") }
+                }
 
-                if (!state.showAnswer) {
-                    Button(onClick = { viewModel.showAnswer() }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Показать ответ")
-                    }
-                } else {
-                    Text("Насколько уверенно ответили?", style = MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.height(8.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        (0..5).forEach { quality ->
-                            OutlinedButton(
-                                onClick = { viewModel.answer(quality) },
-                                modifier = Modifier.weight(1f)
-                            ) { Text("$quality") }
-                        }
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    Text("0 — не помню, 5 — уверенно", style = MaterialTheme.typography.bodySmall)
+                Button(
+                    onClick = { viewModel.finishCooking() },
+                    enabled = !state.submitting,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(if (state.submitting) "Списываем…" else "Завершить приготовление")
+                }
+
+                state.message?.let { message ->
+                    Spacer(Modifier.height(16.dp))
+                    Text(
+                        message,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (state.error) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.primary
+                    )
                 }
             }
         }

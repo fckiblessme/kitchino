@@ -206,7 +206,7 @@ fun RecipeDetailScreen(
                 onClick = onStartTraining,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Тренировка")
+                Text("Пошаговое приготовление")
             }
             Spacer(Modifier.height(8.dp))
             Button(
