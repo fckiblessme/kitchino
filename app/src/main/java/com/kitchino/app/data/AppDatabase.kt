@@ -79,10 +79,18 @@ val MIGRATION_4_5 = object: Migration(4,5) {
         db.execSQL("ALTER TABLE `dish_batch` ADD COLUMN `basePriceKopecks` INTEGER")
     }
 }
+
+val MIGRATION_6_7 = object: Migration(6,7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `sales_log` ADD COLUMN `unitPriceKopecks` INTEGER")
+        db.execSQL("ALTER TABLE `sales_log` ADD COLUMN `appliedDiscountPercent` REAL")
+        db.execSQL("ALTER TABLE `sales_log` ADD COLUMN `totalKopecks` INTEGER")
+    }
+}
 @Database(entities = [DishBatchEntity::class, DiscountDecisionEntity::class,
     IngredientEntity::class, IngredientBatchEntity::class, RecipeEntity::class,
     RecipeIngredientEntity::class,ConsumptionLogEntity::class, AuditLogEntity::class,
-    EmployeeEntity::class, TrainingCardEntity::class, TrainingProgressEntity::class, SalesLogEntity::class], version = 5)
+    EmployeeEntity::class, TrainingCardEntity::class, TrainingProgressEntity::class, SalesLogEntity::class], version = 7)
 @TypeConverters(Converters::class)
 abstract class AppDatabase  : RoomDatabase(){
     abstract fun returnDishBatchDao() : DishBatchDao
@@ -109,7 +117,7 @@ abstract class AppDatabase  : RoomDatabase(){
                         context,
                         AppDatabase::class.java,
                         "app_database"
-                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
                         .fallbackToDestructiveMigration()
                         .addCallback(object : RoomDatabase.Callback() {
                             override fun onCreate(db: SupportSQLiteDatabase) {
