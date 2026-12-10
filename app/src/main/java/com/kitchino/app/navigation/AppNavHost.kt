@@ -209,7 +209,7 @@ fun AppNavHost(
                 if (!canEditRecipes) {
                     Text(
                         text = "Недостаточно прав: редактирование рецептов доступно менеджеру",
-                        color = Color.DarkGray
+                        color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     val editorVm: RecipeEditorViewModel = viewModel(

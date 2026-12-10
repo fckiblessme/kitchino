@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -55,12 +56,12 @@ fun MakeDishDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = {
             Text(
                 text = "Приготовить блюдо",
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         text = {
@@ -68,12 +69,12 @@ fun MakeDishDialog(
                 Text(
                     text = "Блюдо: $recipeName",
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Укажите количество порций",
                     fontSize = 13.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Row(
@@ -119,12 +120,12 @@ fun MakeDishDialog(
                     null -> Unit
                     is ConsumeResult.Success -> Unit
                     is ConsumeResult.RecipeNotFound -> {
-                        Text("Рецепт не найден.", color = Color(0xFFD32F2F))
+                        Text("Рецепт не найден.", color = MaterialTheme.colorScheme.error)
                     }
                     is ConsumeResult.InsufficientStock -> {
                         Text(
                             text = "Не хватает ингредиентов:",
-                            color = Color(0xFFD32F2F),
+                            color = MaterialTheme.colorScheme.error,
                             fontWeight = FontWeight.Medium
                         )
                         result.missing.forEach { missing ->
@@ -136,11 +137,11 @@ fun MakeDishDialog(
                             ) {
                                 Text(
                                     text = "• ${missing.name}",
-                                    color = Color(0xFFD32F2F)
+                                    color = MaterialTheme.colorScheme.error
                                 )
                                 Text(
                                     text = "не хватает ${missing.missingAmount} ${missing.unit}",
-                                    color = Color(0xFFD32F2F)
+                                    color = MaterialTheme.colorScheme.error
                                 )
                             }
                         }
@@ -180,8 +181,8 @@ fun MakeDishDialog(
                 },
                 enabled = state.selectedRecipeId != null && !state.isSubmitting && quantity > 0,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Black,
-                    contentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Text(if (state.isSubmitting) "Готовим..." else "Приготовить")
@@ -189,7 +190,7 @@ fun MakeDishDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Отмена", color = Color.DarkGray)
+                Text("Отмена", color = MaterialTheme.colorScheme.primary)
             }
         }
     )

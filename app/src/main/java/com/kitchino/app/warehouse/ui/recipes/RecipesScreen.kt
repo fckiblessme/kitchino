@@ -68,7 +68,7 @@ fun RecipesScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(StartScreenColor)
+                .background(MaterialTheme.colorScheme.background)
         ) {
             Column(
                 modifier = Modifier
@@ -86,7 +86,7 @@ fun RecipesScreen(
                         text = "Все рецепты",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (canEditRecipes) {
@@ -94,7 +94,7 @@ fun RecipesScreen(
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Новый рецепт",
-                                    tint = Color.Black
+                                    tint = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -106,7 +106,7 @@ fun RecipesScreen(
                                 imageVector = Icons.Filled.FilterList,
                                 contentDescription = "Фильтры",
                                 modifier = Modifier.size(18.dp),
-                                tint = Color.Black
+                                tint = MaterialTheme.colorScheme.primary
                             )
                             Spacer(Modifier.size(8.dp))
                             Text(
@@ -115,7 +115,7 @@ fun RecipesScreen(
                                 } else {
                                     "Фильтры (вкл)"
                                 },
-                                color = Color.Black
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -129,7 +129,7 @@ fun RecipesScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
-                            CircularProgressIndicator(color = Color.Black)
+                            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                         }
                     }
                     uiState.filteredRecipes.isEmpty() -> {
@@ -137,7 +137,7 @@ fun RecipesScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("Рецепты не найдены", color = Color.DarkGray)
+                            Text("Рецепты не найдены", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     else -> {
@@ -208,7 +208,7 @@ private fun CompactRecipeCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(
@@ -222,7 +222,7 @@ private fun CompactRecipeCard(
                     text = recipe.dishName,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(text = recipe.priceKopecks?.let {
                     kopecks ->
@@ -230,12 +230,12 @@ private fun CompactRecipeCard(
                         .replace('.', ',')
                     "$rubles Р за порцию"
                 } ?: "Цена не задана", style = MaterialTheme.typography.bodyMedium,
-                    color = Color.DarkGray)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (recipe.description.isNotBlank()) {
                     Text(
                         text = recipe.description,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.DarkGray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -244,7 +244,7 @@ private fun CompactRecipeCard(
                     Icon(
                         imageVector = Icons.Filled.Edit,
                         contentDescription = "Редактировать рецепт",
-                        tint = Color.Black,
+                        tint = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -253,7 +253,7 @@ private fun CompactRecipeCard(
                 Icon(
                     imageVector = Icons.Filled.Restaurant,
                     contentDescription = "Приготовить",
-                    tint = Color.Black,
+                    tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(28.dp)
                 )
             }

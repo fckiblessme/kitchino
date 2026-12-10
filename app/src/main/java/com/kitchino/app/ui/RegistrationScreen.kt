@@ -65,7 +65,7 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(StartScreenColor)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -77,7 +77,7 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
             Text(
                 text = "Регистрация",
                 style = MaterialTheme.typography.headlineLarge,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 96.dp, bottom = 16.dp)
             )
@@ -165,12 +165,7 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
                     .width(240.dp)
                     .height(80.dp)
                     .padding(top = 24.dp),
-                colors = ButtonColors(
-                    contentColor = Color.White,
-                    containerColor = StartScreenButtons,
-                    disabledContentColor = Color.White,
-                    disabledContainerColor = StartScreenButtons
-                )
+                colors = ButtonDefaults.buttonColors()
 
             ) {
                 Text("Зарегистрировать", fontSize = 18.sp)
