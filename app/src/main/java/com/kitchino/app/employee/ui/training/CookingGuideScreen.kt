@@ -55,11 +55,11 @@ fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
                         }
                     }
                     Spacer(Modifier.height(16.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Button(
                             onClick = { viewModel.completeStep() },
-                            modifier = Modifier.weight(2f)
-                        ) { Text("Выполнил, далее") }
+                            modifier = Modifier.weight(1.5f)
+                        ) { Text("Далее") }
                         OutlinedButton(
                             onClick = { viewModel.skipStep() },
                             modifier = Modifier.weight(1f)
