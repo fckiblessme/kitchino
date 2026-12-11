@@ -11,34 +11,41 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.kitchino.app.ui.theme.StartScreenColor
+import com.kitchino.app.warehouse.data.RecipeImages
+import java.math.BigDecimal
 
 @Composable
 fun RecipeDetailScreen(
     recipe: RecipeWithComposition,
+    canEdit: Boolean,
     onBack: () -> Unit,
+    onEdit: () -> Unit,
     onStartTraining: () -> Unit,
     onMakeDish: () -> Unit
 ) {
@@ -57,14 +64,21 @@ fun RecipeDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.Filled.ArrowBack,
-                        contentDescription = "Назад",
-                        tint = Color.Black
-                    )
+                TextButton(onClick = onBack) {
+                    Text("← К списку", color = Color.Black)
                 }
                 Spacer(Modifier.weight(1f))
+                if (canEdit) {
+                    OutlinedButton(onClick = onEdit) {
+                        Icon(
+                            imageVector = Icons.Filled.Edit,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.size(8.dp))
+                        Text("Редактировать")
+                    }
+                }
             }
 
             Text(
@@ -80,6 +94,16 @@ fun RecipeDetailScreen(
                     color = Color.DarkGray
                 )
             }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = recipe.priceKopecks?.let { kopecks ->
+                    val rubles = BigDecimal.valueOf(kopecks, 2).toPlainString()
+                        .replace('.', ',')
+                    "$rubles ₽ за порцию"
+                } ?: "Цена не задана",
+                fontSize = 15.sp,
+                color = Color.DarkGray
+            )
 
             Spacer(Modifier.height(16.dp))
 
@@ -95,10 +119,22 @@ fun RecipeDetailScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "Изображение блюда",
-                        color = Color.LightGray
-                    )
+                    if (recipe.imagePath == null) {
+                        Text(
+                            text = "Изображение блюда",
+                            color = Color.LightGray
+                        )
+                    } else {
+                        AsyncImage(
+                            model = RecipeImages.file(
+                                LocalContext.current,
+                                recipe.imagePath
+                            ),
+                            contentDescription = recipe.dishName,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                 }
             }
 
@@ -178,9 +214,7 @@ fun RecipeDetailScreen(
                         )
                     } else {
                         recipe.steps.forEachIndexed { index, step ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
+                            Row(modifier = Modifier.fillMaxWidth()) {
                                 Text(
                                     text = "${index + 1}.",
                                     style = MaterialTheme.typography.bodyMedium,
@@ -198,7 +232,6 @@ fun RecipeDetailScreen(
                     }
                 }
             }
-
 
             Spacer(Modifier.height(24.dp))
 

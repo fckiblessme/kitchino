@@ -1,16 +1,21 @@
 package com.kitchino.app.warehouse.domain
 
+import android.database.SQLException
+import android.util.Log
 import androidx.room.withTransaction
+import com.kitchino.app.core.contracts.AuditApi
+import com.kitchino.app.core.contracts.EmployeeApi
 import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
-import kotlin.collections.all
 import kotlin.collections.map
 
 
 enum class RecipeValidationError {
     EMPTY_NAME,
+    MISSING_DISH_TYPE,
+    MISSING_TECHNOLOGY,
     NO_INGREDIENTS,
     NON_POSITIVE_AMOUNT,
     DUPLICATE_INGREDIENT,
@@ -31,12 +36,21 @@ sealed interface SaveRecipeResult {
 }
 
 
-class SaveRecipeUseCase(private val database: AppDatabase) {
+class SaveRecipeUseCase(
+    private val database: AppDatabase,
+    private val employeeApi: EmployeeApi? = null,
+    private val auditApi: AuditApi? = null
+) {
 
     suspend fun execute(draft: RecipeDraft): SaveRecipeResult {
-        val violation = validate(draft)
+        val violation = validateDraft(draft)
         if (violation != null) {
             return SaveRecipeResult.Invalid(violation)
+        }
+
+        val referenceViolation = validateReference(draft.attributes)
+        if (referenceViolation != null) {
+            return SaveRecipeResult.Invalid(referenceViolation)
         }
 
         val unknownIngredient = findUnknownIngredient(draft.composition)
@@ -57,7 +71,8 @@ class SaveRecipeUseCase(private val database: AppDatabase) {
                 isReadyMade = draft.attributes.isReadyMade,
                 category = draft.attributes.category.trim(),
                 cookingTechnology = draft.attributes.cookingTechnology.trim(),
-                priceKopecks = draft.attributes.priceKopecks
+                priceKopecks = draft.attributes.priceKopecks,
+                imagePath = draft.attributes.imagePath
             )
 
             val recipeId: Long
@@ -100,32 +115,24 @@ class SaveRecipeUseCase(private val database: AppDatabase) {
         return if (savedId == null) {
             SaveRecipeResult.NotFound
         } else {
+            val action = if (draft.id == 0L) "CREATE_RECIPE" else "EDIT_RECIPE"
+            logAudit(
+                action = action,
+                payload = "Рецепт #$savedId «${draft.attributes.dishName.trim()}»: " +
+                        "${draft.composition.size} ингредиентов"
+            )
             SaveRecipeResult.Saved(savedId)
         }
     }
 
-    private suspend fun validate(draft: RecipeDraft): RecipeValidationError? {
-        if (draft.attributes.dishName.isBlank()) {
-            return RecipeValidationError.EMPTY_NAME
+    private suspend fun logAudit(action: String, payload: String) {
+        val audit = auditApi ?: return
+        val actorId = employeeApi?.getCurrentEmployeeId() ?: -1L
+        try {
+            audit.logAction(actorId, action, payload)
+        } catch (e: SQLException) {
+            Log.e("WarehouseDiag", "Аудит не записан: ${e.message}")
         }
-        if (draft.composition.isEmpty()) {
-            return RecipeValidationError.NO_INGREDIENTS
-        }
-        val badAmount = draft.composition.any { item ->
-            !item.amountPerUnit.isFinite() || item.amountPerUnit <= 0.0
-        }
-        if (badAmount) {
-            return RecipeValidationError.NON_POSITIVE_AMOUNT
-        }
-        val ids = draft.composition.map { it.ingredientId }
-        if (ids.distinct().size != ids.size) {
-            return RecipeValidationError.DUPLICATE_INGREDIENT
-        }
-        if (draft.steps.all { it.text.isBlank() }) {
-            return RecipeValidationError.NO_STEPS
-        }
-
-        return validateReference(draft.attributes)
     }
 
     private suspend fun validateReference(attributes: RecipeAttributes): RecipeValidationError? {

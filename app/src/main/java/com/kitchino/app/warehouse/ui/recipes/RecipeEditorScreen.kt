@@ -1,23 +1,35 @@
 package com.kitchino.app.warehouse.ui.recipes
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -25,13 +37,14 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -39,19 +52,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import coil.compose.AsyncImage
 import com.kitchino.app.ui.theme.StartScreenColor
+import com.kitchino.app.warehouse.data.RecipeImages
 import com.kitchino.app.warehouse.domain.RecipeValidationError
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 
 @Composable
@@ -61,6 +83,7 @@ fun RecipeEditorScreen(
     onFinished: () -> Unit
 ) {
     var confirmDelete by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     Box(
         modifier = Modifier
@@ -127,7 +150,13 @@ fun RecipeEditorScreen(
                 Button(
                     onClick = {
                         confirmDelete = false
-                        viewModel.delete(onDeleted = onFinished)
+                        val path = uiState.attributes.imagePath
+                        viewModel.delete(
+                            onDeleted = {
+                                RecipeImages.delete(context, path)
+                                onFinished()
+                            }
+                        )
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFD32F2F),
@@ -154,6 +183,23 @@ private fun RecipeEditorForm(
     onDeleteClick: () -> Unit
 ) {
     val invalidReason = (uiState.error as? RecipeEditorError.Invalid)?.reason
+    var categoryPickerOpen by remember { mutableStateOf(false) }
+    var technologyPickerOpen by remember { mutableStateOf(false) }
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val pickImage = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val name = withContext(Dispatchers.IO) {
+                    RecipeImages.import(context, uri)
+                }
+                if (name != null) viewModel.setImagePath(name)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -205,30 +251,39 @@ private fun RecipeEditorForm(
             minLines = 2
         )
 
-        ChoiceField(
+        RecipeImageField(
+            imagePath = uiState.attributes.imagePath,
+            onPick = {
+                pickImage.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            },
+            onClear = viewModel::clearImagePath
+        )
+
+        ChoiceRow(
             label = "Вид блюда",
             value = uiState.attributes.category,
             options = uiState.dishTypes,
-            onSelect = viewModel::setCategory,
-            readOnly = true
+            hasError = invalidReason == RecipeValidationError.MISSING_DISH_TYPE,
+            onClick = { categoryPickerOpen = true }
         )
 
-        ChoiceField(
+        ChoiceRow(
             label = "Технология приготовления",
             value = uiState.attributes.cookingTechnology,
             options = uiState.allowedTechnologies,
-            onSelect = viewModel::setCookingTechnology,
-            readOnly = true
+            hasError = invalidReason == RecipeValidationError.MISSING_TECHNOLOGY,
+            onClick = { technologyPickerOpen = true }
         )
+
         if (uiState.attributes.category.isNotBlank() && uiState.allowedTechnologies.isEmpty()) {
             Text(
-                text = "Для выбранного вида блюда нет разрешённых технологий. " +
-                        "Выберите вид блюда из списка.",
+                text = "Для выбранного вида блюда нет разрешённых технологий.",
                 fontSize = 12.sp,
                 color = Color(0xFFF57C00)
             )
         }
-
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -267,6 +322,8 @@ private fun RecipeEditorForm(
                 ingredients = uiState.ingredients,
                 amountError = invalidReason == RecipeValidationError.NON_POSITIVE_AMOUNT &&
                         (row.amount.toDoubleOrNull() ?: 0.0) <= 0.0,
+                ingredientError = invalidReason == RecipeValidationError.NO_INGREDIENTS &&
+                        row.ingredientId == null,
                 callbacks = CompositionRowCallbacks(
                     onSelect = { ingredientId ->
                         viewModel.setRowIngredient(row.rowId, ingredientId)
@@ -295,6 +352,7 @@ private fun RecipeEditorForm(
             Spacer(Modifier.size(8.dp))
             Text("Добавить ингредиент")
         }
+
         Spacer(Modifier.height(4.dp))
 
         Text(
@@ -359,8 +417,260 @@ private fun RecipeEditorForm(
 
         Spacer(Modifier.height(16.dp))
     }
+
+    if (categoryPickerOpen) {
+        ChoicePickerDialog(
+            title = "Вид блюда",
+            options = uiState.dishTypes,
+            selected = uiState.attributes.category,
+            onSelect = viewModel::setCategory,
+            onDismiss = { categoryPickerOpen = false }
+        )
+    }
+
+    if (technologyPickerOpen) {
+        ChoicePickerDialog(
+            title = "Технология приготовления",
+            options = uiState.allowedTechnologies,
+            selected = uiState.attributes.cookingTechnology,
+            onSelect = viewModel::setCookingTechnology,
+            onDismiss = { technologyPickerOpen = false }
+        )
+    }
 }
 
+@Composable
+private fun RecipeImageField(
+    imagePath: String?,
+    onPick: () -> Unit,
+    onClear: () -> Unit
+) {
+    val context = LocalContext.current
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(16f / 9f),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            if (imagePath == null) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Изображение блюда", color = Color.LightGray)
+                    OutlinedButton(onClick = onPick) {
+                        Text("Добавить изображение")
+                    }
+                }
+            } else {
+                AsyncImage(
+                    model = RecipeImages.file(context, imagePath),
+                    contentDescription = "Изображение блюда",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(8.dp)
+                        .background(
+                            color = Color.White.copy(alpha = 0.9f),
+                            shape = RoundedCornerShape(28.dp)
+                        )
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = onPick,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = Color.Black
+                        )
+                    ) {
+                        Text("Заменить")
+                    }
+                    Button(
+                        onClick = onClear,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = Color(0xFFD32F2F)
+                        )
+                    ) {
+                        Text("Удалить")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChoiceRow(
+    label: String,
+    value: String,
+    options: List<String>,
+    hasError: Boolean,
+    onClick: () -> Unit
+) {
+    val isStatic = options.size == 1 && value.isNotBlank()
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = !isStatic) { onClick() },
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = label, fontSize = 12.sp, color = Color.DarkGray)
+                Text(
+                    text = value.ifBlank { "Не выбрано" },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = when {
+                        hasError -> Color(0xFFD32F2F)
+                        value.isBlank() -> Color.DarkGray
+                        else -> Color.Black
+                    }
+                )
+            }
+            if (!isStatic) {
+                Icon(
+                    imageVector = Icons.Filled.ArrowDropDown,
+                    contentDescription = "Выбрать",
+                    tint = Color.Black
+                )
+            }
+        }
+    }
+}
+@Composable
+private fun OptionChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val fontSize = when {
+        label.length <= 10 -> 14.sp
+        label.length <= 14 -> 13.sp
+        label.length <= 18 -> 12.sp
+        label.length <= 24 -> 11.sp
+        else -> 10.sp
+    }
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        label = {
+            Text(
+                text = label,
+                modifier = Modifier.fillMaxWidth(),
+                fontSize = fontSize,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center
+            )
+        },
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = Color.Black,
+            selectedLabelColor = Color.White
+        )
+    )
+}
+@Composable
+private fun ChoicePickerDialog(
+    title: String,
+    options: List<String>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color.White,
+        title = {
+            Text(title, fontWeight = FontWeight.Bold, color = Color.Black)
+        },
+        text = {
+            if (options.isEmpty()) {
+                Text("Нет доступных вариантов", fontSize = 12.sp, color = Color.DarkGray)
+            } else {
+                ChipsGrid(
+                    options = options,
+                    selected = selected,
+                    onSelect = { option ->
+                        onSelect(option)
+                        onDismiss()
+                    }
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Отмена", color = Color.DarkGray)
+            }
+        }
+    )
+}
+@Composable
+private fun ChipsGrid(
+    options: List<String>,
+    selected: String?,
+    onSelect: (String) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                pair.forEach { option ->
+                    Box(modifier = Modifier.weight(1f)) {
+                        FilterChip(
+                            selected = option == selected,
+                            onClick = { onSelect(option) },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = {
+                                Text(
+                                    text = option,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    fontSize = choiceFontSize(option.length),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Center
+                                )
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Color.Black,
+                                selectedLabelColor = Color.White
+                            )
+                        )
+                    }
+                }
+                if (pair.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+private fun choiceFontSize(length: Int) = when {
+    length <= 12 -> 14.sp
+    length <= 16 -> 13.sp
+    length <= 20 -> 12.sp
+    else -> 11.sp
+}
 
 private data class CompositionRowCallbacks(
     val onSelect: (Long) -> Unit,
@@ -373,10 +683,11 @@ private fun CompositionEditorRow(
     row: CompositionRow,
     ingredients: List<IngredientOption>,
     amountError: Boolean,
+    ingredientError: Boolean,
     callbacks: CompositionRowCallbacks,
     canRemove: Boolean
 ) {
-    var expanded by remember(row.rowId) { mutableStateOf(false) }
+    var pickerOpen by remember(row.rowId) { mutableStateOf(false) }
     val selected = ingredients.firstOrNull { it.id == row.ingredientId }
 
     Card(
@@ -390,37 +701,19 @@ private fun CompositionEditorRow(
                 .padding(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier.weight(1f)) {
-                OutlinedButton(
-                    onClick = { expanded = true },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = selected?.name ?: "Выбрать ингредиент",
-                        color = if (selected == null) Color.DarkGray else Color.Black,
-                        maxLines = 1
-                    )
-                }
-                DropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { expanded = false }
-                ) {
-                    if (ingredients.isEmpty()) {
-                        DropdownMenuItem(
-                            text = { Text("Список пуст") },
-                            onClick = { expanded = false }
-                        )
-                    }
-                    ingredients.forEach { option ->
-                        DropdownMenuItem(
-                            text = { Text("${option.name} (${option.unit})") },
-                            onClick = {
-                                callbacks.onSelect(option.id)
-                                expanded = false
-                            }
-                        )
-                    }
-                }
+            OutlinedButton(
+                onClick = { pickerOpen = true },
+                modifier = Modifier.weight(1f),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = if (ingredientError) Color(0xFFD32F2F) else Color.Black
+                )
+            ) {
+                Text(
+                    text = selected?.let { "${it.name} (${it.unit})" }
+                        ?: "Выбрать ингредиент",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
 
             Spacer(Modifier.width(8.dp))
@@ -444,49 +737,168 @@ private fun CompositionEditorRow(
             }
         }
     }
+
+    if (pickerOpen) {
+        IngredientPickerDialog(
+            ingredients = ingredients,
+            selectedId = row.ingredientId,
+            onSelect = { ingredientId ->
+                callbacks.onSelect(ingredientId)
+                pickerOpen = false
+            },
+            onDismiss = { pickerOpen = false }
+        )
+    }
 }
 
 @Composable
-private fun ChoiceField(
-    label: String,
-    value: String,
-    options: List<String>,
-    onSelect: (String) -> Unit,
-    readOnly: Boolean = false
+private fun IngredientPickerDialog(
+    ingredients: List<IngredientOption>,
+    selectedId: Long?,
+    onSelect: (Long) -> Unit,
+    onDismiss: () -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf<String?>(null) }
+    var subcategory by remember { mutableStateOf<String?>(null) }
 
-    Box(modifier = Modifier.fillMaxWidth()) {
-        OutlinedTextField(
-            value = value,
-            onValueChange = onSelect,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(label) },
-            singleLine = true,
-            readOnly = readOnly,
-            trailingIcon = {
-                IconButton(onClick = { expanded = true }) {
-                    Icon(
-                        imageVector = Icons.Filled.ArrowDropDown,
-                        contentDescription = "Выбрать из списка"
+    val categories = remember(ingredients) {
+        ingredients.map { it.category }
+            .filter { it.isNotBlank() }
+            .distinct()
+            .sorted()
+    }
+    val subcategories = remember(ingredients, category) {
+        ingredients
+            .filter { category == null || it.category == category }
+            .map { it.subcategory }
+            .filter { it.isNotBlank() }
+            .distinct()
+            .sorted()
+    }
+    val filtered = ingredients.filter { option ->
+        (query.isBlank() || option.name.contains(query, ignoreCase = true)) &&
+                (category == null || option.category == category) &&
+                (subcategory == null || option.subcategory == subcategory)
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.94f)
+                .fillMaxHeight(0.9f),
+            shape = RoundedCornerShape(20.dp),
+            color = Color.White
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Выбор ингредиента",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = onDismiss) {
+                        Text("Закрыть", color = Color.DarkGray)
+                    }
+                }
+
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Поиск по названию") },
+                    singleLine = true
+                )
+
+                if (categories.isNotEmpty()) {
+                    IngredientFilterChips(
+                        title = "Категория",
+                        options = categories,
+                        selected = category,
+                        onSelect = { value ->
+                            category = if (category == value) null else value
+                            subcategory = null
+                        }
                     )
                 }
-            }
-        )
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            options.forEach { option ->
-                DropdownMenuItem(
-                    text = { Text(option) },
-                    onClick = {
-                        onSelect(option)
-                        expanded = false
-                    }
+
+                if (subcategories.isNotEmpty()) {
+                    IngredientFilterChips(
+                        title = "Подкатегория",
+                        options = subcategories,
+                        selected = subcategory,
+                        onSelect = { value ->
+                            subcategory = if (subcategory == value) null else value
+                        }
+                    )
+                }
+
+                Text(
+                    text = "Найдено: ${filtered.size}",
+                    fontSize = 12.sp,
+                    color = Color.DarkGray
                 )
+
+                Box(modifier = Modifier.weight(1f)) {
+                    if (filtered.isEmpty()) {
+                        Text(
+                            text = if (ingredients.isEmpty()) {
+                                "На складе нет ингредиентов"
+                            } else {
+                                "Ничего не найдено"
+                            },
+                            fontSize = 13.sp,
+                            color = Color.DarkGray,
+                            modifier = Modifier.align(Alignment.Center)
+                        )
+                    } else {
+                        LazyVerticalGrid(
+                            columns = GridCells.Adaptive(minSize = 150.dp),
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            items(filtered) { option ->
+                                OptionChip(
+                                    label = "${option.name}, ${option.unit}",
+                                    selected = option.id == selectedId,
+                                    onClick = {
+                                        onSelect(option.id)
+                                        onDismiss()
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun IngredientFilterChips(
+    title: String,
+    options: List<String>,
+    selected: String?,
+    onSelect: (String) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(text = title, fontSize = 12.sp, color = Color.DarkGray)
+        ChipsGrid(options = options, selected = selected, onSelect = onSelect)
     }
 }
 private data class StepRowCallbacks(
@@ -554,7 +966,7 @@ private fun StepEditorRow(
                 value = row.text,
                 onValueChange = callbacks.onTextChange,
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Описания шага") },
+                label = { Text("Описание шага") },
                 minLines = 2
             )
         }
@@ -571,6 +983,14 @@ private fun errorMessage(error: RecipeEditorError?): String? {
 
 private fun validationMessage(reason: RecipeValidationError): String {
     return when (reason) {
+        RecipeValidationError.EMPTY_NAME -> "Введите название блюда"
+        RecipeValidationError.MISSING_DISH_TYPE -> "Выберите вид блюда"
+        RecipeValidationError.MISSING_TECHNOLOGY -> "Выберите технологию приготовления"
+        RecipeValidationError.NO_INGREDIENTS -> "Добавьте хотя бы один ингредиент в состав"
+        RecipeValidationError.NON_POSITIVE_AMOUNT ->
+            "Количество каждого ингредиента должно быть больше нуля"
+        RecipeValidationError.DUPLICATE_INGREDIENT ->
+            "Один и тот же ингредиент добавлен в состав дважды"
         RecipeValidationError.UNKNOWN_INGREDIENT ->
             "Ингредиент не найден на складе, обновите список"
         RecipeValidationError.UNKNOWN_DISH_TYPE ->
@@ -581,11 +1001,5 @@ private fun validationMessage(reason: RecipeValidationError): String {
             "Эта технология не подходит для выбранного вида блюда"
         RecipeValidationError.NO_STEPS ->
             "Добавьте хотя бы один шаг приготовления"
-        RecipeValidationError.EMPTY_NAME -> "Введите название блюда"
-        RecipeValidationError.NO_INGREDIENTS -> "Добавьте хотя бы один ингредиент в состав"
-        RecipeValidationError.NON_POSITIVE_AMOUNT ->
-            "Количество каждого ингредиента должно быть больше нуля"
-        RecipeValidationError.DUPLICATE_INGREDIENT ->
-            "Один и тот же ингредиент добавлен в состав дважды"
     }
 }
