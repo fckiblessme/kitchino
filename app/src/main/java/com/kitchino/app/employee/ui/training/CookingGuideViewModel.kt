@@ -68,7 +68,6 @@ class CookingGuideViewModel(
         )
     }
 
-    /** Шаг выполнен: прогресс сохраняется как уверенный ответ (quality = 5). */
     fun completeStep() = viewModelScope.launch {
         val state = _uiState.value
         val step = state.current ?: return@launch
@@ -79,7 +78,6 @@ class CookingGuideViewModel(
         )
     }
 
-    /** Шаг пропущен: повтор завтра, шаг не считается выполненным. */
     fun skipStep() = viewModelScope.launch {
         val state = _uiState.value
         val step = state.current ?: return@launch
