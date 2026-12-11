@@ -50,7 +50,7 @@ ui/DishBatchScreen → ui/DishBatchViewModel ui/DishBatchViewModel → dishbatch
 - `warehouse/forecast` (`Forecast`) — чистые функции без обращений к БД и системным часам; `ForecastUseCase` читает данные из репозитория и передает их в `Forecast`.
 - Все модули данных сходятся в единой `AppDatabase` (версия 8), зарегистрированы миграции 1→…→8 в `AppDatabase.kt`.
 - Изоляция контрактами неполная: `ConsumeIngredientsUseCase` напрямую создаёт `DishBatchEntity`, а `DishBatchViewModel` получает DAO рецептов, сотрудников и общую базу.
-- В `DishBatchViewModel.recordSale` транзакция объединяет продажу, остаток и аудит; применение решения и ручное списание общей транзакцией не охвачены.
+- В `DishBatchViewModel.recordSale` транзакция объединяет продажу, остаток и аудит. Применение решения и ручное списание используют `BatchDecisionStore`: история, свежая партия и основной аудит объединены транзакцией; дополнительная IPC-отправка выполняется после неё.
 - `MainActivity` напрямую загружает `DiscountConfigFileSource`; кэширующая обёртка исследована, но в этой точке не используется.
 
 ## Соответствие коду
