@@ -6,7 +6,8 @@ import java.io.IOException
 class ConsumptionReportWriter(
     private val reportDir: File,
     private val targetFileFactory: (String) -> File = { name -> File(reportDir, name) },
-    private val openWriter: (File) -> java.io.Writer = { file -> file.bufferedWriter() }
+    private val openWriter: (File) -> java.io.Writer = { file -> file.bufferedWriter() },
+    private val onPublished: (File) -> String? = { null }
 ) {
 
     fun write(rows: List<ReportRow>): ReportWriteResult {
@@ -26,7 +27,8 @@ class ConsumptionReportWriter(
                 }
             }
             published = true
-            ReportWriteResult.Ok(file.absolutePath)
+            val visiblePath = onPublished(file) ?: file.absolutePath
+            ReportWriteResult.Ok(visiblePath)
         } catch (e: IOException) {
             ReportWriteResult.Error("Ошибка записи отчета: ${e.message}")
         } catch (e: SecurityException) {

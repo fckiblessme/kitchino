@@ -36,8 +36,10 @@ import com.kitchino.app.BuildConfig
 import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
 import com.kitchino.app.employee.service.AuditService
 import com.kitchino.app.navigation.AppNavHost
-
+import android.os.Environment
+import com.kitchino.app.warehouse.data.WarehouseConfigFileSource
 import java.io.File
+import com.kitchino.app.warehouse.report.ReportPublisher
 
 
 
@@ -72,7 +74,25 @@ class MainActivity : ComponentActivity() {
     }
 
     private val warehouseDependencies by lazy {
-        WarehouseDependencies(database, employeeDependencies.employeeApi)
+        val warehouseConfig = WarehouseConfigFileSource(File(filesDir, "warehouse.conf")).load()
+        if (warehouseConfig.warning != null) {
+            Toast.makeText(applicationContext, warehouseConfig.warning, Toast.LENGTH_LONG).show()
+        }
+        WarehouseDependencies(
+            database = database,
+            employeeApi = employeeDependencies.employeeApi,
+            auditApi = employeeDependencies.auditApi,
+            reportDir = reportDirectory(),
+            publishReport = { file ->
+                ReportPublisher.publish(applicationContext, file)?.displayPath
+            },
+            limits = warehouseConfig.limits
+        )
+    }
+
+    private fun reportDirectory(): File {
+        val base = getExternalFilesDir(null) ?: filesDir
+        return File(base, "reports")
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
