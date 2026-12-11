@@ -124,7 +124,12 @@ private fun LazyGridScope.chipSection(
             onClick = {
                 onChange(if (option in selected) selected - option else selected + option)
             },
-            label = { Text(option) },
+            label = {
+                Text(
+                    text = option,
+                    fontSize = if (option.length <= 12) 14.sp else 12.sp
+                )
+            },
             colors = FilterChipDefaults.filterChipColors(
                 selectedContainerColor = Color.Black,
                 selectedLabelColor = Color.White

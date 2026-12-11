@@ -60,7 +60,9 @@ fun RecipesScreen(
     if (selectedRecipe != null) {
         RecipeDetailScreen(
             recipe = selectedRecipe,
+            canEdit = canEditRecipes,
             onBack = { selectedRecipeId = null },
+            onEdit = { onEditRecipe(selectedRecipe.recipeId) },
             onStartTraining = { onStartTraining(selectedRecipe.recipeId) },
             onMakeDish = { recipeToCookId = selectedRecipe.recipeId }
         )
@@ -150,9 +152,7 @@ fun RecipesScreen(
                                 CompactRecipeCard(
                                     recipe = recipe,
                                     onClick = { selectedRecipeId = recipe.recipeId },
-                                    onQuickCook = { recipeToCookId = recipe.recipeId },
-                                    canEdit = canEditRecipes,
-                                    onEdit = { onEditRecipe(recipe.recipeId) }
+                                    onQuickCook = { recipeToCookId = recipe.recipeId }
                                 )
                             }
                         }
@@ -200,9 +200,7 @@ fun RecipesScreen(
 private fun CompactRecipeCard(
     recipe: RecipeWithComposition,
     onClick: () -> Unit,
-    onQuickCook: () -> Unit,
-    canEdit: Boolean,
-    onEdit: () -> Unit
+    onQuickCook: () -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -239,16 +237,7 @@ private fun CompactRecipeCard(
                     )
                 }
             }
-            if (canEdit) {
-                IconButton(onClick = onEdit) {
-                    Icon(
-                        imageVector = Icons.Filled.Edit,
-                        contentDescription = "Редактировать рецепт",
-                        tint = Color.Black,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-            }
+
             IconButton(onClick = onQuickCook) {
                 Icon(
                     imageVector = Icons.Filled.Restaurant,
