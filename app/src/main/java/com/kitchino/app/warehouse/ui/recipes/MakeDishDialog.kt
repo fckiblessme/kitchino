@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -79,7 +78,7 @@ fun MakeDishDialog(
                 Text(
                     text = "За один раз можно приготовить не более $MAX_BATCH_SIZE порций",
                     fontSize = 12.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Row(
@@ -125,7 +124,7 @@ fun MakeDishDialog(
                 if (quantity > MAX_BATCH_SIZE) {
                     Text(
                         text = "Больше $MAX_BATCH_SIZE порций за раз приготовить нельзя",
-                        color = Color(0xFFD32F2F),
+                        color = MaterialTheme.colorScheme.error,
                         fontSize = 13.sp
                     )
                 }
@@ -136,7 +135,7 @@ fun MakeDishDialog(
                     is ConsumeResult.NotPermitted -> {
                         Text(
                             text = "Недостаточно прав для приготовления блюда",
-                            color = Color(0xFFD32F2F),
+                            color = MaterialTheme.colorScheme.error,
                             fontWeight = FontWeight.Medium
                         )
                     }
@@ -178,7 +177,7 @@ fun MakeDishDialog(
                                 "На раздаче уже ${result.currentPortions} порций " +
                                         "из ${result.limitPortions}. Можно приготовить ещё $available."
                             },
-                            color = Color(0xFFD32F2F),
+                            color = MaterialTheme.colorScheme.error,
                             fontWeight = FontWeight.Medium
                         )
                     }
