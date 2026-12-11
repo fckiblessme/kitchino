@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+const val MAX_BATCH_SIZE = 10
+
 data class MakeDishUiState(
     val selectedRecipeId: Long? = null,
     val batchSize: Int = 1,
@@ -29,7 +31,10 @@ class MakeDishViewModel(
     }
 
     fun setBatchSize(size: Int) {
-        _uiState.value = _uiState.value.copy(batchSize = size, result = null)
+        _uiState.value = _uiState.value.copy(
+            batchSize = size.coerceIn(1, MAX_BATCH_SIZE),
+            result = null
+        )
     }
 
     fun clearResult() {

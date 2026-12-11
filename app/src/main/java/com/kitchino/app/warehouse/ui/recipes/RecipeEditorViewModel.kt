@@ -29,7 +29,9 @@ private const val MAX_FRACTION_LENGTH = 3
 data class IngredientOption(
     val id: Long,
     val name: String,
-    val unit: String
+    val unit: String,
+    val category: String = "",
+    val subcategory: String = ""
 )
 
 
@@ -96,7 +98,9 @@ class RecipeEditorViewModel(
                 IngredientOption(
                     id = entity.idIngredient,
                     name = entity.name,
-                    unit = entity.unit
+                    unit = entity.unit,
+                    category = entity.category,
+                    subcategory = entity.subcategory
                 )
             }
             val dishTypes = repository.observeDishTypes().first()
@@ -136,21 +140,27 @@ class RecipeEditorViewModel(
                 newStepRow(text = step.text)
             }
 
+            val allowedTechnologies = technologiesFor(recipe.category, allTechnologies)
             _uiState.value = RecipeEditorUiState(
                 attributes = RecipeAttributes(
                     dishName = recipe.dishName,
                     description = recipe.description,
                     category = recipe.category,
-                    cookingTechnology = recipe.cookingTechnology,
+                    cookingTechnology = resolveTechnology(
+                        allowedTechnologies,
+                        recipe.cookingTechnology
+                    ),
                     isReadyMade = recipe.isReadyMade,
-                    priceKopecks = recipe.priceKopecks
+                    priceKopecks = recipe.priceKopecks,
+                    imagePath = recipe.imagePath
                 ),
-                priceText = recipe.priceKopecks?.let { BigDecimal.valueOf(it, 2)
-                    .toPlainString().replace('.', ',')} ?: "",
+                priceText = recipe.priceKopecks?.let {
+                    BigDecimal.valueOf(it, 2).toPlainString().replace('.', ',')
+                } ?: "",
                 ingredients = ingredients,
                 dishTypes = dishTypes,
                 allTechnologies = allTechnologies,
-                allowedTechnologies = technologiesFor(recipe.category, allTechnologies),
+                allowedTechnologies = allowedTechnologies,
                 composition = if (rows.isEmpty()) listOf(newRow()) else rows,
                 steps = if (stepRows.isEmpty()) listOf(newStepRow()) else stepRows,
                 status = RecipeEditorStatus.READY
@@ -234,6 +244,14 @@ class RecipeEditorViewModel(
         updateAttributes { it.copy(description = value.take(MAX_DESCRIPTION_LENGTH)) }
     }
 
+    fun setImagePath(name: String) {
+        updateAttributes { it.copy(imagePath = name) }
+    }
+
+    fun clearImagePath() {
+        updateAttributes { it.copy(imagePath = null) }
+    }
+
     fun setCategory(value: String) {
         val category = value.take(MAX_TEXT_LENGTH)
         updateAttributes { it.copy(category = category) }
@@ -244,18 +262,26 @@ class RecipeEditorViewModel(
         viewModelScope.launch {
             val technologies = technologiesFor(category, _uiState.value.allTechnologies)
             update { state ->
-                val current = state.attributes.cookingTechnology
-                val mustReset = technologies.isNotEmpty() && current !in technologies
                 state.copy(
                     allowedTechnologies = technologies,
-                    attributes = if (mustReset) {
-                        state.attributes.copy(cookingTechnology = "")
-                    } else {
-                        state.attributes
-                    },
+                    attributes = state.attributes.copy(
+                        cookingTechnology = resolveTechnology(
+                            technologies,
+                            state.attributes.cookingTechnology
+                        )
+                    ),
                     error = null
                 )
             }
+        }
+    }
+
+    private fun resolveTechnology(technologies: List<String>, current: String): String {
+        return when {
+            technologies.isEmpty() -> ""
+            technologies.size == 1 -> technologies.first()
+            current in technologies -> current
+            else -> ""
         }
     }
 

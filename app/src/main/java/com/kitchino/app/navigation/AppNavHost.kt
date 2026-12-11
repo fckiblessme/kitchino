@@ -50,6 +50,9 @@ import com.kitchino.app.warehouse.ui.recipes.RecipeEditorViewModelFactory
 import com.kitchino.app.warehouse.ui.recipes.RecipesScreen
 import com.kitchino.app.warehouse.ui.recipes.RecipesViewModel
 import com.kitchino.app.warehouse.ui.recipes.RecipesViewModelFactory
+import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryScreen
+import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModel
+import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModelFactory
 
 @Composable
 fun AppNavHost(
@@ -139,6 +142,9 @@ fun AppNavHost(
 
                     }
                 },
+                onHistoryClick = {
+                    navController.navigate(Destination.ConsumptionHistoryScreen.route)
+                },
                 onLogout = {
                     onLogout()
                     authViewModel.reset()
@@ -160,11 +166,25 @@ fun AppNavHost(
                 val vm: IngredientsViewModel = viewModel(
                     factory = IngredientsViewModelFactory(
                         repository = warehouseDependencies.repository,
-                        forecastUseCase = warehouseDependencies.forecastUseCase
+                        forecastUseCase = warehouseDependencies.forecastUseCase,
+                        writeOffExpired = warehouseDependencies.writeOffExpiredUseCase,
+                        limits = warehouseDependencies.limits
                     )
                 )
                 val state by vm.uiState.collectAsState()
                 IngredientsScreen(uiState = state, viewModel = vm)
+            }
+        }
+
+        composable(Destination.ConsumptionHistoryScreen.route) {
+            SubScreen(title = "История ингредиентов", onBack = { navController.popBackStack() }) {
+                val historyVm: ConsumptionHistoryViewModel = viewModel(
+                    factory = ConsumptionHistoryViewModelFactory(
+                        repository = warehouseDependencies.repository
+                    )
+                )
+                val rows by historyVm.rows.collectAsState()
+                ConsumptionHistoryScreen(rows = rows)
             }
         }
 

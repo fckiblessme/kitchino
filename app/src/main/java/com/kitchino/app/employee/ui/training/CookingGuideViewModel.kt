@@ -89,7 +89,7 @@ class CookingGuideViewModel(
 
     fun changeBatchSize(delta: Int) {
         val state = _uiState.value
-        _uiState.value = state.copy(batchSize = (state.batchSize + delta).coerceIn(1, 50))
+        _uiState.value = state.copy(batchSize = (state.batchSize + delta).coerceIn(1, 10))
     }
 
     fun finishCooking() = viewModelScope.launch {
@@ -114,6 +114,20 @@ class CookingGuideViewModel(
                 submitting = false,
                 error = true,
                 message = "Рецепт не найден"
+            )
+            ConsumeResult.NotPermitted -> state.copy(
+                submitting = false,
+                error = true,
+                message = "Нет права на приготовление блюда"
+            )
+            is ConsumeResult.DishLimitReached -> state.copy(
+                submitting = false,
+                error = true,
+                message = if (result.perDay) {
+                    "За сутки можно приготовить не более ${result.limitPortions} порций этого блюда"
+                } else {
+                    "На раздаче уже ${result.currentPortions} порций, предел — ${result.limitPortions}"
+                }
             )
         }
     }

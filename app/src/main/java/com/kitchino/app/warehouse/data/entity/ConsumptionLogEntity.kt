@@ -23,5 +23,6 @@ data class ConsumptionLogEntity(
     // По какому рецепту было списание
     val idRecipe: Long?,
     // Количество порций
-    val batchSize: Int?
+    val batchSize: Int?,
+    val idEmployee: Long? = null
 )

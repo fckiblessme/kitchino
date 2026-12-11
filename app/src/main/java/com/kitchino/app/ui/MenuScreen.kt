@@ -45,6 +45,7 @@ import com.kitchino.app.ui.theme.StartScreenColor
 fun MenuScreen(
     viewModel: AuthViewModel,
     onActionClick: (Action) -> Unit = {},
+    onHistoryClick: () -> Unit = {},
     onLogout: () -> Unit = {}
 ) {
     val authState by viewModel.state.collectAsState()
@@ -53,6 +54,7 @@ fun MenuScreen(
     MenuScreenContent(
         user = user,
         onActionClick = onActionClick,
+        onHistoryClick = onHistoryClick,
         onLogout = onLogout
     )
 }
@@ -61,14 +63,19 @@ fun MenuScreen(
 fun MenuScreenContent(
     user: EmployeeEntity?,
     onActionClick: (Action) -> Unit = {},
+    onHistoryClick: () -> Unit = {},
     onLogout: () -> Unit = {}
 ) {
     val checker = PermissionChecker()
     val allowedActions = if (user != null) {
-        Action.entries.filter { checker.can(user.role, it) }
+        Action.entries
+            .filter { it != Action.EDIT_RECIPE }
+            .filter { checker.can(user.role, it) }
     } else {
         emptyList()
     }
+
+    val canSeeHistory = user != null && checker.can(user.role, Action.WRITE_OFF_PRODUCTS)
 
     Box(
         modifier = Modifier
@@ -124,7 +131,18 @@ fun MenuScreenContent(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(allowedActions) { action ->
-                        MenuCardItem(action = action, onClick = { onActionClick(action) })
+                        MenuCardItem(
+                            label = action.label,
+                            onClick = { onActionClick(action) }
+                        )
+                    }
+                    if (canSeeHistory) {
+                        item {
+                            MenuCardItem(
+                                label = "История ингредиентов",
+                                onClick = onHistoryClick
+                            )
+                        }
                     }
                 }
             }
@@ -133,7 +151,7 @@ fun MenuScreenContent(
 }
 
 @Composable
-private fun MenuCardItem(action: Action, onClick: () -> Unit) {
+private fun MenuCardItem(label: String, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         modifier = Modifier
@@ -150,7 +168,7 @@ private fun MenuCardItem(action: Action, onClick: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = action.label,
+                text = label,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -170,6 +188,7 @@ fun MenuScreenManagerPreview() {
             pinHash = ""
         ),
         onActionClick = {},
+        onHistoryClick = {},
         onLogout = {}
     )
 }
@@ -180,6 +199,7 @@ fun MenuScreenLoadingPreview() {
     MenuScreenContent(
         user = null,
         onActionClick = {},
+        onHistoryClick = {},
         onLogout = {}
     )
 }
