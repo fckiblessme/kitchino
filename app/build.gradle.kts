@@ -75,6 +75,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     val room_version = "2.7.1"
 
+    implementation("io.coil-kt:coil-compose:2.7.0")
+
     implementation("androidx.room:room-runtime:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
     ksp("androidx.room:room-compiler:$room_version")
