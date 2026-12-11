@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,10 +39,13 @@ fun ConsumptionHistoryScreen(rows: List<HistoryRow>) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White),
+                .background(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = "Движений по складу пока нет", color = Color.DarkGray)
+            Text(
+                text = "Движений по складу пока нет",
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
         return
     }
@@ -49,7 +53,7 @@ fun ConsumptionHistoryScreen(rows: List<HistoryRow>) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -64,7 +68,9 @@ private fun HistoryCard(row: HistoryRow) {
     val isSupply = row.kind == KIND_SUPPLY
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5)),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
@@ -81,12 +87,16 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = row.ingredientName,
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = formatSignedQuantity(row.signedAmount, row.unit),
                     fontWeight = FontWeight.Medium,
-                    color = if (isSupply) Color(0xFF1B5E20) else Color(0xFFB71C1C)
+                    color = if (isSupply) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    }
                 )
             }
 
@@ -98,12 +108,12 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = formatTimestamp(row.timestamp),
                     fontSize = 12.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = reasonLabel(row.reason),
                     fontSize = 12.sp,
-                    color = chipColor(row.reason),
+                    color = chipContentColor(row.reason),
                     modifier = Modifier
                         .background(
                             color = chipBackground(row.reason),
@@ -119,7 +129,7 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = listOfNotNull(author, dish).joinToString(" · "),
                     fontSize = 12.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -131,18 +141,20 @@ private fun formatTimestamp(millis: Long): String {
     return format.format(Date(millis))
 }
 
-private fun chipColor(reason: String): Color {
+@Composable
+private fun chipBackground(reason: String): Color {
     return when (reason) {
-        REASON_EXPIRED -> Color(0xFFB26A00)
-        REASON_SUPPLY -> Color(0xFF1B5E20)
-        else -> Color(0xFF1B5E20)
+        REASON_EXPIRED -> MaterialTheme.colorScheme.tertiaryContainer
+        REASON_SUPPLY -> MaterialTheme.colorScheme.secondaryContainer
+        else -> MaterialTheme.colorScheme.surfaceVariant
     }
 }
 
-private fun chipBackground(reason: String): Color {
+@Composable
+private fun chipContentColor(reason: String): Color {
     return when (reason) {
-        REASON_EXPIRED -> Color(0xFFFFF3E0)
-        REASON_SUPPLY -> Color(0xFFE8F5E9)
-        else -> Color(0xFFE8F5E9)
+        REASON_EXPIRED -> MaterialTheme.colorScheme.onTertiaryContainer
+        REASON_SUPPLY -> MaterialTheme.colorScheme.onSecondaryContainer
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 }

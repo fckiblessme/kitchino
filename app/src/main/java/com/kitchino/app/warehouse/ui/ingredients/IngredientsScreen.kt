@@ -235,7 +235,7 @@ private fun SupplyDialog(
                     text = "Сейчас на складе: " +
                             formatQuantity(forecast.currentStock, forecast.unit),
                     fontSize = 13.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = if (available > 0.0) {
@@ -246,7 +246,7 @@ private fun SupplyDialog(
                         "Достигнут предел запаса — пополнять некуда"
                     },
                     fontSize = 13.sp,
-                    color = if (overLimit || available <= 0.0) Color(0xFFD32F2F) else Color.DarkGray
+                    color = if (overLimit || available <= 0.0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 OutlinedTextField(
                     value = amountText,
