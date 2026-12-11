@@ -88,12 +88,12 @@ fun RecipeEditorScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(StartScreenColor)
+            .background(MaterialTheme.colorScheme.background)
     ) {
         when (uiState.status) {
             RecipeEditorStatus.LOADING -> {
                 CircularProgressIndicator(
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }
@@ -109,7 +109,7 @@ fun RecipeEditorScreen(
                         text = "Рецепт не найден",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(Modifier.height(12.dp))
                     OutlinedButton(onClick = onFinished) {
@@ -131,19 +131,19 @@ fun RecipeEditorScreen(
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            containerColor = Color.White,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             title = {
                 Text(
                     text = "Удалить рецепт?",
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             },
             text = {
                 Text(
                     text = "Рецепт «${uiState.attributes.dishName}» и его состав будут " +
                             "удалены. Партии блюд и журнал списаний останутся.",
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             },
             confirmButton = {
@@ -159,8 +159,8 @@ fun RecipeEditorScreen(
                         )
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFD32F2F),
-                        contentColor = Color.White
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
                     )
                 ) {
                     Text("Удалить")
@@ -168,7 +168,7 @@ fun RecipeEditorScreen(
             },
             dismissButton = {
                 TextButton(onClick = { confirmDelete = false }) {
-                    Text("Отмена", color = Color.DarkGray)
+                    Text("Отмена", color = MaterialTheme.colorScheme.primary)
                 }
             }
         )
@@ -216,7 +216,7 @@ private fun RecipeEditorForm(
             },
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         OutlinedTextField(
@@ -281,7 +281,7 @@ private fun RecipeEditorForm(
             Text(
                 text = "Для выбранного вида блюда нет разрешённых технологий.",
                 fontSize = 12.sp,
-                color = Color(0xFFF57C00)
+                color = MaterialTheme.colorScheme.tertiary
             )
         }
 
@@ -293,12 +293,12 @@ private fun RecipeEditorForm(
                 Text(
                     text = "Готовое блюдо",
                     fontWeight = FontWeight.Medium,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Продаётся без приготовления на кухне",
                     fontSize = 12.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
@@ -313,7 +313,7 @@ private fun RecipeEditorForm(
             text = "Состав на одну порцию",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         uiState.composition.forEach { row ->
@@ -339,7 +339,7 @@ private fun RecipeEditorForm(
             Text(
                 text = "На складе нет ингредиентов: сначала добавьте их на экране «Склад».",
                 fontSize = 12.sp,
-                color = Color(0xFFF57C00)
+                color = MaterialTheme.colorScheme.tertiary
             )
         }
 
@@ -359,7 +359,7 @@ private fun RecipeEditorForm(
             text = "Шаги приготовления",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         uiState.steps.forEachIndexed { index, row ->
@@ -390,7 +390,7 @@ private fun RecipeEditorForm(
 
         val message = errorMessage(uiState.error)
         if (message != null) {
-            Text(text = message, color = Color(0xFFD32F2F), fontSize = 13.sp)
+            Text(text = message, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
         }
 
         Button(
@@ -398,8 +398,8 @@ private fun RecipeEditorForm(
             enabled = !uiState.isSaving,
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Black,
-                contentColor = Color.White
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
         ) {
             Text(if (uiState.isSaving) "Сохраняем..." else "Сохранить")
@@ -409,9 +409,12 @@ private fun RecipeEditorForm(
             OutlinedButton(
                 onClick = onDeleteClick,
                 enabled = !uiState.isSaving,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                )
             ) {
-                Text("Удалить рецепт", color = Color(0xFFD32F2F))
+                Text("Удалить рецепт")
             }
         }
 
@@ -692,7 +695,7 @@ private fun CompositionEditorRow(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
@@ -701,6 +704,7 @@ private fun CompositionEditorRow(
                 .padding(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+
             OutlinedButton(
                 onClick = { pickerOpen = true },
                 modifier = Modifier.weight(1f),
@@ -714,6 +718,7 @@ private fun CompositionEditorRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+
             }
 
             Spacer(Modifier.width(8.dp))
@@ -732,7 +737,7 @@ private fun CompositionEditorRow(
                 Icon(
                     imageVector = Icons.Filled.Delete,
                     contentDescription = "Удалить ингредиент",
-                    tint = if (canRemove) Color.Black else Color.LightGray
+                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canRemove) 1f else 0.38f)
                 )
             }
         }
@@ -919,7 +924,7 @@ private fun StepEditorRow(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(
@@ -936,28 +941,28 @@ private fun StepEditorRow(
                 Text(
                     text = "Шаг $stepNumber",
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Row {
                     IconButton(onClick = callbacks.onMoveUp, enabled = canMoveUp) {
                         Icon(
                             imageVector = Icons.Filled.ArrowUpward,
                             contentDescription = "Шаг вверх",
-                            tint = if (canMoveUp) Color.Black else Color.LightGray
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canMoveUp) 1f else 0.38f)
                         )
                     }
                     IconButton(onClick = callbacks.onMoveDown, enabled = canMoveDown) {
                         Icon(
                             imageVector = Icons.Filled.ArrowDownward,
                             contentDescription = "Шаг вниз",
-                            tint = if (canMoveDown) Color.Black else Color.LightGray
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canMoveDown) 1f else 0.38f)
                         )
                     }
                     IconButton(onClick = callbacks.onRemove, enabled = canRemove) {
                         Icon(
                             imageVector = Icons.Filled.Delete,
                             contentDescription = "Удалить шаг",
-                            tint = if (canRemove) Color.Black else Color.LightGray
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canRemove) 1f else 0.38f)
                         )
                     }
                 }

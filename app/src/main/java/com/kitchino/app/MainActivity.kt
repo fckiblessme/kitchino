@@ -15,6 +15,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.kitchino.app.audit.AuditEventSender
 import com.kitchino.app.auth.AuthViewModel
+import com.kitchino.app.auth.PinHasher
+import com.kitchino.app.employee.data.TrainingCardEntity
 import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.dishbatch.data.DiscountConfigFileSource
 import com.kitchino.app.dishbatch.domain.DiscountDecisionProvider
@@ -38,6 +40,7 @@ import com.kitchino.app.employee.service.AuditService
 import com.kitchino.app.navigation.AppNavHost
 import android.os.Environment
 import com.kitchino.app.warehouse.data.WarehouseConfigFileSource
+import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
 import java.io.File
 import com.kitchino.app.warehouse.report.ReportPublisher
 
@@ -69,7 +72,7 @@ class MainActivity : ComponentActivity() {
             employeeDependencies.employeeApi,
             database.returnRecipeDao(),
             database.returnEmployeeDao(),
-            AuditEventSender(applicationContext)
+            AuditEventSender(applicationContext), database
         )
     }
 
@@ -165,6 +168,30 @@ class MainActivity : ComponentActivity() {
                     RecipeIngredientEntity(recipeId, potatoId, 200.0),
                     RecipeIngredientEntity(recipeId, beefId, 150.0)
                 ))
+                recipeDao.insertRecipeSteps(
+                    listOf(
+                        "Промыть и нарезать картофель кубиками.",
+                        "Залить говядину водой и варить 1,5–2 часа на медленном огне.",
+                        "Добавить картофель за 15–20 минут до готовности.",
+                        "В конце добавить кислинку — лимон или уксус — и дать настояться."
+                    ).mapIndexed { index, text ->
+                        RecipeStepEntity(idRecipe = recipeId, stepNumber = index + 1, text = text)
+                    }
+                )
+            }
+            recipeDao.getAllRecipesOnce().forEach { recipe ->
+                if (recipe.dishName == "Борщ" && recipeDao.getRecipeSteps(recipe.idRecipe).isEmpty()) {
+                    recipeDao.insertRecipeSteps(
+                        listOf(
+                            "Промыть и нарезать картофель кубиками.",
+                            "Залить говядину водой и варить 1,5–2 часа на медленном огне.",
+                            "Добавить картофель за 15–20 минут до готовности.",
+                            "В конце добавить кислинку — лимон или уксус — и дать настояться."
+                        ).mapIndexed { index, text ->
+                            RecipeStepEntity(idRecipe = recipe.idRecipe, stepNumber = index + 1, text = text)
+                        }
+                    )
+                }
             }
         }
 

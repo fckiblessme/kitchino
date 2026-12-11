@@ -32,4 +32,7 @@ interface DishBatchDao {
 
     @Update
     suspend fun updateExistingBatch(batch: DishBatchEntity)
+
+    @Query("SELECT * FROM dish_batch WHERE idDishBatch = :batchId LIMIT 1")
+    suspend fun getBatchById(batchId: Long): DishBatchEntity?
 }

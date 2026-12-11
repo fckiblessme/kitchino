@@ -3,10 +3,13 @@ package com.kitchino.app.dishbatch.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.room.withTransaction
 import com.kitchino.app.audit.AuditEvent
 import com.kitchino.app.audit.AuditEventSender
 import com.kitchino.app.core.contracts.AuditApi
+import com.kitchino.app.core.contracts.ConsumeResult
 import com.kitchino.app.core.contracts.EmployeeApi
+import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.dishbatch.data.DecisionType
 import com.kitchino.app.dishbatch.data.DiscountDecisionDao
 import com.kitchino.app.dishbatch.data.DiscountDecisionEntity
@@ -23,12 +26,15 @@ import com.kitchino.app.dishbatch.domain.VelocityDiscountDecision
 import com.kitchino.app.employee.data.EmployeeDao
 import com.kitchino.app.warehouse.data.dao.RecipeDao
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 
 private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5_000L
 
@@ -55,9 +61,13 @@ class DishBatchViewModel(
     private val employeeApi: EmployeeApi,
     private val recipeDao: RecipeDao,
     private val employeeDao: EmployeeDao,
-    private val auditEventSender: AuditEventSender
+    private val auditEventSender: AuditEventSender,
+    private val database: AppDatabase
 ) : ViewModel() {
     private val _messages = Channel<String>(Channel.BUFFERED)
+    private val saleMutex = Mutex()
+    private val _isSelling = MutableStateFlow(false)
+    val isSelling: StateFlow<Boolean> = _isSelling.asStateFlow()
     val messages = _messages.receiveAsFlow()
     val activeBatchesWithDecisions: StateFlow<List<BatchUI>> = batchDao.getLiveBatches()
         .map { batches ->
@@ -172,22 +182,105 @@ class DishBatchViewModel(
         )
     }
 
-    fun recordSale(item: BatchUI, soldQuantity: Int) {
-        if (soldQuantity <= 0) return
-        val sold = minOf(soldQuantity, item.dishBatchEntity.quantity)
+    fun recordSale(item: BatchUI, soldQuantity: Int, onSuccess: () -> Unit) {
         viewModelScope.launch {
-            salesLogDao.insertNewSale(
-                SalesLogEntity(
-                    idDish = item.dishBatchEntity.idDish,
-                    quantity = sold,
-                    timestamp = System.currentTimeMillis()
-                )
-            )
-            val newQuantity = item.dishBatchEntity.quantity - sold
-            val newStatus = if (newQuantity == 0) Status.SOLD_OUT else item.dishBatchEntity.status
-            batchDao.updateExistingBatch(
-                item.dishBatchEntity.copy(quantity = newQuantity, status = newStatus)
-            )
+            if (!saleMutex.tryLock()) {
+                _messages.send("Продажа уже выполняется")
+                return@launch
+            }
+            _isSelling.value = true
+            try {
+                val empId = employeeApi.getCurrentEmployeeId()
+                database.withTransaction {
+                    require(soldQuantity > 0) {
+                        "Укажите количество больше нуля"
+                    }
+                    val batch = batchDao.getBatchById(item.dishBatchEntity.idDishBatch)
+                        ?: throw IllegalArgumentException("Партия не найдена")
+                    require(batch.status == Status.ACTIVE || batch.status == Status.WITH_SALE) {
+                        "Эта партия уже продана или списана. "
+                    }
+                    require(batch.expiresAt > System.currentTimeMillis()) {
+                        "Нельзя травить гостей просрочкой. Спишите блюдо"
+                    }
+                    require(soldQuantity <= batch.quantity) {
+                        "Недостаточно порций. Осталось: ${batch.quantity}"
+                    }
+
+                    val appliedDiscount = if (batch.status == Status.WITH_SALE) {
+                        val decision = decisionDao.getLatestDecisionByBatch(batch.idDishBatch)
+                        require(decision?.decisionType == DecisionType.DISCOUNT) {
+                            "Не удалось определить скидку. Обновите экран"
+                        }
+                        requireNotNull(decision?.discountPercent) {
+                            "У применённой скидки не указан процент"
+                        }
+                    } else {
+                        null
+                    }
+                    require(
+                        appliedDiscount == null ||
+                            (appliedDiscount.isFinite() && appliedDiscount in 0.0..100.0)
+                    ) {
+                        "Некорректная скидка"
+                    }
+                    val unitPrice = calculateBatchUnitPrice(batch.basePriceKopecks, appliedDiscount)
+                    require(batch.basePriceKopecks == null || unitPrice != null) {
+                        "Некорректная цена или скидка"
+                    }
+                    val total = unitPrice?.let { Math.multiplyExact(it, soldQuantity.toLong()) }
+                    val newQuantity = batch.quantity - soldQuantity
+                    val newStatus = if (newQuantity == 0) {
+                        Status.SOLD_OUT
+                    } else {
+                        batch.status
+                    }
+
+                    salesLogDao.insertNewSale(
+                        SalesLogEntity(
+                            idDish = batch.idDish,
+                            quantity = soldQuantity,
+                            timestamp = System.currentTimeMillis(),
+                            unitPriceKopecks = unitPrice,
+                            appliedDiscountPercent = appliedDiscount,
+                            totalKopecks = total
+                        )
+                    )
+                    batchDao.updateExistingBatch(
+                        batch.copy(quantity = newQuantity, status = newStatus)
+                    )
+                    val unitPriceText = unitPrice?.let {
+                        java.math.BigDecimal.valueOf(it, 2)
+                            .toPlainString().replace('.', ',') + " ₽"
+                    } ?: "не задана"
+                    val totalText = total?.let {
+                        java.math.BigDecimal.valueOf(it, 2)
+                            .toPlainString().replace('.', ',') + " ₽"
+                    } ?: "неизвестна"
+                    auditApi.logAction(
+                        actorId = empId,
+                        action = "SALE",
+                        payload = "Продажа: ${item.dishName}; " +
+                            "партия №${batch.idDishBatch}; " +
+                            "количество: $soldQuantity; " +
+                            "цена за порцию: $unitPriceText; " +
+                            "скидка: ${appliedDiscount ?: 0.0}%; " +
+                            "сумма: $totalText"
+                    )
+                }
+                onSuccess()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: ArithmeticException) {
+                _messages.send("Слишком большая сумма продажи")
+            } catch (e: IllegalArgumentException) {
+                _messages.send(e.message ?: "Некорректные данные продажи")
+            } catch (e: Exception) {
+                _messages.send("Не удалось сохранить продажу")
+            } finally {
+                _isSelling.value =  false
+                saleMutex.unlock()
+            }
         }
     }
 }
@@ -201,13 +294,14 @@ class DishBatchViewModelFactory(
     private val employeeApi: EmployeeApi,
     private val recipeDao: RecipeDao,
     private val employeeDao: EmployeeDao,
-    private val auditEventSender: AuditEventSender
+    private val auditEventSender: AuditEventSender,
+    private val database: AppDatabase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         @Suppress("UNCHECKED_CAST")
         return DishBatchViewModel(
             batchDao, decisionDao, salesLogDao, decisionProvider, auditApi, employeeApi,
-            recipeDao, employeeDao, auditEventSender
+            recipeDao, employeeDao, auditEventSender, database
         ) as T
     }
 }
