@@ -56,7 +56,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -454,7 +453,7 @@ private fun RecipeImageField(
             .fillMaxWidth()
             .aspectRatio(16f / 9f),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -463,7 +462,7 @@ private fun RecipeImageField(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Изображение блюда", color = Color.LightGray)
+                    Text("Изображение блюда", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedButton(onClick = onPick) {
                         Text("Добавить изображение")
                     }
@@ -480,7 +479,7 @@ private fun RecipeImageField(
                         .align(Alignment.BottomCenter)
                         .padding(8.dp)
                         .background(
-                            color = Color.White.copy(alpha = 0.9f),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
                             shape = RoundedCornerShape(28.dp)
                         )
                         .padding(4.dp),
@@ -489,8 +488,8 @@ private fun RecipeImageField(
                     Button(
                         onClick = onPick,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
-                            contentColor = Color.Black
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
                         )
                     ) {
                         Text("Заменить")
@@ -498,8 +497,8 @@ private fun RecipeImageField(
                     Button(
                         onClick = onClear,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
-                            contentColor = Color(0xFFD32F2F)
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer
                         )
                     ) {
                         Text("Удалить")
@@ -524,7 +523,7 @@ private fun ChoiceRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = !isStatic) { onClick() },
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
@@ -534,14 +533,14 @@ private fun ChoiceRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = label, fontSize = 12.sp, color = Color.DarkGray)
+                Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
                     text = value.ifBlank { "Не выбрано" },
                     style = MaterialTheme.typography.bodyLarge,
                     color = when {
-                        hasError -> Color(0xFFD32F2F)
-                        value.isBlank() -> Color.DarkGray
-                        else -> Color.Black
+                        hasError -> MaterialTheme.colorScheme.error
+                        value.isBlank() -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> MaterialTheme.colorScheme.onSurface
                     }
                 )
             }
@@ -549,7 +548,7 @@ private fun ChoiceRow(
                 Icon(
                     imageVector = Icons.Filled.ArrowDropDown,
                     contentDescription = "Выбрать",
-                    tint = Color.Black
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
@@ -584,8 +583,8 @@ private fun OptionChip(
             )
         },
         colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = Color.Black,
-            selectedLabelColor = Color.White
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
         )
     )
 }
@@ -599,13 +598,13 @@ private fun ChoicePickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = {
-            Text(title, fontWeight = FontWeight.Bold, color = Color.Black)
+            Text(title, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
         },
         text = {
             if (options.isEmpty()) {
-                Text("Нет доступных вариантов", fontSize = 12.sp, color = Color.DarkGray)
+                Text("Нет доступных вариантов", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
                 ChipsGrid(
                     options = options,
@@ -619,7 +618,7 @@ private fun ChoicePickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Отмена", color = Color.DarkGray)
+                Text("Отмена", color = MaterialTheme.colorScheme.primary)
             }
         }
     )
@@ -654,8 +653,8 @@ private fun ChipsGrid(
                                 )
                             },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Color.Black,
-                                selectedLabelColor = Color.White
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary
                             )
                         )
                     }
@@ -709,7 +708,7 @@ private fun CompositionEditorRow(
                 onClick = { pickerOpen = true },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = if (ingredientError) Color(0xFFD32F2F) else Color.Black
+                    contentColor = if (ingredientError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                 )
             ) {
                 Text(
@@ -796,7 +795,8 @@ private fun IngredientPickerDialog(
                 .fillMaxWidth(0.94f)
                 .fillMaxHeight(0.9f),
             shape = RoundedCornerShape(20.dp),
-            color = Color.White
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(
                 modifier = Modifier
@@ -812,11 +812,11 @@ private fun IngredientPickerDialog(
                         text = "Выбор ингредиента",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = onDismiss) {
-                        Text("Закрыть", color = Color.DarkGray)
+                        Text("Закрыть", color = MaterialTheme.colorScheme.primary)
                     }
                 }
 
@@ -854,7 +854,7 @@ private fun IngredientPickerDialog(
                 Text(
                     text = "Найдено: ${filtered.size}",
                     fontSize = 12.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Box(modifier = Modifier.weight(1f)) {
@@ -866,7 +866,7 @@ private fun IngredientPickerDialog(
                                 "Ничего не найдено"
                             },
                             fontSize = 13.sp,
-                            color = Color.DarkGray,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.align(Alignment.Center)
                         )
                     } else {
@@ -902,7 +902,7 @@ private fun IngredientFilterChips(
     onSelect: (String) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = title, fontSize = 12.sp, color = Color.DarkGray)
+        Text(text = title, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         ChipsGrid(options = options, selected = selected, onSelect = onSelect)
     }
 }
