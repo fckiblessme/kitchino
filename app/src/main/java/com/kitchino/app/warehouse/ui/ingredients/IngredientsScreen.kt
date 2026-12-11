@@ -246,11 +246,7 @@ private fun SupplyDialog(
                         "Достигнут предел запаса — пополнять некуда"
                     },
                     fontSize = 13.sp,
-                    color = if (overLimit || available <= 0.0) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
+                    color = if (overLimit || available <= 0.0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 OutlinedTextField(
                     value = amountText,

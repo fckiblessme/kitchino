@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kitchino.app.warehouse.data.dao.HistoryRow
 import com.kitchino.app.warehouse.domain.REASON_EXPIRED
+import com.kitchino.app.warehouse.domain.REASON_SUPPLY
 import com.kitchino.app.warehouse.domain.formatSignedQuantity
 import com.kitchino.app.warehouse.domain.reasonLabel
 import java.text.SimpleDateFormat
@@ -110,7 +111,7 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = reasonLabel(row.reason),
                     fontSize = 12.sp,
-                    color = chipColor(row.reason),
+                    color = chipContentColor(row.reason),
                     modifier = Modifier
                         .background(
                             color = chipBackground(row.reason),
@@ -139,13 +140,19 @@ private fun formatTimestamp(millis: Long): String {
 }
 
 @Composable
-private fun chipColor(reason: String): Color = when (reason) {
-    REASON_EXPIRED -> MaterialTheme.colorScheme.onTertiaryContainer
-    else -> MaterialTheme.colorScheme.onSecondaryContainer
+private fun chipBackground(reason: String): Color {
+    return when (reason) {
+        REASON_EXPIRED -> MaterialTheme.colorScheme.tertiaryContainer
+        REASON_SUPPLY -> MaterialTheme.colorScheme.secondaryContainer
+        else -> MaterialTheme.colorScheme.surfaceVariant
+    }
 }
 
 @Composable
-private fun chipBackground(reason: String): Color = when (reason) {
-    REASON_EXPIRED -> MaterialTheme.colorScheme.tertiaryContainer
-    else -> MaterialTheme.colorScheme.secondaryContainer
+private fun chipContentColor(reason: String): Color {
+    return when (reason) {
+        REASON_EXPIRED -> MaterialTheme.colorScheme.onTertiaryContainer
+        REASON_SUPPLY -> MaterialTheme.colorScheme.onSecondaryContainer
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
 }

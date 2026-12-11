@@ -64,7 +64,7 @@ fun RecipeDetailScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(onClick = onBack) {
-                    Text("← К списку", color = MaterialTheme.colorScheme.primary)
+                    Text("← К списку", color = MaterialTheme.colorScheme.onSurface)
                 }
                 Spacer(Modifier.weight(1f))
                 if (canEdit) {

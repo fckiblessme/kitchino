@@ -56,6 +56,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -479,7 +480,7 @@ private fun RecipeImageField(
                         .align(Alignment.BottomCenter)
                         .padding(8.dp)
                         .background(
-                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            color = Color.White.copy(alpha = 0.9f),
                             shape = RoundedCornerShape(28.dp)
                         )
                         .padding(4.dp),
@@ -488,8 +489,8 @@ private fun RecipeImageField(
                     Button(
                         onClick = onPick,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
+                            containerColor = Color.White,
+                            contentColor = Color.Black
                         )
                     ) {
                         Text("Заменить")
@@ -497,8 +498,8 @@ private fun RecipeImageField(
                     Button(
                         onClick = onClear,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer
+                            containerColor = Color.White,
+                            contentColor = MaterialTheme.colorScheme.error
                         )
                     ) {
                         Text("Удалить")
@@ -597,8 +598,8 @@ private fun ChoicePickerDialog(
     onDismiss: () -> Unit
 ) {
     AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = {
             Text(title, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
         },
@@ -618,7 +619,7 @@ private fun ChoicePickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Отмена", color = MaterialTheme.colorScheme.primary)
+                Text("Отмена", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     )
@@ -708,7 +709,7 @@ private fun CompositionEditorRow(
                 onClick = { pickerOpen = true },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = if (ingredientError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                    contentColor = if (ingredientError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                 )
             ) {
                 Text(
@@ -794,9 +795,8 @@ private fun IngredientPickerDialog(
             modifier = Modifier
                 .fillMaxWidth(0.94f)
                 .fillMaxHeight(0.9f),
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            contentColor = MaterialTheme.colorScheme.onSurface
+shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer
         ) {
             Column(
                 modifier = Modifier
@@ -811,12 +811,12 @@ private fun IngredientPickerDialog(
                     Text(
                         text = "Выбор ингредиента",
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = onDismiss) {
-                        Text("Закрыть", color = MaterialTheme.colorScheme.primary)
+                        Text("Закрыть", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
 
