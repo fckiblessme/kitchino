@@ -41,15 +41,18 @@ ui/DishBatchScreen → ui/DishBatchViewModel ui/DishBatchViewModel → dishbatch
 ```
 ## Точки сборки
 
-`WarehouseDependencies` создает `WarehouseApiImpl` и предоставляет его как `WarehouseApi`. `MainActivity` передает реализацию в `MakeDishViewModelFactory(warehouseApi = ...)`. Для подмены достаточно передать `FakeWarehouseApi` в ту же фабрику — код `MakeDishViewModel` не изменяется, так как потребитель зависит от контракта, а не от конкретной реализации. `DishBatchViewModel` получает `DiscountDecisionProvider` через фабрику в `MainActivity` тем же способом.
+`WarehouseDependencies` создаёт свойство `warehouseApi` с выведенным типом `WarehouseApiImpl`. `MainActivity` передаёт контейнер зависимостей в `AppNavHost`, где создаётся `MakeDishViewModelFactory(warehouseApi = ...)`; потребитель принимает интерфейс `WarehouseApi`. Для подмены достаточно передать `FakeWarehouseApi` в ту же фабрику — код `MakeDishViewModel` не изменяется, так как потребитель зависит от контракта, а не от конкретной реализации. `DishBatchViewModel` получает `DiscountDecisionProvider` через фабрику в `MainActivity` тем же способом.
 
 ## Границы
 
 - `dishbatch/decision` **не зависит** от UI и напрямую от БД: вход — сущность и время, выход — решение. Проверяется тестами на JVM без эмулятора.
 - `warehouse/consume` (контракт `WarehouseApi`) не зависит от UI. Потребитель `MakeDishViewModel` зависит только от контракта; реализация `WarehouseApiImpl` скрыта за границей и обращается к Room. `FakeWarehouseApi` работает без базы. Реализация дополнительно пишет CSV-отчет о списании: владелец файла ConsumptionReportWriter, дескриптор закрывается блоком use, наружу выходит только путь к файлу.
 - `warehouse/forecast` (`Forecast`) — чистые функции без обращений к БД и системным часам; `ForecastUseCase` читает данные из репозитория и передает их в `Forecast`.
-- Все модули данных сходятся в единой `AppDatabase` (версия 3), миграции 1→2→3 в `AppDatabase.kt`.
+- Все модули данных сходятся в единой `AppDatabase` (версия 8), зарегистрированы миграции 1→…→8 в `AppDatabase.kt`.
+- Изоляция контрактами неполная: `ConsumeIngredientsUseCase` напрямую создаёт `DishBatchEntity`, а `DishBatchViewModel` получает DAO рецептов, сотрудников и общую базу.
+- В `DishBatchViewModel.recordSale` транзакция объединяет продажу, остаток и аудит; применение решения и ручное списание общей транзакцией не охвачены.
+- `MainActivity` напрямую загружает `DiscountConfigFileSource`; кэширующая обёртка исследована, но в этой точке не используется.
 
 ## Соответствие коду
 
-Перечень модулей и зависимостей соответствует структуре пакетов `app/src/main/java/com/kitchino/app/...` и импортам в коде. Расхождений не выявлено.
+Сверка 11.12.2026: карта описывает основные связи, но не является доказательством полной изоляции модулей. `WarehouseApi` также читает рецепты; контейнер склада предоставляет сохранение и удаление рецептов, отчёты и лимиты. `EmployeeDependencies` связывает сессию, `EmployeeApi`, `AuditApi` и проверку прав. Добавлены управление сотрудниками, шаги приготовления с прогрессом, цены и продажа. Подробности и ограничения: [CURRENT_STATE.md](CURRENT_STATE.md).
