@@ -14,6 +14,19 @@ interface DishBatchDao {
     @Query("SELECT COUNT(*) FROM dish_batch")
     suspend fun countBatches(): Int
 
+    @Query(
+        "SELECT COALESCE(SUM(quantity), 0) FROM dish_batch " +
+                "WHERE idDish = :dishId AND status IN ('ACTIVE', 'WITH_SALE') " +
+                "AND expiresAt > :nowMillis"
+    )
+    suspend fun getPortionsInStock(dishId: Long, nowMillis: Long): Int
+
+    @Query(
+        "SELECT COALESCE(SUM(quantity), 0) FROM dish_batch " +
+                "WHERE idDish = :dishId AND madeAt >= :sinceMillis"
+    )
+    suspend fun getPortionsMadeSince(dishId: Long, sinceMillis: Long): Int
+
     @Insert
     suspend fun insertNewBatch(batch: DishBatchEntity): Long
 
