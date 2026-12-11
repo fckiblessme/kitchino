@@ -17,27 +17,19 @@ interface IngredientBatchDao {
     @Insert
     suspend fun insertAllBatches(batches: List<IngredientBatchEntity>)
 
-    // Все партии продукта, отсортированные по сроку годности
     @Query("""
         select * from ingredient_batch
-        where idIngredient = :ingredientId and remainingVolume > 0
+        where idIngredient = :ingredientId
         order by expirationDate asc
     """)
-    suspend fun getAvailableBatches(ingredientId: Long): List<IngredientBatchEntity>
+    suspend fun getAllBatches(ingredientId: Long): List<IngredientBatchEntity>
 
-    // Суммарный остаток продукта на складе
     @Query("""
-        select COALESCE(SUM(remainingVolume), 0.0) from ingredient_batch
-        where idIngredient = :ingredientId
+        select * from ingredient_batch
+        where remainingVolume > 0
+        order by expirationDate asc
     """)
-    suspend fun getTotalStock(ingredientId: Long): Double
-
-    // Ближайшая дата истечения среди партий
-    @Query("""
-        select MIN(expirationDate) from ingredient_batch
-        where idIngredient = :ingredientId and remainingVolume > 0
-    """)
-    suspend fun getEarliestExpiration(ingredientId: Long): Long?
+    suspend fun getBatchesWithStock(): List<IngredientBatchEntity>
 
     // Уменьшение остатка конкретной партии
     @Query("""
@@ -45,6 +37,12 @@ interface IngredientBatchDao {
         where idBatch = :batchId
     """)
     suspend fun decreaseBatchVolume(batchId: Long, amount: Double)
+
+    @Query("""
+        update ingredient_batch set remainingVolume = 0.0
+        where idBatch = :batchId
+    """)
+    suspend fun zeroBatchVolume(batchId: Long)
 
     // Удаление всех партий с истёкшим сроком
     @Query("""

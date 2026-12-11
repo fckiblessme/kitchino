@@ -11,5 +11,6 @@ data class RecipeEntity(
     val isReadyMade: Boolean = false,
     val category: String = "",
     val cookingTechnology: String = "",
-    val priceKopecks: Long? = null
+    val priceKopecks: Long? = null,
+    val imagePath: String? = null
 )

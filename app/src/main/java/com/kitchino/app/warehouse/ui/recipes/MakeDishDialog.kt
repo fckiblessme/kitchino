@@ -76,6 +76,11 @@ fun MakeDishDialog(
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Text(
+                    text = "За один раз можно приготовить не более $MAX_BATCH_SIZE порций",
+                    fontSize = 12.sp,
+                    color = Color.DarkGray
+                )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -87,12 +92,13 @@ fun MakeDishDialog(
                         onValueChange = { input ->
                             val digits = input.filter { it.isDigit() }.take(3)
                             quantityText = digits
-                            viewModel.setBatchSize(digits.toIntOrNull() ?: 0)
+                            viewModel.setBatchSize(digits.toIntOrNull() ?: 1)
                         },
                         modifier = Modifier.weight(1f),
                         label = { Text("Порций") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        singleLine = true
+                        singleLine = true,
+                        isError = quantity > MAX_BATCH_SIZE
                     )
                     IconButton(
                         onClick = {
@@ -106,19 +112,34 @@ fun MakeDishDialog(
                     }
                     IconButton(
                         onClick = {
-                            val newValue = (quantity + 1).coerceAtMost(999)
+                            val newValue = (quantity + 1).coerceAtMost(MAX_BATCH_SIZE)
                             quantityText = newValue.toString()
                             viewModel.setBatchSize(newValue)
                         },
-                        enabled = quantity < 999
+                        enabled = quantity < MAX_BATCH_SIZE
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = "Плюс один")
                     }
                 }
 
+                if (quantity > MAX_BATCH_SIZE) {
+                    Text(
+                        text = "Больше $MAX_BATCH_SIZE порций за раз приготовить нельзя",
+                        color = Color(0xFFD32F2F),
+                        fontSize = 13.sp
+                    )
+                }
+
                 when (val result = state.result) {
                     null -> Unit
                     is ConsumeResult.Success -> Unit
+                    is ConsumeResult.NotPermitted -> {
+                        Text(
+                            text = "Недостаточно прав для приготовления блюда",
+                            color = Color(0xFFD32F2F),
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                     is ConsumeResult.RecipeNotFound -> {
                         Text("Рецепт не найден.", color = MaterialTheme.colorScheme.error)
                     }
@@ -146,6 +167,21 @@ fun MakeDishDialog(
                             }
                         }
                     }
+                    is ConsumeResult.DishLimitReached -> {
+                        val available = (result.limitPortions - result.currentPortions)
+                            .coerceAtLeast(0)
+                        Text(
+                            text = if (result.perDay) {
+                                "За сутки уже приготовлено ${result.currentPortions} порций " +
+                                        "из ${result.limitPortions}. Можно ещё $available."
+                            } else {
+                                "На раздаче уже ${result.currentPortions} порций " +
+                                        "из ${result.limitPortions}. Можно приготовить ещё $available."
+                            },
+                            color = Color(0xFFD32F2F),
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
             }
         },
@@ -153,33 +189,24 @@ fun MakeDishDialog(
             Button(
                 onClick = {
                     viewModel.makeDish { result ->
-                        when (result) {
-                            is ConsumeResult.Success -> {
-                                Toast.makeText(
-                                    context,
-                                    "«$recipeName» приготовлено! Ингредиенты списаны",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                onDismiss()
-                            }
-                            is ConsumeResult.RecipeNotFound -> {
-                                Toast.makeText(
-                                    context,
-                                    "Рецепт не найден",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                            is ConsumeResult.InsufficientStock -> {
-                                Toast.makeText(
-                                    context,
-                                    "Недостаточно ингредиентов на складе",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
+                        if (result is ConsumeResult.Success) {
+                            Toast.makeText(
+                                context,
+                                "Блюдо приготовлено",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            onDismiss()
+                        } else {
+                            Toast.makeText(
+                                context,
+                                errorToastText(result),
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
                     }
                 },
-                enabled = state.selectedRecipeId != null && !state.isSubmitting && quantity > 0,
+                enabled = state.selectedRecipeId != null && !state.isSubmitting &&
+                        quantity in 1..MAX_BATCH_SIZE,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -194,4 +221,14 @@ fun MakeDishDialog(
             }
         }
     )
+}
+
+private fun errorToastText(result: ConsumeResult): String {
+    return when (result) {
+        is ConsumeResult.Success -> "Блюдо приготовлено"
+        is ConsumeResult.NotPermitted -> "Недостаточно прав для приготовления"
+        is ConsumeResult.RecipeNotFound -> "Рецепт не найден"
+        is ConsumeResult.InsufficientStock -> "Недостаточно ингредиентов на складе"
+        is ConsumeResult.DishLimitReached -> "Предел количества порций этого блюда"
+    }
 }

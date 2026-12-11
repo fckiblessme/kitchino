@@ -1,39 +1,76 @@
 package com.kitchino.app.warehouse.domain
 
+import android.database.SQLException
+import android.util.Log
 import androidx.room.withTransaction
+import com.kitchino.app.BuildConfig
+import com.kitchino.app.core.contracts.AuditApi
 import com.kitchino.app.core.contracts.ConsumeResult
-import com.kitchino.app.core.contracts.MissingIngredient
 import com.kitchino.app.core.contracts.EmployeeApi
+import com.kitchino.app.core.contracts.MissingIngredient
 import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.dishbatch.data.DishBatchEntity
 import com.kitchino.app.dishbatch.data.Status
 import com.kitchino.app.warehouse.data.entity.ConsumptionLogEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import kotlin.collections.isNotEmpty
-import android.util.Log
-import com.kitchino.app.BuildConfig
+import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
 class ConsumeIngredientsUseCase(
     private val database: AppDatabase,
     private val employeeApi: EmployeeApi,
-    private val reportWriter: ConsumptionReportWriter? = null
+    private val reportWriter: ConsumptionReportWriter? = null,
+    private val auditApi: AuditApi? = null,
+    private val writeOffExpired: WriteOffExpiredUseCase? = null,
+    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT
 ) {
 
-    // Срок жизни приготовленного блюда (2 часа) — вынесен в константу, чтобы легко менять
     private val dishShelfLifeMs: Long = TimeUnit.HOURS.toMillis(2L)
 
     suspend fun execute(recipeId: Long, batchSize: Int): ConsumeResult {
         // Проверка количества порций
         require(batchSize > 0) { "batchSize должен быть положительным" }
+        writeOffExpired?.execute()
+        Log.d(
+            "WarehouseDiag",
+            "Запуск списания: версия ${BuildConfig.VERSION_NAME}, SHA ${BuildConfig.GIT_SHA}, рецепт=$recipeId, порций=$batchSize"
+        )
 
-        // Диагностика
-        Log.d("WarehouseDiag", "Запуск списания: версия ${BuildConfig.VERSION_NAME}, SHA ${BuildConfig.GIT_SHA}, рецепт=$recipeId, порций=$batchSize")
+        val employeeId = employeeApi.getCurrentEmployeeId()
+
+        if (!employeeApi.hasPermission(employeeId, "MAKE_DISH")) {
+            Log.w("WarehouseDiag", "Отказ: у сотрудника $employeeId нет права MAKE_DISH")
+            return ConsumeResult.NotPermitted
+        }
 
         // Проверка существования рецепта
         val recipe = database.returnRecipeDao().getRecipeById(recipeId)
         if (recipe == null) {
             return ConsumeResult.RecipeNotFound
+        }
+
+        val now = System.currentTimeMillis()
+
+        val portionsInStock = database.returnDishBatchDao()
+            .getPortionsInStock(recipeId, now)
+
+        val portionsToday = database.returnDishBatchDao()
+            .getPortionsMadeSince(recipeId, startOfDayMillis())
+
+        val limitDecision = decidePortionLimit(
+            batchSize = batchSize,
+            portionsInStock = portionsInStock,
+            portionsToday = portionsToday,
+            maxInStock = limits.maxPortionsInStock,
+            maxPerDay = limits.maxPortionsPerDay
+        )
+        if (limitDecision is PortionLimitDecision.Exceeded) {
+            return ConsumeResult.DishLimitReached(
+                limitPortions = limitDecision.limitPortions,
+                currentPortions = limitDecision.currentPortions,
+                perDay = limitDecision.perDay
+            )
         }
 
         // Состав рецепта
@@ -50,8 +87,7 @@ class ConsumeIngredientsUseCase(
         }
 
         // Списание ингредиентов
-        val now = System.currentTimeMillis()
-        val employeeId = employeeApi.getCurrentEmployeeId()
+        var dishBatchId = 0L
         database.withTransaction {
             for (component in composition) {
                 // Вычисление размера списания
@@ -66,13 +102,14 @@ class ConsumeIngredientsUseCase(
                         amount = requiredAmount,
                         reason = "consume_recipe",
                         idRecipe = recipeId,
-                        batchSize = batchSize
+                        batchSize = batchSize,
+                        idEmployee = employeeId
                     )
                 )
             }
 
             // Создание партии готовых блюд — именно она попадает на экран DishBatchScreen
-            database.returnDishBatchDao().insertNewBatch(
+            dishBatchId = database.returnDishBatchDao().insertNewBatch(
                 DishBatchEntity(
                     idDish = recipeId, // в текущей схеме idDish = id рецепта
                     idEmployee = employeeId,
@@ -102,23 +139,60 @@ class ConsumeIngredientsUseCase(
             }
         }
 
+        logAudit(
+            actorId = employeeId,
+            action = "MAKE_DISH",
+            payload = cookPayload(recipe.dishName, batchSize, dishBatchId, reportPath)
+        )
+
         return ConsumeResult.Success(reportPath = reportPath, reportError = reportError)
     }
 
-    // Проверка чего и сколько не хватает для списания
+    private fun startOfDayMillis(): Long {
+        val calendar = Calendar.getInstance()
+        calendar.set(Calendar.HOUR_OF_DAY, 0)
+        calendar.set(Calendar.MINUTE, 0)
+        calendar.set(Calendar.SECOND, 0)
+        calendar.set(Calendar.MILLISECOND, 0)
+        return calendar.timeInMillis
+    }
+
+    private fun cookPayload(
+        dishName: String,
+        batchSize: Int,
+        dishBatchId: Long,
+        reportPath: String?
+    ): String {
+        val reportPart = reportPath
+            ?.substringAfterLast('/')
+            ?.let { ", отчёт $it" }
+            ?: ""
+        return "Приготовлено «$dishName»: $batchSize порций, партия #$dishBatchId$reportPart"
+    }
+
+    private suspend fun logAudit(actorId: Long, action: String, payload: String) {
+        val audit = auditApi ?: return
+        try {
+            audit.logAction(actorId, action, payload)
+        } catch (e: SQLException) {
+            Log.e("WarehouseDiag", "Аудит не записан: ${e.message}")
+        }
+    }
+
     private suspend fun findMissingIngredients(
         composition: List<RecipeIngredientEntity>,
         batchSize: Int
     ): List<MissingIngredient> {
         val missing = mutableListOf<MissingIngredient>()
+        val now = System.currentTimeMillis()
 
         for (component in composition) {
             // Расчет необходимого числа ингредиентов
             val requiredAmount = component.amountPerUnit * batchSize
-            // Получение всех ингредиентов на складе
-            val availableAmount = database.returnIngredientBatchDao()
-                .getTotalStock(component.idIngredient)
-            // При нехватке добавление в список
+            val availableAmount = usableStock(
+                database.returnIngredientBatchDao().getAllBatches(component.idIngredient),
+                now
+            )
             if (availableAmount < requiredAmount) {
                 // Информация об ингредиенте для отображения информации пользователю
                 val ingredient = database.returnIngredientDao()
@@ -147,13 +221,15 @@ class ConsumeIngredientsUseCase(
 
         return missing
     }
+
     //  Списание со склада
     private suspend fun consumeFromBatches(ingredientId: Long, amount: Double) {
         // Количество для списания
         var remaining = amount
-        // Список партий, сортированный по мере истечения срока годности
-        val batches = database.returnIngredientBatchDao()
-            .getAvailableBatches(ingredientId)
+        val batches = usableBatches(
+            database.returnIngredientBatchDao().getAllBatches(ingredientId),
+            System.currentTimeMillis()
+        )
         val batchDao = database.returnIngredientBatchDao()
 
         for (batch in batches) {

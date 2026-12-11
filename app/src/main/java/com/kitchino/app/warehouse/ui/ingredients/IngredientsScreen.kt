@@ -40,8 +40,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kitchino.app.ui.theme.StartScreenColor
 import com.kitchino.app.warehouse.domain.IngredientForecast
+import com.kitchino.app.warehouse.domain.formatQuantity
+import com.kitchino.app.warehouse.domain.maxStockFor
 
 @Composable
 fun IngredientsScreen(
@@ -105,12 +108,11 @@ fun IngredientsScreen(
                 ingredientToSupply = null
                 viewModel.clearSupplyState()
             },
-            onConfirm = { amount, days, price ->
+            onConfirm = { amount, days ->
                 viewModel.supplyIngredient(
                     ingredientId = forecast.ingredientId,
                     amount = amount,
                     expirationDays = days,
-                    pricePerUnit = price,
                     onComplete = { success, message ->
                         if (success) {
                             Toast.makeText(context, "Запас пополнен", Toast.LENGTH_SHORT).show()
@@ -154,7 +156,7 @@ private fun IngredientCard(
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "${formatNumber(forecast.currentStock)} ${forecast.unit}",
+                        text = formatQuantity(forecast.currentStock, forecast.unit),
                         style = MaterialTheme.typography.titleMedium
                     )
                     IconButton(onClick = onSupplyClick) {
@@ -201,14 +203,16 @@ private fun SupplyDialog(
     isSupplying: Boolean,
     errorMessage: String?,
     onDismiss: () -> Unit,
-    onConfirm: (amount: Double, expirationDays: Int, pricePerUnit: Double) -> Unit
+    onConfirm: (amount: Double, expirationDays: Int) -> Unit
 ) {
     var amountText by remember { mutableStateOf("") }
     var daysText by remember { mutableStateOf("") }
-    var priceText by remember { mutableStateOf("") }
     val amount = amountText.toDoubleOrNull() ?: 0.0
     val days = daysText.toIntOrNull() ?: 0
-    val price = priceText.toDoubleOrNull() ?: 0.0
+    val maxStock = maxStockFor(forecast.unit)
+    val available = (maxStock - forecast.currentStock).coerceAtLeast(0.0)
+    val overLimit = amount > available
+    val inputInKilograms = forecast.unit.trim().lowercase() in listOf("г", "гр", "грамм")
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -227,6 +231,23 @@ private fun SupplyDialog(
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
+                Text(
+                    text = "Сейчас на складе: " +
+                            formatQuantity(forecast.currentStock, forecast.unit),
+                    fontSize = 13.sp,
+                    color = Color.DarkGray
+                )
+                Text(
+                    text = if (available > 0.0) {
+                        "Предел запаса: ${formatQuantity(maxStock, forecast.unit)}. " +
+                                "Можно добавить не более " +
+                                formatQuantity(available, forecast.unit)
+                    } else {
+                        "Достигнут предел запаса — пополнять некуда"
+                    },
+                    fontSize = 13.sp,
+                    color = if (overLimit || available <= 0.0) Color(0xFFD32F2F) else Color.DarkGray
+                )
                 OutlinedTextField(
                     value = amountText,
                     onValueChange = { input ->
@@ -234,9 +255,17 @@ private fun SupplyDialog(
                             .replace(',', '.')
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Количество (${forecast.unit})") },
+                    label = {
+                        Text("Количество (${forecast.unit})")
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true
+                    singleLine = true,
+                    isError = overLimit,
+                    supportingText = {
+                        if (inputInKilograms && amount > 0.0) {
+                            Text("Это ${formatQuantity(amount, forecast.unit)}")
+                        }
+                    }
                 )
                 OutlinedTextField(
                     value = daysText,
@@ -248,17 +277,6 @@ private fun SupplyDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true
                 )
-                OutlinedTextField(
-                    value = priceText,
-                    onValueChange = { input ->
-                        priceText = input.filter { it.isDigit() || it == '.' || it == ',' }
-                            .replace(',', '.')
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Цена за единицу") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true
-                )
                 if (errorMessage != null) {
                     Text(errorMessage, color = MaterialTheme.colorScheme.error)
                 }
@@ -266,8 +284,9 @@ private fun SupplyDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onConfirm(amount, days, price) },
-                enabled = !isSupplying && amount > 0 && days > 0,
+                onClick = { onConfirm(amount, days) },
+                enabled = !isSupplying && amount > 0 && days > 0 &&
+                        !overLimit && available > 0.0,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -299,10 +318,6 @@ private fun AlertBadge(text: String, color: Color) {
             fontWeight = FontWeight.Medium
         )
     }
-}
-
-private fun formatNumber(value: Double): String {
-    return ((value * 100).toLong() / 100.0).toString()
 }
 
 private fun formatDays(days: Double): String {

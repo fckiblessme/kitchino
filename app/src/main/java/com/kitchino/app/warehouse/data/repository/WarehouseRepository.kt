@@ -13,6 +13,10 @@ import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import kotlinx.coroutines.flow.Flow
 import com.kitchino.app.warehouse.data.dao.ReferenceDao
 import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
+import com.kitchino.app.warehouse.data.dao.HistoryRow
+import com.kitchino.app.warehouse.domain.earliestUsableExpiration
+import com.kitchino.app.warehouse.domain.usableBatches
+import com.kitchino.app.warehouse.domain.usableStock
 
 class WarehouseRepository(
     private val ingredientDao: IngredientDao,
@@ -59,18 +63,22 @@ class WarehouseRepository(
     suspend fun insertAllBatches(batches: List<IngredientBatchEntity>): Unit {
         ingredientBatchDao.insertAllBatches(batches)
     }
-    // Получение доступных партий конкретного ингредиента
     suspend fun getAvailableBatches(ingredientId: Long): List<IngredientBatchEntity> {
-        return ingredientBatchDao.getAvailableBatches(ingredientId)
+        val batches = ingredientBatchDao.getAllBatches(ingredientId)
+        return usableBatches(batches, System.currentTimeMillis())
     }
-    // Получение общего остатка указанного ингредиента
     suspend fun getTotalStock(ingredientId: Long): Double {
-        return ingredientBatchDao.getTotalStock(ingredientId)
+        val batches = ingredientBatchDao.getAllBatches(ingredientId)
+        return usableStock(batches, System.currentTimeMillis())
     }
-    // Получение ближайшей даты истечения срока конкретного ингредиента
     suspend fun getEarliestExpiration(ingredientId: Long): Long? {
-        return ingredientBatchDao.getEarliestExpiration(ingredientId)
+        val batches = ingredientBatchDao.getAllBatches(ingredientId)
+        return earliestUsableExpiration(batches, System.currentTimeMillis())
     }
+    fun observeConsumptionHistory(): Flow<List<HistoryRow>> {
+        return consumptionLogDao.observeHistory()
+    }
+
     // Уменьшение объема партии продукта
     suspend fun decreaseBatchVolume(batchId: Long, amount: Double): Unit {
         ingredientBatchDao.decreaseBatchVolume(batchId, amount)

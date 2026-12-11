@@ -35,7 +35,8 @@ data class RecipeWithComposition(
     val cookingTechnology: String,
     val ingredients: List<RecipeIngredientDisplay>,
     val steps: List<String> = emptyList(),
-    val priceKopecks: Long? = null
+    val priceKopecks: Long? = null,
+    val imagePath: String? = null
 )
 
 data class RecipeFilter(
@@ -100,7 +101,8 @@ class RecipesViewModel(
                     cookingTechnology = recipe.cookingTechnology,
                     ingredients = display,
                     steps = steps,
-                    priceKopecks = recipe.priceKopecks
+                    priceKopecks = recipe.priceKopecks,
+                    imagePath = recipe.imagePath
                 )
             }
         }

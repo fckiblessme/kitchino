@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "progress")
-class TrainingProgressEntity (
+data class TrainingProgressEntity (
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val employeeId: Long = 0,

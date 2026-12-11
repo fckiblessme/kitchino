@@ -6,26 +6,64 @@ import androidx.room.Query
 import com.kitchino.app.warehouse.data.entity.ConsumptionLogEntity
 import kotlinx.coroutines.flow.Flow
 
-// Вспомогательный класс для результата агрегации по дням
 data class DailyConsumption(
     val dayStartMillis: Long,
     val totalAmount: Double
 )
 
-// Доступ к журналу списаний
+data class HistoryRow(
+    val kind: Int,
+    val rowId: Long,
+    val timestamp: Long,
+    val ingredientName: String,
+    val unit: String,
+    val signedAmount: Double,
+    val reason: String,
+    val employeeName: String?,
+    val dishName: String?
+)
+
 @Dao
 interface ConsumptionLogDao {
-    // Записать списание
     @Insert
     suspend fun insertNewLog(log: ConsumptionLogEntity)
-    // Записать несколько списаний
+
     @Insert
     suspend fun insertAllLogs(logs: List<ConsumptionLogEntity>)
-    // Все записи журнала
+
     @Query("select * from consumption_log order by timestamp desc")
     fun getAllLogs(): Flow<List<ConsumptionLogEntity>>
 
-    // Суммарный расход по дням для одного ингредиента
+    @Query("""
+        select 1 as kind,
+               cl.idConsumptionLog as rowId,
+               cl.timestamp as timestamp,
+               i.name as ingredientName,
+               i.unit as unit,
+               (-1.0 * cl.amount) as signedAmount,
+               cl.reason as reason,
+               e.name as employeeName,
+               r.dishName as dishName
+        from consumption_log cl
+        join ingredient i on i.idIngredient = cl.idIngredient
+        left join employees e on e.id = cl.idEmployee
+        left join recipe r on r.idRecipe = cl.idRecipe
+        union all
+        select 0 as kind,
+               b.idBatch as rowId,
+               b.receivedAt as timestamp,
+               i.name as ingredientName,
+               i.unit as unit,
+               b.initialVolume as signedAmount,
+               'supply' as reason,
+               null as employeeName,
+               null as dishName
+        from ingredient_batch b
+        join ingredient i on i.idIngredient = b.idIngredient
+        order by timestamp desc
+    """)
+    fun observeHistory(): Flow<List<HistoryRow>>
+
     @Query("""
         select (timestamp / 86400000) * 86400000 as dayStartMillis,
                SUM(amount) as totalAmount
@@ -36,7 +74,6 @@ interface ConsumptionLogDao {
     """)
     suspend fun getDailyConsumption(ingredientId: Long): List<DailyConsumption>
 
-    // Суммарный расход по дням с определенной даты
     @Query("""
         select (timestamp / 86400000) * 86400000 as dayStartMillis,
                SUM(amount) as totalAmount

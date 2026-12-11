@@ -24,7 +24,9 @@ import com.kitchino.app.dishbatch.ui.DishBatchViewModel
 import com.kitchino.app.employee.EmployeeDependencies
 import com.kitchino.app.employee.data.Role
 import com.kitchino.app.employee.domain.Action
-import com.kitchino.app.employee.ui.TrainingScreen
+import com.kitchino.app.employee.ui.CookingGuideScreen
+import com.kitchino.app.employee.ui.CookingGuideViewModel
+import com.kitchino.app.employee.ui.CookingGuideViewModelFactory
 import com.kitchino.app.employee.ui.audit.AuditScreen
 import com.kitchino.app.employee.ui.audit.AuditViewModel
 import com.kitchino.app.employee.ui.audit.AuditViewModelFactory
@@ -48,6 +50,9 @@ import com.kitchino.app.warehouse.ui.recipes.RecipeEditorViewModelFactory
 import com.kitchino.app.warehouse.ui.recipes.RecipesScreen
 import com.kitchino.app.warehouse.ui.recipes.RecipesViewModel
 import com.kitchino.app.warehouse.ui.recipes.RecipesViewModelFactory
+import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryScreen
+import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModel
+import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModelFactory
 
 @Composable
 fun AppNavHost(
@@ -137,6 +142,9 @@ fun AppNavHost(
 
                     }
                 },
+                onHistoryClick = {
+                    navController.navigate(Destination.ConsumptionHistoryScreen.route)
+                },
                 onLogout = {
                     onLogout()
                     authViewModel.reset()
@@ -158,11 +166,25 @@ fun AppNavHost(
                 val vm: IngredientsViewModel = viewModel(
                     factory = IngredientsViewModelFactory(
                         repository = warehouseDependencies.repository,
-                        forecastUseCase = warehouseDependencies.forecastUseCase
+                        forecastUseCase = warehouseDependencies.forecastUseCase,
+                        writeOffExpired = warehouseDependencies.writeOffExpiredUseCase,
+                        limits = warehouseDependencies.limits
                     )
                 )
                 val state by vm.uiState.collectAsState()
                 IngredientsScreen(uiState = state, viewModel = vm)
+            }
+        }
+
+        composable(Destination.ConsumptionHistoryScreen.route) {
+            SubScreen(title = "История ингредиентов", onBack = { navController.popBackStack() }) {
+                val historyVm: ConsumptionHistoryViewModel = viewModel(
+                    factory = ConsumptionHistoryViewModelFactory(
+                        repository = warehouseDependencies.repository
+                    )
+                )
+                val rows by historyVm.rows.collectAsState()
+                ConsumptionHistoryScreen(rows = rows)
             }
         }
 
@@ -255,8 +277,17 @@ fun AppNavHost(
             arguments = listOf(navArgument(Destination.ARG_RECIPE_ID) { type = NavType.LongType })
         ) { backStackEntry ->
             val recipeId = backStackEntry.arguments?.getLong(Destination.ARG_RECIPE_ID) ?: 0L
-            SubScreen(title = "Обучение", onBack = { navController.popBackStack() }) {
-                TrainingScreen(recipeId = recipeId)
+            SubScreen(title = " Пошаговое приготовление", onBack = { navController.popBackStack() }) {
+                val cookingVm: CookingGuideViewModel = viewModel(
+                    factory = CookingGuideViewModelFactory(
+                        repository = employeeDependencies.repository,
+                        warehouseApi = warehouseDependencies.warehouseApi,
+                        employeeId = employeeDependencies.sessionManager.currentId(),
+                        recipeId = recipeId,
+                        loadSteps = { id -> warehouseDependencies.repository.getRecipeSteps(id) }
+                    )
+                )
+                CookingGuideScreen(viewModel = cookingVm)
             }
         }
         composable(Destination.EmployeeManagementScreen.route) {
