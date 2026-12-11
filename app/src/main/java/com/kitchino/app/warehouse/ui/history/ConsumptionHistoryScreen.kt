@@ -66,10 +66,12 @@ fun ConsumptionHistoryScreen(rows: List<HistoryRow>) {
 @Composable
 private fun HistoryCard(row: HistoryRow) {
     val isSupply = row.kind == KIND_SUPPLY
+    val colors = MaterialTheme.colorScheme
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
+            containerColor = colors.surfaceContainer,
+            contentColor = colors.onSurface
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
@@ -87,16 +89,12 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = row.ingredientName,
                     fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = colors.onSurface
                 )
                 Text(
                     text = formatSignedQuantity(row.signedAmount, row.unit),
                     fontWeight = FontWeight.Medium,
-                    color = if (isSupply) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    }
+                    color = if (isSupply) colors.secondary else colors.error
                 )
             }
 
@@ -108,7 +106,7 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = formatTimestamp(row.timestamp),
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = colors.onSurfaceVariant
                 )
                 Text(
                     text = reasonLabel(row.reason),
@@ -129,7 +127,7 @@ private fun HistoryCard(row: HistoryRow) {
                 Text(
                     text = listOfNotNull(author, dish).joinToString(" · "),
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = colors.onSurfaceVariant
                 )
             }
         }
