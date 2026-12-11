@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                AuthViewModel(database.returnEmployeeDao()) as T
+                AuthViewModel(database.returnEmployeeDao(), employeeDependencies.repository) as T
         }
     }
 

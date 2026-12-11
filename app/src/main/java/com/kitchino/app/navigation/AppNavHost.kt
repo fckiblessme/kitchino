@@ -70,7 +70,7 @@ fun AppNavHost(
             @Suppress("UNCHECKED_CAST")
             override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
                 val dao = AppDatabase.getDatabase(context).returnEmployeeDao()
-                return AuthViewModel(dao) as T
+                return AuthViewModel(dao, employeeDependencies.repository) as T
             }
         }
     )
