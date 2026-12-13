@@ -6,6 +6,7 @@ import android.net.LocalServerSocket
 import android.os.IBinder
 import android.util.Log
 import java.io.BufferedReader
+import java.io.IOException
 import java.io.InputStreamReader
 
 class AuditService : Service() {
@@ -38,7 +39,7 @@ class AuditService : Service() {
                     Log.d("AuditService", "Получен EOF. Клиент закрыл соединение")
                     client.close()
                 }
-            } catch (e: Exception) {
+            } catch (e: IOException) {
                 Log.e("AuditService", "Ошибка сокета: ${e.message}")
             }
         }

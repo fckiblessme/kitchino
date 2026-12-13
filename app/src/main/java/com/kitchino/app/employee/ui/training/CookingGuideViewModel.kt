@@ -23,7 +23,8 @@ data class CookingUiState(
     val batchSize: Int = 1,
     val message: String? = null,
     val error: Boolean = false,
-    val finished: Boolean = false
+    val finished: Boolean = false,
+    val reviewing: Boolean = false
 ) {
     val current: RecipeStepEntity? get() = steps.getOrNull(index)
     val total: Int get() = steps.size
@@ -74,7 +75,8 @@ class CookingGuideViewModel(
         saveProgress(step.idStep, quality = 5)
         _uiState.value = state.copy(
             index = (state.index + 1).coerceAtMost(state.steps.lastIndex),
-            completedIds = state.completedIds + step.idStep
+            completedIds = state.completedIds + step.idStep,
+            reviewing = state.reviewing && state.index < state.steps.lastIndex
         )
     }
 
@@ -82,7 +84,22 @@ class CookingGuideViewModel(
         val state = _uiState.value
         val step = state.current ?: return@launch
         saveProgress(step.idStep, quality = 2)
-        _uiState.value = state.copy(index = (state.index + 1).coerceAtMost(state.steps.lastIndex))
+        _uiState.value = state.copy(
+            index = (state.index + 1).coerceAtMost(state.steps.lastIndex),
+            reviewing = state.reviewing && state.index < state.steps.lastIndex
+        )
+    }
+
+    fun startOver() {
+        val state = _uiState.value
+        if (state.steps.isEmpty()) return
+        _uiState.value = state.copy(index = 0, reviewing = true, message = null, error = false)
+    }
+
+    fun previousStep() {
+        val state = _uiState.value
+        if (state.index <= 0) return
+        _uiState.value = state.copy(index = state.index - 1)
     }
 
     fun changeBatchSize(delta: Int) {
