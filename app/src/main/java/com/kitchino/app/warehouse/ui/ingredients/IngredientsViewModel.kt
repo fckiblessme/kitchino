@@ -6,7 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.kitchino.app.warehouse.data.entity.IngredientBatchEntity
 import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
+import com.kitchino.app.warehouse.domain.DeleteIngredientUseCase
 import com.kitchino.app.warehouse.domain.ForecastUseCase
+import com.kitchino.app.warehouse.domain.IngredientDeleteResult
 import com.kitchino.app.warehouse.domain.IngredientForecast
 import com.kitchino.app.warehouse.domain.WarehouseLimits
 import com.kitchino.app.warehouse.domain.WriteOffExpiredUseCase
@@ -55,7 +57,8 @@ class IngredientsViewModel(
     private val repository: WarehouseRepository,
     private val forecastUseCase: ForecastUseCase,
     private val writeOffExpired: WriteOffExpiredUseCase? = null,
-    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT
+    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT,
+    private val deleteIngredientUseCase: DeleteIngredientUseCase
 ) : ViewModel() {
 
     private val _refreshTrigger = MutableStateFlow(0L)
@@ -160,6 +163,19 @@ class IngredientsViewModel(
             } catch (e: android.database.SQLException) {
                 onComplete(false, e.message ?: "Не удалось добавить ингредиент")
             }
+        }
+    }
+
+    fun deleteIngredient(
+        ingredientId: Long,
+        onComplete: (IngredientDeleteResult) -> Unit
+    ) {
+        viewModelScope.launch {
+            val result = deleteIngredientUseCase.execute(ingredientId)
+            if (result == IngredientDeleteResult.Deleted) {
+                _refreshTrigger.value = _refreshTrigger.value + 1
+            }
+            onComplete(result)
         }
     }
 
@@ -284,12 +300,13 @@ class IngredientsViewModelFactory(
     private val repository: WarehouseRepository,
     private val forecastUseCase: ForecastUseCase,
     private val writeOffExpired: WriteOffExpiredUseCase? = null,
-    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT
+    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT,
+    private val deleteIngredientUseCase: DeleteIngredientUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(IngredientsViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return IngredientsViewModel(repository, forecastUseCase, writeOffExpired, limits) as T
+            return IngredientsViewModel(repository, forecastUseCase, writeOffExpired, limits, deleteIngredientUseCase) as T
         }
         throw IllegalArgumentException("Неизвестный класс ViewModel: ${modelClass.name}")
     }

@@ -50,4 +50,8 @@ interface IngredientBatchDao {
         where expirationDate < :nowMillis and remainingVolume <= 0.0
     """)
     suspend fun deleteExpiredEmptyBatches(nowMillis: Long)
+
+    @Query("delete from ingredient_batch where idIngredient = :ingredientId")
+    suspend fun deleteBatchesForIngredient(ingredientId: Long)
+
 }

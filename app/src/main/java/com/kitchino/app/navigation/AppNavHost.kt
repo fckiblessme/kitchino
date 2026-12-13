@@ -169,7 +169,8 @@ fun AppNavHost(
                         repository = warehouseDependencies.repository,
                         forecastUseCase = warehouseDependencies.forecastUseCase,
                         writeOffExpired = warehouseDependencies.writeOffExpiredUseCase,
-                        limits = warehouseDependencies.limits
+                        limits = warehouseDependencies.limits,
+                        deleteIngredientUseCase = warehouseDependencies.deleteIngredientUseCase
                     )
                 )
                 val state by vm.uiState.collectAsState()
