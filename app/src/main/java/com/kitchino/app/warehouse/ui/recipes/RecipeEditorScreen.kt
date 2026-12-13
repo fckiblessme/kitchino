@@ -318,10 +318,13 @@ private fun RecipeEditorForm(
             CompositionEditorRow(
                 row = row,
                 ingredients = uiState.ingredients,
-                amountError = invalidReason == RecipeValidationError.NON_POSITIVE_AMOUNT &&
-                        (row.amount.toDoubleOrNull() ?: 0.0) <= 0.0,
-                ingredientError = invalidReason == RecipeValidationError.NO_INGREDIENTS &&
-                        row.ingredientId == null,
+                state = CompositionRowState(
+                    amountError = invalidReason == RecipeValidationError.NON_POSITIVE_AMOUNT &&
+                            (row.amount.toDoubleOrNull() ?: 0.0) <= 0.0,
+                    ingredientError = invalidReason == RecipeValidationError.NO_INGREDIENTS &&
+                            row.ingredientId == null,
+                    canRemove = uiState.composition.size > 1
+                ),
                 callbacks = CompositionRowCallbacks(
                     onSelect = { ingredientId ->
                         val duplicate = uiState.composition.any { other ->
@@ -342,7 +345,6 @@ private fun RecipeEditorForm(
                     onChange = { text -> viewModel.setRowAmount(row.rowId, text) },
                     onRemove = { viewModel.removeCompositionRow(row.rowId) }
                 ),
-                canRemove = uiState.composition.size > 1
             )
         }
 
@@ -395,9 +397,11 @@ private fun RecipeEditorForm(
                     onMoveDown = { viewModel.moveStepDown(row.rowId) },
                     onRemove = { viewModel.removeStepRow(row.rowId) }
                 ),
-                canRemove = uiState.steps.size > 1,
-                canMoveUp = index > 0,
-                canMoveDown = index < uiState.steps.size - 1
+                flags = StepRowFlags(
+                    canRemove = uiState.steps.size > 1,
+                    canMoveUp = index > 0,
+                    canMoveDown = index < uiState.steps.size - 1
+                )
             )
         }
 
@@ -716,14 +720,18 @@ private data class CompositionRowCallbacks(
     val onRemove: () -> Unit
 )
 
+private data class CompositionRowState(
+    val amountError: Boolean,
+    val ingredientError: Boolean,
+    val canRemove: Boolean
+)
+
 @Composable
 private fun CompositionEditorRow(
     row: CompositionRow,
     ingredients: List<IngredientOption>,
-    amountError: Boolean,
-    ingredientError: Boolean,
-    callbacks: CompositionRowCallbacks,
-    canRemove: Boolean
+    state: CompositionRowState,
+    callbacks: CompositionRowCallbacks
 ) {
     var pickerOpen by remember(row.rowId) { mutableStateOf(false) }
     val selected = ingredients.firstOrNull { it.id == row.ingredientId }
@@ -744,7 +752,7 @@ private fun CompositionEditorRow(
                 onClick = { pickerOpen = true },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = if (ingredientError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+                    contentColor = if (state.ingredientError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                 )
             ) {
                 Text(
@@ -764,15 +772,15 @@ private fun CompositionEditorRow(
                 modifier = Modifier.width(104.dp),
                 label = { Text(selected?.unit ?: "Кол-во") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                isError = amountError,
+                isError = state.amountError,
                 singleLine = true
             )
 
-            IconButton(onClick = callbacks.onRemove, enabled = canRemove) {
+            IconButton(onClick = callbacks.onRemove, enabled = state.canRemove) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
                     contentDescription = "Удалить ингредиент",
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canRemove) 1f else 0.38f)
+                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (state.canRemove) 1f else 0.38f)
                 )
             }
         }
@@ -905,12 +913,14 @@ private fun IngredientPickerDialog(
                         modifier = Modifier.weight(1f),
                         navigation = IngredientNavigation(tree, category, subcategory),
                         selectedId = selectedId,
-                        onSelect = onSelect,
-                        onDismiss = onDismiss,
-                        onNavigate = { nextCategory, nextSubcategory ->
-                            category = nextCategory
-                            subcategory = nextSubcategory
-                        }
+                        actions = IngredientBrowserActions(
+                            onSelect = onSelect,
+                            onDismiss = onDismiss,
+                            onNavigate = { nextCategory, nextSubcategory ->
+                                category = nextCategory
+                                subcategory = nextSubcategory
+                            }
+                        )
                     )
                 }
             }
@@ -918,14 +928,18 @@ private fun IngredientPickerDialog(
     }
 }
 
+private data class IngredientBrowserActions(
+    val onSelect: (Long) -> Unit,
+    val onDismiss: () -> Unit,
+    val onNavigate: (String?, String?) -> Unit
+)
+
 @Composable
 private fun IngredientBrowser(
     modifier: Modifier,
     navigation: IngredientNavigation,
     selectedId: Long?,
-    onSelect: (Long) -> Unit,
-    onDismiss: () -> Unit,
-    onNavigate: (String?, String?) -> Unit
+    actions: IngredientBrowserActions
 ) {
     val activeCategory = navigation.tree.firstOrNull { it.category == navigation.category }
     val activeSubcategory = activeCategory?.subcategories
@@ -941,9 +955,9 @@ private fun IngredientBrowser(
                 label = breadcrumbLabel(navigation.category, navigation.subcategory),
                 onBack = {
                     if (navigation.subcategory == null) {
-                        onNavigate(null, null)
+                        actions.onNavigate(null, null)
                     } else {
-                        onNavigate(navigation.category, null)
+                        actions.onNavigate(navigation.category, null)
                     }
                 }
             )
@@ -955,8 +969,8 @@ private fun IngredientBrowser(
                     subtitle = option.unit,
                     selected = option.id == selectedId,
                     onClick = {
-                        onSelect(option.id)
-                        onDismiss()
+                        actions.onSelect(option.id)
+                        actions.onDismiss()
                     }
                 )
             }
@@ -964,14 +978,14 @@ private fun IngredientBrowser(
                 PickerRow(
                     title = group.subcategory,
                     subtitle = "Ингредиентов: ${group.ingredients.size}",
-                    onClick = { onNavigate(navigation.category, group.subcategory) }
+                    onClick = { actions.onNavigate(navigation.category, group.subcategory) }
                 )
             }
             else -> navigation.tree.forEach { group ->
                 PickerRow(
                     title = group.category,
                     subtitle = "Подкатегорий: ${group.subcategories.size}",
-                    onClick = { onNavigate(group.category, null) }
+                    onClick = { actions.onNavigate(group.category, null) }
                 )
             }
         }
@@ -1111,14 +1125,18 @@ private data class StepRowCallbacks(
     val onRemove: () -> Unit
 )
 
+private data class StepRowFlags(
+    val canRemove: Boolean,
+    val canMoveUp: Boolean,
+    val canMoveDown: Boolean
+)
+
 @Composable
 private fun StepEditorRow(
     row: StepRow,
     stepNumber: Int,
     callbacks: StepRowCallbacks,
-    canRemove: Boolean,
-    canMoveUp: Boolean,
-    canMoveDown: Boolean
+    flags: StepRowFlags
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -1142,25 +1160,25 @@ private fun StepEditorRow(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Row {
-                    IconButton(onClick = callbacks.onMoveUp, enabled = canMoveUp) {
+                    IconButton(onClick = callbacks.onMoveUp, enabled = flags.canMoveUp) {
                         Icon(
                             imageVector = Icons.Filled.ArrowUpward,
                             contentDescription = "Шаг вверх",
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canMoveUp) 1f else 0.38f)
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (flags.canMoveUp) 1f else 0.38f)
                         )
                     }
-                    IconButton(onClick = callbacks.onMoveDown, enabled = canMoveDown) {
+                    IconButton(onClick = callbacks.onMoveDown, enabled = flags.canMoveDown) {
                         Icon(
                             imageVector = Icons.Filled.ArrowDownward,
                             contentDescription = "Шаг вниз",
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canMoveDown) 1f else 0.38f)
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (flags.canMoveDown) 1f else 0.38f)
                         )
                     }
-                    IconButton(onClick = callbacks.onRemove, enabled = canRemove) {
+                    IconButton(onClick = callbacks.onRemove, enabled = flags.canRemove) {
                         Icon(
                             imageVector = Icons.Filled.Delete,
                             contentDescription = "Удалить шаг",
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (canRemove) 1f else 0.38f)
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (flags.canRemove) 1f else 0.38f)
                         )
                     }
                 }

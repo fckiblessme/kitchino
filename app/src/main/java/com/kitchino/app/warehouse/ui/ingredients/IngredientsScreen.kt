@@ -192,11 +192,7 @@ fun IngredientsScreen(
             },
             onConfirm = { name, unit, category, subcategory, leadTimeDays ->
                 viewModel.addIngredient(
-                    name = name,
-                    unit = unit,
-                    category = category,
-                    subcategory = subcategory,
-                    leadTimeDays = leadTimeDays,
+                    draft = IngredientDraft(name, unit, category, subcategory, leadTimeDays),
                     onComplete = { success, message ->
                         if (success) {
                             Toast.makeText(context, "Ингредиент добавлен", Toast.LENGTH_SHORT).show()
@@ -308,7 +304,7 @@ private fun AddIngredientDialog(
                     singleLine = true
                 )
                 Text(
-                    text = "Срок поставки: если запаса хватит меньше — «Пора заказывать»",
+                    text = "За сколько дней поставщик привозит заказ",
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

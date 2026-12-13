@@ -101,16 +101,12 @@ class IngredientsViewModel(
     }
 
     fun addIngredient(
-        name: String,
-        unit: String,
-        category: String,
-        subcategory: String,
-        leadTimeDays: Int,
+        draft: IngredientDraft,
         onComplete: (Boolean, String?) -> Unit
     ) {
-        val trimmedName = name.trim()
-        val trimmedUnit = unit.trim()
-        val trimmedCategory = category.trim()
+        val trimmedName = draft.name.trim()
+        val trimmedUnit = draft.unit.trim()
+        val trimmedCategory = draft.category.trim()
         if (trimmedName.isEmpty()) {
             onComplete(false, "Введите название ингредиента")
             return
@@ -123,7 +119,7 @@ class IngredientsViewModel(
             onComplete(false, "Выберите категорию")
             return
         }
-        if (leadTimeDays < 0 || leadTimeDays > MAX_LEAD_TIME_DAYS) {
+        if (draft.leadTimeDays < 0 || draft.leadTimeDays > MAX_LEAD_TIME_DAYS) {
             onComplete(false, "Срок поставки - от 0 до $MAX_LEAD_TIME_DAYS дней")
             return
         }
@@ -154,9 +150,9 @@ class IngredientsViewModel(
                     IngredientEntity(
                         name = trimmedName,
                         unit = trimmedUnit,
-                        leadTimeDays = leadTimeDays,
+                        leadTimeDays = draft.leadTimeDays,
                         category = trimmedCategory,
-                        subcategory = subcategory.trim()
+                        subcategory = draft.subcategory.trim()
                     )
                 )
                 _refreshTrigger.value = _refreshTrigger.value + 1
@@ -298,3 +294,11 @@ class IngredientsViewModelFactory(
         throw IllegalArgumentException("Неизвестный класс ViewModel: ${modelClass.name}")
     }
 }
+
+data class IngredientDraft(
+    val name: String,
+    val unit: String,
+    val category: String,
+    val subcategory: String,
+    val leadTimeDays: Int
+)

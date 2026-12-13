@@ -41,15 +41,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kitchino.app.ui.theme.StartScreenColor
 
+data class RecipesActions(
+    val onCreateRecipe: () -> Unit,
+    val onEditRecipe: (recipeId: Long) -> Unit,
+    val onStartTraining: (recipeId: Long) -> Unit,
+    val onApplyFilter: (RecipeFilter) -> Unit
+)
+
 @Composable
 fun RecipesScreen(
     uiState: RecipesUiState,
     makeDishViewModel: MakeDishViewModel,
     canEditRecipes: Boolean,
-    onCreateRecipe: () -> Unit,
-    onEditRecipe: (recipeId: Long) -> Unit,
-    onStartTraining: (recipeId: Long) -> Unit,
-    onApplyFilter: (RecipeFilter) -> Unit
+    actions: RecipesActions
 ) {
     var selectedRecipeId by remember { mutableStateOf<Long?>(null) }
     var recipeToCookId by remember { mutableStateOf<Long?>(null) }
@@ -60,10 +64,12 @@ fun RecipesScreen(
         RecipeDetailScreen(
             recipe = selectedRecipe,
             canEdit = canEditRecipes,
-            onBack = { selectedRecipeId = null },
-            onEdit = { onEditRecipe(selectedRecipe.recipeId) },
-            onStartTraining = { onStartTraining(selectedRecipe.recipeId) },
-            onMakeDish = { recipeToCookId = selectedRecipe.recipeId }
+            actions = RecipeDetailActions(
+                onBack = { selectedRecipeId = null },
+                onEdit = { actions.onEditRecipe(selectedRecipe.recipeId) },
+                onStartTraining = { actions.onStartTraining(selectedRecipe.recipeId) },
+                onMakeDish = { recipeToCookId = selectedRecipe.recipeId }
+            )
         )
     } else {
         Box(
@@ -91,7 +97,7 @@ fun RecipesScreen(
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (canEditRecipes) {
-                            IconButton(onClick = onCreateRecipe) {
+                            IconButton(onClick = actions.onCreateRecipe) {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Новый рецепт",
@@ -165,7 +171,7 @@ fun RecipesScreen(
         RecipeFilterDialog(
             uiState = uiState,
             onApply = { filter ->
-                onApplyFilter(filter)
+                actions.onApplyFilter(filter)
                 showFilterDialog = false
             },
             onDismiss = { showFilterDialog = false }
@@ -218,7 +224,7 @@ private fun CompactRecipeCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(text = recipe.priceKopecks?.let {
-                    kopecks ->
+                        kopecks ->
                     val rubles = java.math.BigDecimal.valueOf(kopecks, 2).toPlainString()
                         .replace('.', ',')
                     "$rubles Р за порцию"
