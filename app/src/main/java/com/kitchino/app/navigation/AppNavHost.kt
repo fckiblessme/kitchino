@@ -277,7 +277,9 @@ fun AppNavHost(
             arguments = listOf(navArgument(Destination.ARG_RECIPE_ID) { type = NavType.LongType })
         ) { backStackEntry ->
             val recipeId = backStackEntry.arguments?.getLong(Destination.ARG_RECIPE_ID) ?: 0L
-            SubScreen(title = " Пошаговое приготовление", onBack = { navController.popBackStack() }) {
+            SubScreen(
+                title = " Пошаговое приготовление",
+                onBack = { navController.popBackStack() }) {
                 val cookingVm: CookingGuideViewModel = viewModel(
                     factory = CookingGuideViewModelFactory(
                         repository = employeeDependencies.repository,
@@ -287,7 +289,17 @@ fun AppNavHost(
                         loadSteps = { id -> warehouseDependencies.repository.getRecipeSteps(id) }
                     )
                 )
-                CookingGuideScreen(viewModel = cookingVm)
+                CookingGuideScreen(
+                    viewModel = cookingVm,
+                    onFinished = {
+                        Toast.makeText(
+                            context,
+                            "Приготовлено, ингредиенты списаны",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        navController.popBackStack()
+                    }
+                )
             }
         }
         composable(Destination.EmployeeManagementScreen.route) {
