@@ -3,6 +3,7 @@ package com.kitchino.app.warehouse.ui.recipes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
@@ -20,6 +21,7 @@ import java.math.BigDecimal
 private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5000L
 
 data class RecipeIngredientDisplay(
+    val ingredientId: Long,
     val name: String,
     val amountPerUnit: Double,
     val unit: String,
@@ -39,23 +41,72 @@ data class RecipeWithComposition(
     val imagePath: String? = null
 )
 
+data class IngredientRef(
+    val id: Long,
+    val name: String
+)
+
+data class IngredientSubcategoryNode(
+    val name: String,
+    val ingredients: List<IngredientRef>
+)
+
+data class IngredientCategoryNode(
+    val name: String,
+    val subcategories: List<IngredientSubcategoryNode>
+)
+
+sealed interface CategoryFilter {
+
+    val category: String
+
+    fun matches(ingredients: List<RecipeIngredientDisplay>): Boolean
+
+    data class WholeCategory(override val category: String) : CategoryFilter {
+        override fun matches(ingredients: List<RecipeIngredientDisplay>): Boolean {
+            return ingredients.any { it.category == category }
+        }
+    }
+
+    data class Subcategories(
+        override val category: String,
+        val subcategories: Set<String>
+    ) : CategoryFilter {
+        override fun matches(ingredients: List<RecipeIngredientDisplay>): Boolean {
+            return ingredients.any { ingredient ->
+                ingredient.category == category && ingredient.subcategory in subcategories
+            }
+        }
+    }
+
+    data class Ingredients(
+        override val category: String,
+        val ingredientIds: Set<Long>
+    ) : CategoryFilter {
+        override fun matches(ingredients: List<RecipeIngredientDisplay>): Boolean {
+            return ingredients.any { it.ingredientId in ingredientIds }
+        }
+    }
+}
+
 data class RecipeFilter(
     val dishTypes: Set<String> = emptySet(),
     val cookingTechnologies: Set<String> = emptySet(),
-    val ingredientCategories: Set<String> = emptySet(),
-    val ingredientSubcategories: Set<String> = emptySet()
+    val ingredientFilters: Map<String, CategoryFilter> = emptyMap()
 ) {
     fun isEmpty(): Boolean {
-        return dishTypes.isEmpty() && cookingTechnologies.isEmpty() &&
-                ingredientCategories.isEmpty() && ingredientSubcategories.isEmpty()
+        return dishTypes.isEmpty() && cookingTechnologies.isEmpty() && ingredientFilters.isEmpty()
+    }
+
+    fun matchesIngredients(ingredients: List<RecipeIngredientDisplay>): Boolean {
+        return ingredientFilters.values.all { it.matches(ingredients) }
     }
 }
 
 private data class FilterOptions(
     val dishTypes: List<String>,
     val technologies: List<String>,
-    val categories: List<String>,
-    val subcategories: List<String>
+    val ingredientTree: List<IngredientCategoryNode>
 )
 
 data class RecipesUiState(
@@ -65,8 +116,7 @@ data class RecipesUiState(
     val currentFilter: RecipeFilter = RecipeFilter(),
     val availableDishTypes: List<String> = emptyList(),
     val availableCookingTechnologies: List<String> = emptyList(),
-    val availableIngredientCategories: List<String> = emptyList(),
-    val availableIngredientSubcategories: List<String> = emptyList()
+    val ingredientTree: List<IngredientCategoryNode> = emptyList()
 )
 
 class RecipesViewModel(
@@ -83,6 +133,7 @@ class RecipesViewModel(
                     val ingredient = repository.getIngredientById(component.idIngredient)
                     if (ingredient == null) null
                     else RecipeIngredientDisplay(
+                        ingredientId = ingredient.idIngredient,
                         name = ingredient.name,
                         amountPerUnit = component.amountPerUnit,
                         unit = ingredient.unit,
@@ -107,13 +158,15 @@ class RecipesViewModel(
             }
         }
 
+    private val ingredientTree: Flow<List<IngredientCategoryNode>> =
+        repository.observeAllIngredients().map(::buildTree)
+
     private val filterOptions: Flow<FilterOptions> = combine(
         repository.observeDishTypes(),
         repository.observeCookingTechnologies(),
-        repository.observeIngredientCategories(),
-        repository.observeIngredientSubcategories()
-    ) { dishTypes, technologies, categories, subcategories ->
-        FilterOptions(dishTypes, technologies, categories, subcategories)
+        ingredientTree
+    ) { dishTypes, technologies, tree ->
+        FilterOptions(dishTypes, technologies, tree)
     }
 
     val uiState: StateFlow<RecipesUiState> = combine(
@@ -126,15 +179,7 @@ class RecipesViewModel(
                     recipe.category in filter.dishTypes
             val matchesTech = filter.cookingTechnologies.isEmpty() ||
                     recipe.cookingTechnology in filter.cookingTechnologies
-            val matchesCat = filter.ingredientCategories.isEmpty() ||
-                    filter.ingredientCategories.all { cat ->
-                        recipe.ingredients.any { it.category == cat }
-                    }
-            val matchesSub = filter.ingredientSubcategories.isEmpty() ||
-                    filter.ingredientSubcategories.all { sub ->
-                        recipe.ingredients.any { it.subcategory == sub }
-                    }
-            matchesType && matchesTech && matchesCat && matchesSub
+            matchesType && matchesTech && filter.matchesIngredients(recipe.ingredients)
         }
 
         RecipesUiState(
@@ -144,14 +189,14 @@ class RecipesViewModel(
             currentFilter = filter,
             availableDishTypes = options.dishTypes,
             availableCookingTechnologies = options.technologies,
-            availableIngredientCategories = options.categories,
-            availableIngredientSubcategories = options.subcategories
+            ingredientTree = options.ingredientTree
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
         initialValue = RecipesUiState()
     )
+
     private val _priceMessages = Channel<String>(Channel.BUFFERED)
     val priceMessages = _priceMessages.receiveAsFlow()
 
@@ -186,6 +231,30 @@ class RecipesViewModel(
     fun applyFilter(filter: RecipeFilter) {
         _filter.value = filter
     }
+}
+
+private fun buildTree(ingredients: List<IngredientEntity>): List<IngredientCategoryNode> {
+    return ingredients
+        .filter { it.category.isNotEmpty() }
+        .groupBy { it.category }
+        .map { (category, items) ->
+            IngredientCategoryNode(
+                name = category,
+                subcategories = items
+                    .filter { it.subcategory.isNotEmpty() }
+                    .groupBy { it.subcategory }
+                    .map { (subcategory, group) ->
+                        IngredientSubcategoryNode(
+                            name = subcategory,
+                            ingredients = group
+                                .map { IngredientRef(it.idIngredient, it.name) }
+                                .sortedBy { it.name }
+                        )
+                    }
+                    .sortedBy { it.name }
+            )
+        }
+        .sortedBy { it.name }
 }
 
 class RecipesViewModelFactory(

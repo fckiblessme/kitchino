@@ -1,0 +1,6103 @@
+{
+  "ingredients": [
+    {
+      "name": "Говядина",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Мясо",
+      "subcategory": "Говядина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Говядина на кости",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Мясо",
+      "subcategory": "Говядина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Говяжий фарш",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Мясо",
+      "subcategory": "Говядина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Свинина",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Мясо",
+      "subcategory": "Свинина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Свиные рёбра",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Мясо",
+      "subcategory": "Свинина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Свиной фарш",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Мясо",
+      "subcategory": "Свинина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Бекон",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Мясо",
+      "subcategory": "Свинина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Баранина",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Мясо",
+      "subcategory": "Баранина",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Печень говяжья",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Мясо",
+      "subcategory": "Субпродукты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Язык говяжий",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Мясо",
+      "subcategory": "Субпродукты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Курица",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Курица",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Куриная грудка",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Курица",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Куриные бёдра",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Курица",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Куриные крылья",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Курица",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Куриный фарш",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Курица",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Индейка",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Индейка",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Филе индейки",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Птица",
+      "subcategory": "Индейка",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Утка",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Птица",
+      "subcategory": "Утка",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Треска",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Рыба",
+      "subcategory": "Морская",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Минтай",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Рыба",
+      "subcategory": "Морская",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Лосось",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Рыба",
+      "subcategory": "Морская",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Сельдь",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Рыба",
+      "subcategory": "Морская",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Судак",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Рыба",
+      "subcategory": "Речная",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Карп",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Рыба",
+      "subcategory": "Речная",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Скумбрия копчёная",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Рыба",
+      "subcategory": "Копчёная",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Креветки",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Морепродукты",
+      "subcategory": "Креветки",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Кальмары",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Морепродукты",
+      "subcategory": "Кальмары",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Мидии",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Морепродукты",
+      "subcategory": "Мидии",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Картофель",
+      "unit": "г",
+      "leadTimeDays": 5,
+      "category": "Овощи",
+      "subcategory": "Корнеплоды",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Морковь",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Овощи",
+      "subcategory": "Корнеплоды",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Свёкла",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Овощи",
+      "subcategory": "Корнеплоды",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Редис",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Овощи",
+      "subcategory": "Корнеплоды",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Корень сельдерея",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Овощи",
+      "subcategory": "Корнеплоды",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Капуста белокочанная",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Овощи",
+      "subcategory": "Капустные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Капуста квашеная",
+      "unit": "г",
+      "leadTimeDays": 5,
+      "category": "Овощи",
+      "subcategory": "Капустные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Брокколи",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Овощи",
+      "subcategory": "Капустные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Цветная капуста",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Овощи",
+      "subcategory": "Капустные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Помидоры",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Овощи",
+      "subcategory": "Паслёновые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Огурцы свежие",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Овощи",
+      "subcategory": "Паслёновые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Огурцы солёные",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Овощи",
+      "subcategory": "Паслёновые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Перец сладкий",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Овощи",
+      "subcategory": "Паслёновые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Баклажаны",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Овощи",
+      "subcategory": "Паслёновые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Кабачки",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Овощи",
+      "subcategory": "Тыквенные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Тыква",
+      "unit": "г",
+      "leadTimeDays": 5,
+      "category": "Овощи",
+      "subcategory": "Тыквенные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Лук репчатый",
+      "unit": "г",
+      "leadTimeDays": 5,
+      "category": "Овощи",
+      "subcategory": "Луковые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Лук красный",
+      "unit": "г",
+      "leadTimeDays": 5,
+      "category": "Овощи",
+      "subcategory": "Луковые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Лук-порей",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Овощи",
+      "subcategory": "Луковые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Чеснок",
+      "unit": "г",
+      "leadTimeDays": 6,
+      "category": "Овощи",
+      "subcategory": "Луковые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Фасоль стручковая",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Овощи",
+      "subcategory": "Бобовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Фасоль красная",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Овощи",
+      "subcategory": "Бобовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Горох",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Овощи",
+      "subcategory": "Бобовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Чечевица",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Овощи",
+      "subcategory": "Бобовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Горошек зелёный",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Овощи",
+      "subcategory": "Бобовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Шампиньоны",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Овощи",
+      "subcategory": "Грибы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Грибы белые сушёные",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Овощи",
+      "subcategory": "Грибы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Яблоко",
+      "unit": "шт",
+      "leadTimeDays": 5,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Груша",
+      "unit": "шт",
+      "leadTimeDays": 4,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Банан",
+      "unit": "шт",
+      "leadTimeDays": 3,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Авокадо",
+      "unit": "шт",
+      "leadTimeDays": 3,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Клубника",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Малина",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Вишня",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Фрукты",
+      "subcategory": "Свежие",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Изюм",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Фрукты",
+      "subcategory": "Сухофрукты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Курага",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Фрукты",
+      "subcategory": "Сухофрукты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Чернослив",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Фрукты",
+      "subcategory": "Сухофрукты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Лимон",
+      "unit": "шт",
+      "leadTimeDays": 5,
+      "category": "Фрукты",
+      "subcategory": "Цитрусовые",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Апельсин",
+      "unit": "шт",
+      "leadTimeDays": 5,
+      "category": "Фрукты",
+      "subcategory": "Цитрусовые",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Рис",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Гречка",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Пшено",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Булгур",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Перловка",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Овсяные хлопья",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Манная крупа",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Крупы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Макароны",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Макароны",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Спагетти",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Макароны",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Лапша яичная",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Макароны",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Мука пшеничная",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Мука",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Мука кукурузная",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Крупы и макароны",
+      "subcategory": "Мука",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Молоко",
+      "unit": "мл",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Молоко",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Сметана",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Кисломолочное",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Кефир",
+      "unit": "мл",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Кисломолочное",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Йогурт натуральный",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Кисломолочное",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Творог",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Кисломолочное",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Сыр твёрдый",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Молочные продукты",
+      "subcategory": "Сыры",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Моцарелла",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Сыры",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Брынза",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Молочные продукты",
+      "subcategory": "Сыры",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Масло сливочное",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Молочные продукты",
+      "subcategory": "Масло",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Сливки",
+      "unit": "мл",
+      "leadTimeDays": 2,
+      "category": "Молочные продукты",
+      "subcategory": "Сливки",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Яйцо куриное",
+      "unit": "шт",
+      "leadTimeDays": 3,
+      "category": "Яйца",
+      "subcategory": "Куриные",
+      "stock": {
+        "amount": 20,
+        "shelfLifeDays": 14
+      }
+    },
+    {
+      "name": "Масло растительное",
+      "unit": "мл",
+      "leadTimeDays": 7,
+      "category": "Масла и жиры",
+      "subcategory": "Растительные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Масло оливковое",
+      "unit": "мл",
+      "leadTimeDays": 7,
+      "category": "Масла и жиры",
+      "subcategory": "Растительные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Сало",
+      "unit": "г",
+      "leadTimeDays": 6,
+      "category": "Масла и жиры",
+      "subcategory": "Животные",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Соль",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Соль",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Перец чёрный молотый",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Специи",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Перец красный молотый",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Специи",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Паприка молотая",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Специи",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Куркума",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Пряности",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Кориандр молотый",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Пряности",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Зира",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Пряности",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Корица",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Пряности",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Мускатный орех",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Пряности",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Ванильный сахар",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Пряности",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Лавровый лист",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Приправы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Хмели-сунели",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Приправы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Смесь перцев",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Приправы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Сода пищевая",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Специи и приправы",
+      "subcategory": "Приправы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Майонез",
+      "unit": "г",
+      "leadTimeDays": 4,
+      "category": "Соусы",
+      "subcategory": "Готовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 21
+      }
+    },
+    {
+      "name": "Кетчуп",
+      "unit": "г",
+      "leadTimeDays": 6,
+      "category": "Соусы",
+      "subcategory": "Готовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Соевый соус",
+      "unit": "мл",
+      "leadTimeDays": 7,
+      "category": "Соусы",
+      "subcategory": "Готовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Горчица",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Соусы",
+      "subcategory": "Готовые",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Томатная паста",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Соусы",
+      "subcategory": "Пасты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Аджика",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Соусы",
+      "subcategory": "Пасты",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Сахар",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Сахар и сладости",
+      "subcategory": "Сахар",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Сахарная пудра",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Сахар и сладости",
+      "subcategory": "Сахар",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Мёд",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Сахар и сладости",
+      "subcategory": "Мёд",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Шоколад тёмный",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Сахар и сладости",
+      "subcategory": "Шоколад",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Какао-порошок",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Сахар и сладости",
+      "subcategory": "Шоколад",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Джем абрикосовый",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Сахар и сладости",
+      "subcategory": "Джемы",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Грецкие орехи",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Орехи",
+      "subcategory": "Орехи",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Миндаль",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Орехи",
+      "subcategory": "Орехи",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Фундук",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Орехи",
+      "subcategory": "Орехи",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Семечки подсолнечника",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Орехи",
+      "subcategory": "Семечки",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Кунжут",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Орехи",
+      "subcategory": "Семечки",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Укроп",
+      "unit": "г",
+      "leadTimeDays": 1,
+      "category": "Зелень",
+      "subcategory": "Свежая",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 7
+      }
+    },
+    {
+      "name": "Петрушка",
+      "unit": "г",
+      "leadTimeDays": 1,
+      "category": "Зелень",
+      "subcategory": "Свежая",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 7
+      }
+    },
+    {
+      "name": "Зелёный лук",
+      "unit": "г",
+      "leadTimeDays": 1,
+      "category": "Зелень",
+      "subcategory": "Свежая",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 7
+      }
+    },
+    {
+      "name": "Базилик",
+      "unit": "г",
+      "leadTimeDays": 1,
+      "category": "Зелень",
+      "subcategory": "Свежая",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 7
+      }
+    },
+    {
+      "name": "Кинза",
+      "unit": "г",
+      "leadTimeDays": 1,
+      "category": "Зелень",
+      "subcategory": "Свежая",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 7
+      }
+    },
+    {
+      "name": "Салат листовой",
+      "unit": "г",
+      "leadTimeDays": 1,
+      "category": "Зелень",
+      "subcategory": "Свежая",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 7
+      }
+    },
+    {
+      "name": "Орегано сушёный",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Зелень",
+      "subcategory": "Сушёная",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Укроп сушёный",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Зелень",
+      "subcategory": "Сушёная",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Вино белое сухое",
+      "unit": "мл",
+      "leadTimeDays": 7,
+      "category": "Напитки",
+      "subcategory": "Алкоголь",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Вино красное сухое",
+      "unit": "мл",
+      "leadTimeDays": 7,
+      "category": "Напитки",
+      "subcategory": "Алкоголь",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Вода питьевая",
+      "unit": "мл",
+      "leadTimeDays": 7,
+      "category": "Напитки",
+      "subcategory": "Прочее",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Хлеб пшеничный",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Хлеб",
+      "subcategory": "Хлеб",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Багет",
+      "unit": "г",
+      "leadTimeDays": 2,
+      "category": "Хлеб",
+      "subcategory": "Багет",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 10
+      }
+    },
+    {
+      "name": "Сухари панировочные",
+      "unit": "г",
+      "leadTimeDays": 7,
+      "category": "Хлеб",
+      "subcategory": "Хлеб",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 30
+      }
+    },
+    {
+      "name": "Лаваш тонкий",
+      "unit": "г",
+      "leadTimeDays": 3,
+      "category": "Хлеб",
+      "subcategory": "Хлеб",
+      "stock": {
+        "amount": 5000,
+        "shelfLifeDays": 14
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "dishName": "Баклажанная икра",
+      "description": "Закуска из запечённых баклажанов с томатами и чесноком, подаётся охлаждённой.",
+      "category": "Закуски",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "001-baklazhannaya-ikra.jpg",
+      "composition": [
+        {
+          "ingredient": "Баклажаны",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Баклажаны вымыть, обсушить и запечь целиком при 200 градусах до мягкости.",
+        "Остывшие баклажаны очистить от кожицы и мелко нарубить.",
+        "Лук нарезать мелко и обжарить на растительном масле до прозрачности.",
+        "Помидоры нарезать кубиком, добавить к луку и тушить пять минут.",
+        "Добавить баклажаны, соль, перец и измельчённый чеснок, тушить ещё десять минут.",
+        "Снять с огня, охладить и посыпать рубленой петрушкой."
+      ]
+    },
+    {
+      "dishName": "Отварной говяжий язык с горчицей",
+      "description": "Нежное мясо с пряным бульоном и острым соусом, нарезанное тонкими ломтиками.",
+      "category": "Закуски",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 55000,
+      "image": "002-otvarnoy-govyazhiy-yazyk-s-gorchitsey.jpg",
+      "composition": [
+        {
+          "ingredient": "Язык говяжий",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Горчица",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 300
+        }
+      ],
+      "steps": [
+        "Язык промыть и залить холодной водой на два часа.",
+        "Поставить язык варить, снимая пену, вместе с морковью и луком.",
+        "Добавить лавровый лист и соль за полчаса до готовности.",
+        "Варить до мягкости, затем сразу переложить язык в холодную воду.",
+        "Снять кожицу, нарезать ломтиками и подать с горчицей и петрушкой."
+      ]
+    },
+    {
+      "dishName": "Паштет из говяжьей печени",
+      "description": "Домашний паштет с морковью и сливками, нежный и ароматный.",
+      "category": "Закуски",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "003-pashtet-iz-govyazhey-pecheni.jpg",
+      "composition": [
+        {
+          "ingredient": "Печень говяжья",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 200
+        }
+      ],
+      "steps": [
+        "Печень промыть, зачистить от плёнок и нарезать крупными кусками.",
+        "Лук и морковь нарезать и опустить в кипящую воду вместе с печенью.",
+        "Варить до мягкости, снимая пену, затем откинуть на дуршлаг.",
+        "Переложить всё в чашу блендера, добавить масло и сливки, взбить.",
+        "Приправить солью и перцем, охладить и подать."
+      ]
+    },
+    {
+      "dishName": "Сырные палочки",
+      "description": "Хрустящая закуска из твёрдого сыра в панировке, хороша с острым соусом.",
+      "category": "Закуски",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 42000,
+      "image": "004-syrnye-palochki.jpg",
+      "composition": [
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сухари панировочные",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 25
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Сыр нарезать брусочками длиной около семи сантиметров.",
+        "Обвалять каждый брусочек в муке, затем в взбитом яйце и в сухарях.",
+        "Разогреть растительное масло в глубокой сковороде.",
+        "Обжарить палочки до золотистой корочки по две минуты с каждой стороны.",
+        "Выложить на бумажное полотенце, посолить и подать горячими."
+      ]
+    },
+    {
+      "dishName": "Запечённые мидии с лимоном",
+      "description": "Мидии под ароматным чесночным маслом, запечённые в раковине.",
+      "category": "Закуски",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 58000,
+      "image": "005-zapechennye-midii-s-limonom.jpg",
+      "composition": [
+        {
+          "ingredient": "Мидии",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Мидии промыть и очистить раковины от обрастаний.",
+        "Смешать оливковое масло с измельчённым чесноком, солью и перцем.",
+        "Выложить мидии на противень и сбрызнуть чесночным маслом.",
+        "Запекать при 200 градусах восемь минут до раскрытия раковин.",
+        "Готовые мидии сбрызнуть соком лимона и посыпать петрушкой."
+      ]
+    },
+    {
+      "dishName": "Брускетта с томатами и базиликом",
+      "description": "Хрустящий багет с сочными томатами, чесноком и свежим базиликом.",
+      "category": "Закуски",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 38000,
+      "image": "006-brusketta-s-tomatami-i-bazilikom.jpg",
+      "composition": [
+        {
+          "ingredient": "Багет",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Базилик",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Багет нарезать тонкими ломтиками и подсушить на сухой сковороде.",
+        "Помидоры нарезать мелким кубиком и сложить в миску.",
+        "Добавить рубленый базилик, чеснок, масло и соль, перемешать.",
+        "Выложить томатную смесь на ломтики багета и сразу подать."
+      ]
+    },
+    {
+      "dishName": "Креветки в чесночном масле",
+      "description": "Креветки, быстро обжаренные с чесноком и лимоном, — праздничная закуска.",
+      "category": "Закуски",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 52000,
+      "image": "007-krevetki-v-chesnochnom-masle.jpg",
+      "composition": [
+        {
+          "ingredient": "Креветки",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Креветки очистить от панциря, удалить кишечную венку.",
+        "Чеснок нарезать тонкими пластинками и прогреть в оливковом масле.",
+        "Добавить креветки и жарить по две минуты с каждой стороны.",
+        "Посолить, сбрызнуть соком лимона и посыпать петрушкой.",
+        "Подавать сразу, пока креветки горячие."
+      ]
+    },
+    {
+      "dishName": "Рулет из лаваша с творогом и зеленью",
+      "description": "Лёгкая закуска без термообработки: тонкий лаваш, творог, огурец и укроп.",
+      "category": "Закуски",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "008-rulet-iz-lavasha-s-tvorogom-i-zelenyu.jpg",
+      "composition": [
+        {
+          "ingredient": "Лаваш тонкий",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 3
+        }
+      ],
+      "steps": [
+        "Творог соединить со сметаной, измельчённым чесноком и солью.",
+        "Укроп мелко нарубить и вмешать в творожную массу.",
+        "Лаваш разложить, смазать творожной начинкой и разложить тонкие ломтики огурца.",
+        "Свернуть лаваш плотным рулетом и нарезать порционными кусками."
+      ]
+    },
+    {
+      "dishName": "Закуска из копчёной скумбрии",
+      "description": "Быстрая закуска из копчёной рыбы с хрустящим хлебом и свежими овощами.",
+      "category": "Закуски",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 42000,
+      "image": "009-zakuska-iz-kopchenoy-skumbrii.jpg",
+      "composition": [
+        {
+          "ingredient": "Скумбрия копчёная",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Хлеб пшеничный",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Лук красный",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Скумбрию разобрать на кусочки, удалив крупные кости.",
+        "Хлеб нарезать ломтиками и слегка подсушить.",
+        "Огурцы нарезать кружками, лук — тонкими полукольцами.",
+        "Выложить на хлеб рыбу, овощи, ложку сметаны и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Грибы в сметане",
+      "description": "Шампиньоны, томлённые с луком в сметане, — тёплая закуска с бархатистым вкусом.",
+      "category": "Закуски",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "010-griby-v-smetane.jpg",
+      "composition": [
+        {
+          "ingredient": "Шампиньоны",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Шампиньоны промыть, обсушить и нарезать пластинками.",
+        "Лук нарезать и обжарить на сливочном масле до золотистого цвета.",
+        "Добавить грибы и жарить, пока не испарится жидкость.",
+        "Ввести сметану, посолить, поперчить и тушить пять минут.",
+        "Подать, посыпав рубленым укропом."
+      ]
+    },
+    {
+      "dishName": "Кальмары, запечённые с сыром",
+      "description": "Кальмары под сырной корочкой, запечённые с чесноком и сметаной.",
+      "category": "Закуски",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "011-kalmary-zapechennye-s-syrom.jpg",
+      "composition": [
+        {
+          "ingredient": "Кальмары",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Кальмары очистить, промыть и нарезать кольцами.",
+        "Опустить кальмары в кипящую воду на две минуты и откинуть на дуршлаг.",
+        "Смешать сметану с измельчённым чесноком, солью и перцем.",
+        "Выложить кальмары в форму, полить соусом и посыпать тёртым сыром.",
+        "Запекать при 200 градусах десять минут до румяной корочки."
+      ]
+    },
+    {
+      "dishName": "Маринованная капуста с яблоком",
+      "description": "Хрустящая капуста с яблоком и морковью, маринованная без тепловой обработки.",
+      "category": "Закуски",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 30000,
+      "image": "012-marinovannaya-kapusta-s-yablokom.jpg",
+      "composition": [
+        {
+          "ingredient": "Капуста белокочанная",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Яблоко",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Капусту нашинковать тонко, присыпать солью и помять руками.",
+        "Морковь натереть на крупной тёрке, яблоко нарезать тонкой соломкой.",
+        "Смешать овощи и фрукты, добавить сахар и масло.",
+        "Влить сок лимона, перемешать и оставить в холоде на два часа."
+      ]
+    },
+    {
+      "dishName": "Оливье с курицей",
+      "description": "Классический праздничный салат с отварной курицей, овощами и майонезом.",
+      "category": "Салаты",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "013-olive-s-kuritsey.jpg",
+      "composition": [
+        {
+          "ingredient": "Куриная грудка",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Горошек зелёный",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Огурцы солёные",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Куриную грудку отварить в подсоленной воде до готовности.",
+        "Картофель и морковь отварить в кожуре, яйца сварить вкрутую.",
+        "Все продукты остудить и нарезать мелким кубиком.",
+        "Сложить в салатник, добавить горошек и нарезанные солёные огурцы.",
+        "Заправить майонезом, посолить и аккуратно перемешать."
+      ]
+    },
+    {
+      "dishName": "Винегрет",
+      "description": "Овощной салат с квашеной капустой и свёклой, заправленный растительным маслом.",
+      "category": "Салаты",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 38000,
+      "image": "014-vinegret.jpg",
+      "composition": [
+        {
+          "ingredient": "Свёкла",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Капуста квашеная",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Горошек зелёный",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Свёклу, картофель и морковь отварить до готовности и остудить.",
+        "Овощи очистить и нарезать небольшим кубиком.",
+        "Квашеную капусту отжать, лук нарезать мелко.",
+        "Соединить все продукты, добавить горошек и соль.",
+        "Заправить растительным маслом и перемешать."
+      ]
+    },
+    {
+      "dishName": "Сельдь под шубой",
+      "description": "Слоёный салат из солёной сельди, овощей и яиц под майонезом.",
+      "category": "Салаты",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "015-seld-pod-shuboy.jpg",
+      "composition": [
+        {
+          "ingredient": "Сельдь",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Свёкла",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Картофель, морковь и свёклу отварить, остудить и натереть по отдельности.",
+        "Сельдь разобрать на кусочки, лук нарезать мелко.",
+        "Выложить слоями сельдь с луком, картофель, морковь и свёклу.",
+        "Промазать каждый слой майонезом.",
+        "Посыпать тёртым яйцом и дать салату настояться в холоде."
+      ]
+    },
+    {
+      "dishName": "Салат с кальмарами",
+      "description": "Лёгкий салат из отварных кальмаров с яйцом, горошком и свежим огурцом.",
+      "category": "Салаты",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 52000,
+      "image": "016-salat-s-kalmarami.jpg",
+      "composition": [
+        {
+          "ingredient": "Кальмары",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Горошек зелёный",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 25
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Кальмары очистить и опустить в кипящую подсоленную воду на две минуты.",
+        "Готовые кальмары остудить и нарезать тонкой соломкой.",
+        "Яйцо сварить вкрутую и нарезать кубиком, огурец — соломкой.",
+        "Соединить кальмары, яйцо, огурец и горошек.",
+        "Заправить майонезом, посолить и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Цезарь с курицей",
+      "description": "Салат с запечённой куриной грудкой, сухариками и сыром под соусом.",
+      "category": "Салаты",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 55000,
+      "image": "017-tsezar-s-kuritsey.jpg",
+      "composition": [
+        {
+          "ingredient": "Куриная грудка",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Салат листовой",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Багет",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 25
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Куриную грудку посолить и запечь при 200 градусах до готовности.",
+        "Багет нарезать кубиком и подсушить в духовке до хруста.",
+        "Листья салата порвать руками, помидоры нарезать дольками.",
+        "Грудку остудить и нарезать ломтиками.",
+        "Соединить все продукты, заправить майонезом и посыпать тёртым сыром."
+      ]
+    },
+    {
+      "dishName": "Тёплый салат с баклажанами",
+      "description": "Салат из запечённых баклажанов с перцем, томатами и кинзой.",
+      "category": "Салаты",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "018-teplyy-salat-s-baklazhanami.jpg",
+      "composition": [
+        {
+          "ingredient": "Баклажаны",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Кинза",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Баклажаны нарезать кубиком, посолить и оставить на десять минут.",
+        "Перец сладкий нарезать крупно и выложить вместе с баклажанами на противень.",
+        "Сбрызнуть маслом и запекать при 200 градусах двадцать минут.",
+        "Помидоры нарезать дольками, чеснок измельчить.",
+        "Соединить горячие овощи с помидорами, посолить и посыпать кинзой."
+      ]
+    },
+    {
+      "dishName": "Греческий салат",
+      "description": "Свежие овощи с брынзой и орегано, заправленные оливковым маслом.",
+      "category": "Салаты",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "019-grecheskiy-salat.jpg",
+      "composition": [
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Брынза",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Лук красный",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Орегано сушёный",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Помидоры и огурцы нарезать крупными кусками.",
+        "Перец сладкий нарезать кольцами, лук — тонкими полукольцами.",
+        "Брынзу нарезать кубиком и добавить к овощам.",
+        "Заправить оливковым маслом, посолить и посыпать орегано.",
+        "Аккуратно перемешать и подать сразу."
+      ]
+    },
+    {
+      "dishName": "Салат из свежих овощей",
+      "description": "Летний салат из капусты, моркови, огурцов и редиса с укропом.",
+      "category": "Салаты",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 38000,
+      "image": "020-salat-iz-svezhikh-ovoshchey.jpg",
+      "composition": [
+        {
+          "ingredient": "Капуста белокочанная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Редис",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Капусту тонко нашинковать и слегка помять с солью.",
+        "Морковь натереть на крупной тёрке.",
+        "Огурцы и редис нарезать тонкими ломтиками.",
+        "Соединить овощи, добавить рубленый укроп.",
+        "Заправить растительным маслом и перемешать."
+      ]
+    },
+    {
+      "dishName": "Салат с креветками и авокадо",
+      "description": "Свежий салат с отварными креветками, авокадо и лимонной заправкой.",
+      "category": "Салаты",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 60000,
+      "image": "021-salat-s-krevetkami-i-avokado.jpg",
+      "composition": [
+        {
+          "ingredient": "Креветки",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Авокадо",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Салат листовой",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Креветки отварить в подсоленной воде две минуты и остудить.",
+        "Авокадо очистить и нарезать ломтиками, помидоры — дольками.",
+        "Листья салата выложить на блюдо, сверху разложить овощи и креветки.",
+        "Смешать масло с соком лимона и солью.",
+        "Полить салат заправкой и подать."
+      ]
+    },
+    {
+      "dishName": "Салат с копчёной скумбрией",
+      "description": "Салат без термообработки с копчёной рыбой, томатами и лимоном.",
+      "category": "Салаты",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "022-salat-s-kopchenoy-skumbriey.jpg",
+      "composition": [
+        {
+          "ingredient": "Скумбрия копчёная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Салат листовой",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук красный",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Скумбрию разобрать на волокна, удалив кости.",
+        "Помидоры нарезать дольками, лук — тонкими кольцами.",
+        "Листья салата порвать руками и выложить на блюдо.",
+        "Добавить рыбу и овощи, полить маслом и соком лимона.",
+        "Посыпать укропом и подать."
+      ]
+    },
+    {
+      "dishName": "Морковь по-корейски",
+      "description": "Пряная морковь с чесноком, кориандром и лимонным соком.",
+      "category": "Салаты",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "023-morkov-po-koreyski.jpg",
+      "composition": [
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Кориандр молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Перец красный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Морковь натереть на специальной тёрке для корейских салатов.",
+        "Добавить соль и сахар, перемешать и оставить на десять минут.",
+        "Чеснок измельчить и соединить с кориандром и красным перцем.",
+        "Полить морковь маслом и соком лимона, добавить специи.",
+        "Перемешать и дать настояться в холоде не менее часа."
+      ]
+    },
+    {
+      "dishName": "Салат из курицы с грецкими орехами",
+      "description": "Сытный салат с отварной курицей, орехами и свежим огурцом.",
+      "category": "Салаты",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 50000,
+      "image": "024-salat-iz-kuritsy-s-gretskimi-orekhami.jpg",
+      "composition": [
+        {
+          "ingredient": "Куриная грудка",
+          "amountPerUnit": 90
+        },
+        {
+          "ingredient": "Грецкие орехи",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 25
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Куриную грудку отварить в подсоленной воде и остудить.",
+        "Грудку нарезать кубиком, огурец — тонкой соломкой.",
+        "Яйцо сварить вкрутую и мелко нарезать, орехи порубить.",
+        "Соединить продукты, добавить майонез и соль.",
+        "Перемешать и посыпать рубленым укропом."
+      ]
+    },
+    {
+      "dishName": "Борщ с говядиной",
+      "description": "Насыщенный свекольный суп на говяжьем бульоне с капустой и сметаной.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 55000,
+      "image": "025-borshch-s-govyadinoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина на кости",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Свёкла",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Капуста белокочанная",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Мясо залить холодной водой, довести до кипения и варить бульон два часа.",
+        "Свёклу и морковь натереть, лук нарезать и обжарить с томатной пастой.",
+        "В бульон добавить нарезанный картофель и капусту, варить пятнадцать минут.",
+        "Добавить обжаренные овощи, соль и лавровый лист, варить ещё десять минут.",
+        "Дать борщу настояться, подать со сметаной и петрушкой."
+      ]
+    },
+    {
+      "dishName": "Щи из свежей капусты",
+      "description": "Домашние щи на говяжьем бульоне с молодой капустой и сельдереем.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "026-shchi-iz-svezhey-kapusty.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина на кости",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Капуста белокочанная",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Корень сельдерея",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Говядину на кости залить водой и варить бульон до мягкости мяса.",
+        "Морковь, лук и корень сельдерея нарезать и обжарить с томатной пастой.",
+        "В бульон добавить картофель, через десять минут — нашинкованную капусту.",
+        "Ввести обжарку, соль и лавровый лист, варить до готовности овощей.",
+        "Подать щи со сметаной."
+      ]
+    },
+    {
+      "dishName": "Солянка мясная",
+      "description": "Сборный мясной суп с солёными огурцами, томатом и лимоном.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 60000,
+      "image": "027-solyanka-myasnaya.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Свинина",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Огурцы солёные",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Мясо нарезать кусочками и отварить до готовности.",
+        "Лук нарезать и обжарить с томатной пастой.",
+        "Солёные огурцы нарезать кубиком и добавить в бульон вместе с обжаркой.",
+        "Положить лавровый лист, соль и варить десять минут.",
+        "Подать с ломтиком лимона, сметаной и петрушкой."
+      ]
+    },
+    {
+      "dishName": "Уха из судака",
+      "description": "Прозрачная рыбная уха с картофелем и свежим укропом.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 65000,
+      "image": "028-ukha-iz-sudaka.jpg",
+      "composition": [
+        {
+          "ingredient": "Судак",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Судака очистить, нарезать порционными кусками.",
+        "В кипящую воду положить картофель и варить десять минут.",
+        "Добавить морковь, лук и куски рыбы.",
+        "Приправить солью, перцем и лавровым листом, варить пятнадцать минут.",
+        "Снять с огня, дать ухе настояться и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Куриный суп с лапшой",
+      "description": "Лёгкий суп с курицей, домашней лапшой и ароматным бульоном.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "029-kurinyy-sup-s-lapshoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Курица",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Лапша яичная",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Курицу залить водой и сварить бульон до мягкости.",
+        "Вынуть курицу, мясо отделить и нарезать кусочками.",
+        "В бульон добавить картофель и обжаренные морковь с луком.",
+        "Всыпать лапшу, положить мясо, соль и лавровый лист.",
+        "Варить три минуты, снять с огня и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Грибной суп с перловкой",
+      "description": "Ароматный суп из сушёных и свежих грибов с перловкой и сметаной.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "030-gribnoy-sup-s-perlovkoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Грибы белые сушёные",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Шампиньоны",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Перловка",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Укроп сушёный",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Сушёные грибы залить водой и оставить на час, затем варить в той же воде.",
+        "Перловку отварить отдельно до готовности.",
+        "Шампиньоны нарезать и обжарить с луком и морковью.",
+        "Добавить в бульон картофель, перловку и обжарку, посолить.",
+        "Варить до готовности, подать со сметаной и сушёным укропом."
+      ]
+    },
+    {
+      "dishName": "Гороховый суп с рёбрышками",
+      "description": "Густой суп из гороха на копчёных свиных рёбрышках.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 52000,
+      "image": "031-gorokhovyy-sup-s-rebryshkami.jpg",
+      "composition": [
+        {
+          "ingredient": "Горох",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Свиные рёбра",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Горох промыть и замочить на несколько часов.",
+        "Свиные рёбра залить водой и варить сорок минут.",
+        "Добавить горох и варить до его мягкости.",
+        "Ввести картофель, обжаренные морковь и лук, соль и лавровый лист.",
+        "Варить до готовности и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Тыквенный крем-суп",
+      "description": "Бархатистый суп из запечённой тыквы со сливками и мускатным орехом.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "032-tykvennyy-krem-sup.jpg",
+      "composition": [
+        {
+          "ingredient": "Тыква",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук-порей",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Мускатный орех",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Семечки подсолнечника",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Тыкву и морковь нарезать кусками и запечь до мягкости.",
+        "Лук обжарить на сливочном масле до прозрачности.",
+        "Соединить овощи, добавить немного воды и проварить пять минут.",
+        "Измельчить суп блендером, влить сливки и прогреть.",
+        "Приправить солью и мускатным орехом, посыпать семечками."
+      ]
+    },
+    {
+      "dishName": "Харчо с говядиной",
+      "description": "Острый грузинский суп с говядиной, рисом и грецкими орехами.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 60000,
+      "image": "033-kharcho-s-govyadinoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Рис",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Грецкие орехи",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Хмели-сунели",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Кинза",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец красный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Говядину нарезать кусками и варить до полуготовности.",
+        "Добавить промытый рис и варить десять минут.",
+        "Лук обжарить с томатной пастой и добавить в суп.",
+        "Ввести измельчённые орехи, хмели-сунели, соль и красный перец.",
+        "Варить до готовности, заправить чесноком и кинзой."
+      ]
+    },
+    {
+      "dishName": "Суп с фрикадельками",
+      "description": "Лёгкий суп с нежными куриными фрикадельками и овощами.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "034-sup-s-frikadelkami.jpg",
+      "composition": [
+        {
+          "ingredient": "Куриный фарш",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "В фарш добавить яйцо, часть лука и соль, перемешать.",
+        "Сформировать небольшие фрикадельки.",
+        "В кипящую воду положить картофель и обжаренные морковь с луком.",
+        "Через десять минут опустить фрикадельки и варить до их готовности.",
+        "Добавить лавровый лист и укроп, дать настояться."
+      ]
+    },
+    {
+      "dishName": "Чечевичный суп",
+      "description": "Сытный суп из красной чечевицы с томатом и куркумой.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 45000,
+      "image": "035-chechevichnyy-sup.jpg",
+      "composition": [
+        {
+          "ingredient": "Чечевица",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Куркума",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Кинза",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Чечевицу промыть и залить водой.",
+        "Морковь и лук нарезать и обжарить с томатной пастой на масле.",
+        "Добавить к чечевице картофель и обжарку.",
+        "Приправить солью и куркумой, варить до мягкости чечевицы.",
+        "Пробить суп блендером и посыпать кинзой."
+      ]
+    },
+    {
+      "dishName": "Суп из индейки с овощами",
+      "description": "Прозрачный бульон с индейкой, кабачками и сладким перцем.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 50000,
+      "image": "036-sup-iz-indeyki-s-ovoshchami.jpg",
+      "composition": [
+        {
+          "ingredient": "Индейка",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Кабачки",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Зелёный лук",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Индейку нарезать кусками и варить бульон двадцать минут.",
+        "Добавить картофель и морковь, варить десять минут.",
+        "Ввести кабачки, перец и нарезанный лук.",
+        "Посолить и варить до готовности овощей.",
+        "Снять с огня и посыпать зелёным луком."
+      ]
+    },
+    {
+      "dishName": "Минестроне",
+      "description": "Итальянский овощной суп с фасолью, пастой и базиликом.",
+      "category": "Супы",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 48000,
+      "image": "037-minestrone.jpg",
+      "composition": [
+        {
+          "ingredient": "Макароны",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Фасоль красная",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Базилик",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Фасоль отварить до готовности.",
+        "Морковь, лук и чеснок нарезать и обжарить на оливковом масле.",
+        "Добавить нарезанные помидоры и тушить пять минут.",
+        "Влить воду, добавить фасоль и макароны, посолить.",
+        "Варить до готовности пасты, заправить базиликом."
+      ]
+    },
+    {
+      "dishName": "Пельмени домашние",
+      "description": "Сочные пельмени из смешанного фарша, отваренные в подсоленной воде.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 70000,
+      "image": "038-pelmeni-domashnie.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Говяжий фарш",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Свиной фарш",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 40
+        }
+      ],
+      "steps": [
+        "Из муки, яйца, воды и щепотки соли замесить упругое тесто.",
+        "Фарш соединить с мелко нарезанным луком, солью и перцем.",
+        "Раскатать тесто тонко и вырезать кружки.",
+        "Положить начинку и защипнуть края пельменей.",
+        "Варить в кипящей подсоленной воде две минуты после всплытия.",
+        "Подать со сметаной."
+      ]
+    },
+    {
+      "dishName": "Спагетти с сыром и брокколи",
+      "description": "Паста в сливочном соусе с брокколи и тёртым сыром.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 65000,
+      "image": "039-spagetti-s-syrom-i-brokkoli.jpg",
+      "composition": [
+        {
+          "ingredient": "Спагетти",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Брокколи",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Спагетти отварить в подсоленной воде до готовности.",
+        "Брокколи разобрать на соцветия и отварить три минуты.",
+        "В сковороде растопить масло, влить сливки и прогреть.",
+        "Добавить сыр и перемешать до однородности.",
+        "Соединить пасту с брокколи и соусом, поперчить."
+      ]
+    },
+    {
+      "dishName": "Морской коктейль с овощами",
+      "description": "Треска и мидии, отваренные с овощами в ароматном бульоне.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 120000,
+      "image": "040-morskoy-kokteyl-s-ovoshchami.jpg",
+      "composition": [
+        {
+          "ingredient": "Треска",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Мидии",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Картофель и морковь нарезать и отварить до полуготовности.",
+        "Добавить лук и лавровый лист.",
+        "Положить треску и мидии, варить пять минут.",
+        "Посолить и снять с огня.",
+        "Подать с бульоном, посыпав петрушкой."
+      ]
+    },
+    {
+      "dishName": "Котлеты свиные",
+      "description": "Домашние котлеты из свиного фарша с луком и хлебом.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 75000,
+      "image": "041-kotlety-svinye.jpg",
+      "composition": [
+        {
+          "ingredient": "Свиной фарш",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Хлеб пшеничный",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Сухари панировочные",
+          "amountPerUnit": 15
+        }
+      ],
+      "steps": [
+        "Хлеб замочить в воде и отжать.",
+        "Фарш соединить с хлебом, яйцом, нарезанным луком, солью и перцем.",
+        "Сформировать котлеты и обвалять их в сухарях.",
+        "Обжарить на разогретом масле по четыре минуты с каждой стороны.",
+        "Довести до готовности под крышкой на слабом огне."
+      ]
+    },
+    {
+      "dishName": "Куриные бёдра на сковороде",
+      "description": "Румяные куриные бёдра с паприкой и чесноком, обжаренные до корочки.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 75000,
+      "image": "042-kurinye-bedra-na-skovorode.jpg",
+      "composition": [
+        {
+          "ingredient": "Куриные бёдра",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Бёдра обсушить, натереть солью, перцем и паприкой.",
+        "Разогреть масло в сковороде и выложить бёдра кожей вниз.",
+        "Жарить по семь минут с каждой стороны до золотистой корочки.",
+        "Добавить измельчённый чеснок за минуту до готовности.",
+        "Дать мясу отдохнуть пять минут и подать."
+      ]
+    },
+    {
+      "dishName": "Драники",
+      "description": "Хрустящие картофельные оладьи с луком, подаются со сметаной.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 65000,
+      "image": "043-draniki.jpg",
+      "composition": [
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Мука кукурузная",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Картофель и лук натереть на мелкой тёрке.",
+        "Добавить яйцо, обе муки и соль, перемешать.",
+        "Разогреть масло на сковороде.",
+        "Выкладывать ложкой небольшие оладьи и жарить до золотистого цвета.",
+        "Перевернуть и обжарить вторую сторону.",
+        "Подать горячими со сметаной."
+      ]
+    },
+    {
+      "dishName": "Минтай жареный",
+      "description": "Рыба в золотистой муке, обжаренная до хрустящей корочки.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 80000,
+      "image": "044-mintay-zharenyy.jpg",
+      "composition": [
+        {
+          "ingredient": "Минтай",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Минтая нарезать порционными кусками и обсушить.",
+        "Посолить, поперчить и обвалять в муке.",
+        "Разогреть масло и выложить рыбу кожей вниз.",
+        "Жарить по четыре минуты с каждой стороны до готовности.",
+        "Подать с ломтиком лимона."
+      ]
+    },
+    {
+      "dishName": "Стейк из говядины",
+      "description": "Сочный стейк с чесноком и орегано, обжаренный на гриле.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Гриль",
+      "isReadyMade": false,
+      "priceKopecks": 140000,
+      "image": "045-steyk-iz-govyadiny.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Орегано сушёный",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 3
+        }
+      ],
+      "steps": [
+        "Стейк достать из холода и обсушить бумажным полотенцем.",
+        "Натереть солью, перцем и орегано с обеих сторон.",
+        "Раскалить гриль до сильного жара.",
+        "Обжарить стейк по три минуты с каждой стороны.",
+        "Добавить чеснок, дать мясу отдохнуть пять минут и подать."
+      ]
+    },
+    {
+      "dishName": "Плов с бараниной",
+      "description": "Рассыпчатый плов с бараниной, морковью и пряностями.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Тушение",
+      "isReadyMade": false,
+      "priceKopecks": 95000,
+      "image": "046-plov-s-baraninoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Баранина",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Рис",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Зира",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Куркума",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 15
+        }
+      ],
+      "steps": [
+        "Баранину нарезать кусками и обжарить в казане до корочки.",
+        "Добавить лук и морковь, жарить до мягкости.",
+        "Всыпать зиру и куркуму, посолить.",
+        "Выложить промытый рис ровным слоем и залить водой на два пальца.",
+        "Тушить под крышкой до впитывания воды, добавив чеснок."
+      ]
+    },
+    {
+      "dishName": "Гуляш из говядины",
+      "description": "Мясо, томлённое в томатно-винном соусе с морковью и паприкой.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Тушение",
+      "isReadyMade": false,
+      "priceKopecks": 90000,
+      "image": "047-gulyash-iz-govyadiny.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Вино красное сухое",
+          "amountPerUnit": 50
+        }
+      ],
+      "steps": [
+        "Говядину нарезать кубиком и обжарить до корочки.",
+        "Добавить лук и морковь, жарить пять минут.",
+        "Всыпать муку и паприку, перемешать.",
+        "Влить вино и воду, добавить томатную пасту и лавровый лист.",
+        "Тушить под крышкой час до мягкости мяса, посолить."
+      ]
+    },
+    {
+      "dishName": "Азу из говядины",
+      "description": "Острое мясо с картофелем и солёными огурцами в томатном соусе.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Тушение",
+      "isReadyMade": false,
+      "priceKopecks": 90000,
+      "image": "048-azu-iz-govyadiny.jpg",
+      "composition": [
+        {
+          "ingredient": "Говядина",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Огурцы солёные",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Говядину нарезать брусочками и обжарить.",
+        "Добавить лук и томатную пасту, прогреть.",
+        "Влить воду и тушить мясо сорок минут.",
+        "Добавить картофель и солёные огурцы.",
+        "Тушить до готовности, приправить солью и лавровым листом."
+      ]
+    },
+    {
+      "dishName": "Рагу с бараниной",
+      "description": "Овощное рагу с бараниной и черносливом, пряное и сытное.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Тушение",
+      "isReadyMade": false,
+      "priceKopecks": 100000,
+      "image": "049-ragu-s-baraninoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Баранина",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Кабачки",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Чернослив",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Хмели-сунели",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Баранину нарезать кусками и обжарить в толстостенной посуде.",
+        "Добавить лук и морковь, жарить до мягкости.",
+        "Ввести картофель, кабачки и помидоры.",
+        "Добавить чернослив, соль и хмели-сунели, влить немного воды.",
+        "Тушить под крышкой сорок минут, заправить чесноком."
+      ]
+    },
+    {
+      "dishName": "Утка, тушённая с овощами",
+      "description": "Утка, томлённая с перцем, томатами и морковью до мягкости.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Тушение",
+      "isReadyMade": false,
+      "priceKopecks": 120000,
+      "image": "050-utka-tushennaya-s-ovoshchami.jpg",
+      "composition": [
+        {
+          "ingredient": "Утка",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Утку нарезать порционными кусками и обжарить до корочки.",
+        "Добавить лук, морковь и перец, жарить пять минут.",
+        "Ввести помидоры и паприку.",
+        "Влить немного воды, посолить и тушить под крышкой час.",
+        "Заправить чесноком и дать настояться."
+      ]
+    },
+    {
+      "dishName": "Запечённая курица с картофелем",
+      "description": "Курица, запечённая целиком с картофелем и чесноком до румяной корочки.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 85000,
+      "image": "051-zapechennaya-kuritsa-s-kartofelem.jpg",
+      "composition": [
+        {
+          "ingredient": "Курица",
+          "amountPerUnit": 180
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Курицу обсушить и натереть солью, перцем и паприкой.",
+        "Картофель нарезать крупными дольками.",
+        "Выложить курицу и картофель в форму, добавить чеснок и масло.",
+        "Запекать при 200 градусах около часа.",
+        "Полить курицу выделившимся соком и дать отдохнуть десять минут."
+      ]
+    },
+    {
+      "dishName": "Буженина из свинины",
+      "description": "Свинина, запечённая с чесноком и горчицей, — ароматное горячее блюдо.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 90000,
+      "image": "052-buzhenina-iz-svininy.jpg",
+      "composition": [
+        {
+          "ingredient": "Свинина",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Горчица",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Свинину обмыть, обсушить и нашпиговать кусочками чеснока.",
+        "Натереть мясо солью, перцем и горчицей.",
+        "Уложить в форму, добавить лавровый лист.",
+        "Запекать при 180 градусах полтора часа, поливая соком.",
+        "Дать мясу остыть под фольгой и нарезать ломтиками."
+      ]
+    },
+    {
+      "dishName": "Карп, запечённый с овощами",
+      "description": "Карп с кабачками и томатами, запечённый в духовке с лимоном.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 90000,
+      "image": "053-karp-zapechennyy-s-ovoshchami.jpg",
+      "composition": [
+        {
+          "ingredient": "Карп",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Кабачки",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Карпа очистить, выпотрошить и посолить.",
+        "Овощи нарезать кружками и выложить на противень.",
+        "Сверху положить рыбу и сбрызнуть маслом.",
+        "Запекать при 190 градусах тридцать минут.",
+        "Подать с ломтиком лимона и укропом."
+      ]
+    },
+    {
+      "dishName": "Утка с яблоками и грушей",
+      "description": "Праздничная утка, запечённая с фруктами и мёдом.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 125000,
+      "image": "054-utka-s-yablokami-i-grushey.jpg",
+      "composition": [
+        {
+          "ingredient": "Утка",
+          "amountPerUnit": 180
+        },
+        {
+          "ingredient": "Яблоко",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Груша",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Апельсин",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Мёд",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Утку обсушить и натереть солью и перцем.",
+        "Яблоко и грушу нарезать дольками и положить внутрь тушки.",
+        "Смазать утку мёдом и выложить в форму.",
+        "Запекать при 180 градусах полтора часа, поливая соком.",
+        "Перед подачей украсить ломтиками апельсина."
+      ]
+    },
+    {
+      "dishName": "Мясо по-французски",
+      "description": "Свинина с картофелем и луком под сырно-майонезной корочкой.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 95000,
+      "image": "055-myaso-po-frantsuzski.jpg",
+      "composition": [
+        {
+          "ingredient": "Свинина",
+          "amountPerUnit": 130
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Свинину нарезать пластами и отбить.",
+        "Картофель нарезать тонкими кружками, лук — кольцами.",
+        "Выложить слоями картофель, мясо и лук, посолить и поперчить.",
+        "Смазать майонезом и посыпать тёртым сыром.",
+        "Запекать при 200 градусах сорок минут."
+      ]
+    },
+    {
+      "dishName": "Шашлык из свинины",
+      "description": "Свинина, замаринованная с аджикой и луком, обжаренная на гриле.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Гриль",
+      "isReadyMade": false,
+      "priceKopecks": 90000,
+      "image": "056-shashlyk-iz-svininy.jpg",
+      "composition": [
+        {
+          "ingredient": "Свинина",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Лук красный",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Аджика",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Смесь перцев",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Свинину нарезать кусками и сложить в миску.",
+        "Добавить аджику, соль, паприку и смесь перцев.",
+        "Ввести кольца лука, масло и сок лимона, перемешать.",
+        "Оставить мариноваться в холоде на два часа.",
+        "Нанизать мясо на шампуры и обжарить на гриле до готовности."
+      ]
+    },
+    {
+      "dishName": "Куриные крылья на гриле",
+      "description": "Крылья в медово-соевом маринаде с румяной корочкой.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Гриль",
+      "isReadyMade": false,
+      "priceKopecks": 80000,
+      "image": "057-kurinye-krylya-na-grile.jpg",
+      "composition": [
+        {
+          "ingredient": "Куриные крылья",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Соевый соус",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Мёд",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Крылья промыть и обсушить.",
+        "Смешать соевый соус, мёд, измельчённый чеснок и паприку.",
+        "Залить крылья маринадом и оставить на час.",
+        "Обжарить на гриле по десять минут с каждой стороны.",
+        "Полить остатками маринада и подать."
+      ]
+    },
+    {
+      "dishName": "Стейк лосося на гриле",
+      "description": "Лосось на гриле с лимоном и укропом, готовится очень быстро.",
+      "category": "Основные блюда",
+      "cookingTechnology": "Гриль",
+      "isReadyMade": false,
+      "priceKopecks": 130000,
+      "image": "058-steyk-lososya-na-grile.jpg",
+      "composition": [
+        {
+          "ingredient": "Лосось",
+          "amountPerUnit": 140
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Стейк лосося обсушить и смазать маслом.",
+        "Посолить и поперчить с обеих сторон.",
+        "Обжарить на разогретом гриле по четыре минуты с каждой стороны.",
+        "Сбрызнуть соком лимона.",
+        "Посыпать укропом и сразу подать."
+      ]
+    },
+    {
+      "dishName": "Котлеты из индейки на пару",
+      "description": "Нежные диетические котлеты из индейки, приготовленные на пару.",
+      "category": "Основные блюда",
+      "cookingTechnology": "На пару",
+      "isReadyMade": false,
+      "priceKopecks": 75000,
+      "image": "059-kotlety-iz-indeyki-na-paru.jpg",
+      "composition": [
+        {
+          "ingredient": "Филе индейки",
+          "amountPerUnit": 130
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Овсяные хлопья",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Филе индейки нарезать и пропустить через мясорубку.",
+        "Добавить яйцо, измельчённый лук, овсяные хлопья, соль и перец.",
+        "Вымешать фарш и сформировать котлеты.",
+        "Готовить на пару двадцать пять минут.",
+        "Подать, посыпав укропом."
+      ]
+    },
+    {
+      "dishName": "Рыбные котлеты на пару",
+      "description": "Лёгкие котлеты из минтая с хлебом и луком, приготовленные на пару.",
+      "category": "Основные блюда",
+      "cookingTechnology": "На пару",
+      "isReadyMade": false,
+      "priceKopecks": 70000,
+      "image": "060-rybnye-kotlety-na-paru.jpg",
+      "composition": [
+        {
+          "ingredient": "Минтай",
+          "amountPerUnit": 130
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Хлеб пшеничный",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Минтай очистить от костей и провернуть через мясорубку.",
+        "Хлеб замочить в воде и отжать, лук измельчить.",
+        "Соединить рыбу, хлеб, лук, яйцо, соль и перец.",
+        "Сформировать котлеты и готовить на пару двадцать минут.",
+        "Подать горячими."
+      ]
+    },
+    {
+      "dishName": "Овощи на пару с маслом",
+      "description": "Лёгкое овощное блюдо на пару с сливочным маслом и укропом.",
+      "category": "Основные блюда",
+      "cookingTechnology": "На пару",
+      "isReadyMade": false,
+      "priceKopecks": 65000,
+      "image": "061-ovoshchi-na-paru-s-maslom.jpg",
+      "composition": [
+        {
+          "ingredient": "Брокколи",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Цветная капуста",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Брокколи и цветную капусту разобрать на соцветия.",
+        "Морковь нарезать кружками.",
+        "Выложить овощи в пароварку и готовить пятнадцать минут.",
+        "Посолить, добавить сливочное масло.",
+        "Посыпать укропом и подать."
+      ]
+    },
+    {
+      "dishName": "Картофельное пюре",
+      "description": "Нежное пюре из отварного картофеля с молоком и сливочным маслом.",
+      "category": "Гарнир",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 18000,
+      "image": "062-kartofelnoe-pyure.jpg",
+      "composition": [
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Молоко",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Картофель очистить, нарезать и залить водой.",
+        "Варить до мягкости, затем слить воду.",
+        "Добавить горячее молоко и сливочное масло.",
+        "Растолочь в однородное пюре и посолить."
+      ]
+    },
+    {
+      "dishName": "Гречка отварная с луком",
+      "description": "Рассыпчатая гречка с обжаренным луком и сливочным маслом.",
+      "category": "Гарнир",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 17000,
+      "image": "063-grechka-otvarnaya-s-lukom.jpg",
+      "composition": [
+        {
+          "ingredient": "Гречка",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 100
+        }
+      ],
+      "steps": [
+        "Гречку перебрать и промыть.",
+        "Залить водой и довести до кипения.",
+        "Варить под крышкой до впитывания воды.",
+        "Лук нарезать и обжарить на сливочном масле.",
+        "Смешать гречку с луком и посолить."
+      ]
+    },
+    {
+      "dishName": "Пшённая каша с куркумой",
+      "description": "Тёплая пшённая каша на молоке с лёгким пряным оттенком.",
+      "category": "Гарнир",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 16000,
+      "image": "064-pshennaya-kasha-s-kurkumoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Пшено",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Молоко",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Куркума",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 50
+        }
+      ],
+      "steps": [
+        "Пшено промыть несколько раз горячей водой.",
+        "Залить молоком и водой, довести до кипения.",
+        "Добавить куркуму, соль и сахар.",
+        "Варить на слабом огне до загустения.",
+        "Заправить сливочным маслом и дать настояться."
+      ]
+    },
+    {
+      "dishName": "Жареный картофель с салом",
+      "description": "Картофель, обжаренный с салом и луком до золотистой корочки.",
+      "category": "Гарнир",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 20000,
+      "image": "065-zharenyy-kartofel-s-salom.jpg",
+      "composition": [
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Сало",
+          "amountPerUnit": 25
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Сало нарезать мелкими кусочками и вытопить на сковороде.",
+        "Картофель нарезать брусочками и выложить в сковороду.",
+        "Жарить, помешивая, до золотистой корочки.",
+        "Добавить лук и жарить ещё пять минут.",
+        "Посолить и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Капуста, жаренная с салом",
+      "description": "Тушёно-жареная капуста с салом и паприкой, простой домашний гарнир.",
+      "category": "Гарнир",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 18000,
+      "image": "066-kapusta-zharennaya-s-salom.jpg",
+      "composition": [
+        {
+          "ingredient": "Капуста белокочанная",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Сало",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Сало нарезать и вытопить в сковороде.",
+        "Лук нарезать и обжарить до прозрачности.",
+        "Капусту нашинковать и добавить к луку.",
+        "Жарить, помешивая, десять минут.",
+        "Посолить, добавить паприку и прогреть."
+      ]
+    },
+    {
+      "dishName": "Картофель запечённый с чесноком",
+      "description": "Картофельные дольки, запечённые с чесноком и паприкой.",
+      "category": "Гарнир",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 20000,
+      "image": "067-kartofel-zapechennyy-s-chesnokom.jpg",
+      "composition": [
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Паприка молотая",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Картофель вымыть и нарезать дольками.",
+        "Смешать масло с измельчённым чесноком, паприкой и солью.",
+        "Обвалять картофель в ароматном масле.",
+        "Запекать при 200 градусах тридцать минут.",
+        "Посыпать укропом и подать."
+      ]
+    },
+    {
+      "dishName": "Овощи запечённые",
+      "description": "Ассорти из кабачков, баклажанов и перца, запечённое с базиликом.",
+      "category": "Гарнир",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 22000,
+      "image": "068-ovoshchi-zapechennye.jpg",
+      "composition": [
+        {
+          "ingredient": "Кабачки",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Баклажаны",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Базилик",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Овощи вымыть и нарезать крупными кусками.",
+        "Выложить на противень, посолить и полить маслом.",
+        "Запекать при 200 градусах двадцать пять минут.",
+        "Переложить в блюдо и посыпать базиликом."
+      ]
+    },
+    {
+      "dishName": "Брокколи на пару",
+      "description": "Брокколи на пару с маслом и кунжутом, максимум пользы и вкуса.",
+      "category": "Гарнир",
+      "cookingTechnology": "На пару",
+      "isReadyMade": false,
+      "priceKopecks": 21000,
+      "image": "069-brokkoli-na-paru.jpg",
+      "composition": [
+        {
+          "ingredient": "Брокколи",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Кунжут",
+          "amountPerUnit": 3
+        }
+      ],
+      "steps": [
+        "Брокколи разобрать на небольшие соцветия.",
+        "Выложить в пароварку и готовить восемь минут.",
+        "Посолить и сбрызнуть растопленным маслом.",
+        "Посыпать кунжутом и подать."
+      ]
+    },
+    {
+      "dishName": "Овощной гарнир на пару",
+      "description": "Морковь, стручковая фасоль и цветная капуста, приготовленные на пару.",
+      "category": "Гарнир",
+      "cookingTechnology": "На пару",
+      "isReadyMade": false,
+      "priceKopecks": 20000,
+      "image": "070-ovoshchnoy-garnir-na-paru.jpg",
+      "composition": [
+        {
+          "ingredient": "Морковь",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Фасоль стручковая",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Цветная капуста",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Морковь нарезать кружками, капусту разобрать на соцветия.",
+        "Выложить все овощи в пароварку.",
+        "Готовить двенадцать минут до мягкости.",
+        "Посолить и полить оливковым маслом."
+      ]
+    },
+    {
+      "dishName": "Булгур на пару с зеленью",
+      "description": "Рассыпчатый булгур с петрушкой и оливковым маслом.",
+      "category": "Гарнир",
+      "cookingTechnology": "На пару",
+      "isReadyMade": false,
+      "priceKopecks": 19000,
+      "image": "071-bulgur-na-paru-s-zelenyu.jpg",
+      "composition": [
+        {
+          "ingredient": "Булгур",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Петрушка",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Булгур промыть и выложить в ёмкость для пара.",
+        "Залить водой и готовить на пару двадцать минут.",
+        "Готовый булгур разрыхлить вилкой.",
+        "Добавить рубленую петрушку, масло и соль."
+      ]
+    },
+    {
+      "dishName": "Томатный соус",
+      "description": "Густой томатный соус с луком, чесноком и базиликом.",
+      "category": "Соус",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 15000,
+      "image": "072-tomatnyy-sous.jpg",
+      "composition": [
+        {
+          "ingredient": "Томатная паста",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Базилик",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 50
+        }
+      ],
+      "steps": [
+        "Лук и чеснок нарезать и обжарить на масле.",
+        "Добавить томатную пасту и прогреть минуту.",
+        "Влить воду, добавить сахар и соль.",
+        "Тушить десять минут, заправить базиликом."
+      ]
+    },
+    {
+      "dishName": "Соус бешамель",
+      "description": "Бархатистый молочный соус с мускатным орехом — база для многих блюд.",
+      "category": "Соус",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 15000,
+      "image": "073-sous-beshamel.jpg",
+      "composition": [
+        {
+          "ingredient": "Молоко",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Мускатный орех",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Растопить сливочное масло в сотейнике.",
+        "Всыпать муку и прогреть, помешивая.",
+        "Тонкой струйкой влить молоко, непрерывно размешивая.",
+        "Варить до загустения, приправить солью и мускатным орехом."
+      ]
+    },
+    {
+      "dishName": "Грибной соус",
+      "description": "Сливочный соус с шампиньонами и белым вином.",
+      "category": "Соус",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 15000,
+      "image": "074-gribnoy-sous.jpg",
+      "composition": [
+        {
+          "ingredient": "Шампиньоны",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 8
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 3
+        },
+        {
+          "ingredient": "Вино белое сухое",
+          "amountPerUnit": 30
+        }
+      ],
+      "steps": [
+        "Шампиньоны нарезать пластинками, лук — мелко.",
+        "Обжарить лук на масле, добавить грибы.",
+        "Влить вино и дать ему выпариться.",
+        "Добавить сливки и тушить пять минут.",
+        "Посолить, поперчить и посыпать укропом."
+      ]
+    },
+    {
+      "dishName": "Чесночный соус",
+      "description": "Свежий соус из сметаны с чесноком, огурцом и укропом.",
+      "category": "Соус",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 12000,
+      "image": "075-chesnochnyy-sous.jpg",
+      "composition": [
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Чеснок",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Укроп",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Огурцы свежие",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Чеснок и укроп измельчить.",
+        "Огурец натереть на мелкой тёрке и отжать.",
+        "Соединить сметану с чесноком, укропом и огурцом.",
+        "Посолить и перемешать."
+      ]
+    },
+    {
+      "dishName": "Соус из майонеза с горчицей",
+      "description": "Пикантный соус из майонеза, горчицы и кетчупа.",
+      "category": "Соус",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 11000,
+      "image": "076-sous-iz-mayoneza-s-gorchitsey.jpg",
+      "composition": [
+        {
+          "ingredient": "Майонез",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Горчица",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Кетчуп",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Соединить майонез, горчицу и кетчуп.",
+        "Перемешать до однородного цвета.",
+        "Приправить солью и перцем.",
+        "Дать соусу постоять десять минут."
+      ]
+    },
+    {
+      "dishName": "Соус луковый",
+      "description": "Тёплый сливочно-луковый соус к мясу и гарнирам.",
+      "category": "Соус",
+      "cookingTechnology": "Варка",
+      "isReadyMade": false,
+      "priceKopecks": 14000,
+      "image": "077-sous-lukovyy.jpg",
+      "composition": [
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Перец чёрный молотый",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Лавровый лист",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Лук нарезать тонко и обжарить на сливочном масле до мягкости.",
+        "Всыпать муку и прогреть, помешивая.",
+        "Влить сливки и добавить лавровый лист.",
+        "Варить пять минут, посолить и поперчить."
+      ]
+    },
+    {
+      "dishName": "Шарлотка с яблоками",
+      "description": "Классический яблочный пирог с лёгким бисквитным тестом и корицей.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 30000,
+      "image": "078-sharlotka-s-yablokami.jpg",
+      "composition": [
+        {
+          "ingredient": "Яблоко",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Корица",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сода пищевая",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Яйца взбить с сахаром до пышной массы.",
+        "Добавить муку, соду и корицу, аккуратно перемешать.",
+        "Яблоки очистить и нарезать тонкими ломтиками.",
+        "Выложить яблоки в форму и залить тестом.",
+        "Запекать при 180 градусах сорок минут до золотистого цвета."
+      ]
+    },
+    {
+      "dishName": "Пирог с капустой",
+      "description": "Домашний пирог на кефире с сочной капустной начинкой.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 28000,
+      "image": "079-pirog-s-kapustoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Капуста белокочанная",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Кефир",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Сода пищевая",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        }
+      ],
+      "steps": [
+        "Капусту нашинковать и потушить с луком до мягкости.",
+        "Кефир смешать с яйцом, солью, содой и мукой.",
+        "Тесто разделить на две части.",
+        "Выложить в форму половину теста, начинку и остаток теста.",
+        "Запекать при 190 градусах сорок минут."
+      ]
+    },
+    {
+      "dishName": "Хачапури",
+      "description": "Сырные лепёшки на кефирном тесте с румяной корочкой.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "080-khachapuri.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Кефир",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сода пищевая",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        }
+      ],
+      "steps": [
+        "Кефир смешать с яйцом, солью и содой.",
+        "Всыпать муку и замесить мягкое тесто.",
+        "Сыр натереть и смешать с мягким маслом.",
+        "Сформировать лепёшки с сырной начинкой.",
+        "Запекать при 200 градусах двадцать минут."
+      ]
+    },
+    {
+      "dishName": "Пирожки с картошкой",
+      "description": "Румяные пирожки с картофельным пюре и жареным луком.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 25000,
+      "image": "081-pirozhki-s-kartoshkoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Картофель",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Лук репчатый",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Кефир",
+          "amountPerUnit": 40
+        }
+      ],
+      "steps": [
+        "Картофель отварить и сделать пюре с маслом.",
+        "Лук обжарить и добавить в пюре, посолить.",
+        "Из муки, кефира и яйца замесить тесто.",
+        "Сформировать пирожки с начинкой.",
+        "Запекать при 190 градусах двадцать пять минут."
+      ]
+    },
+    {
+      "dishName": "Овсяное печенье",
+      "description": "Хрустящее овсяное печенье с изюмом и фундуком.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 22000,
+      "image": "082-ovsyanoe-pechene.jpg",
+      "composition": [
+        {
+          "ingredient": "Овсяные хлопья",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Изюм",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Корица",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Фундук",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Масло растопить и смешать с сахаром и яйцом.",
+        "Добавить овсяные хлопья, муку и корицу.",
+        "Ввести изюм и рубленый фундук.",
+        "Сформировать печенье и выложить на противень.",
+        "Запекать при 180 градусах пятнадцать минут."
+      ]
+    },
+    {
+      "dishName": "Кекс с изюмом",
+      "description": "Нежный кекс с изюмом и ванильным ароматом.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 28000,
+      "image": "083-keks-s-izyumom.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Изюм",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сода пищевая",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 3
+        }
+      ],
+      "steps": [
+        "Мягкое масло взбить с сахаром и ванильным сахаром.",
+        "По одному ввести яйца, продолжая взбивать.",
+        "Добавить муку и соду, перемешать.",
+        "Всыпать изюм и распределить тесто по формочкам.",
+        "Запекать при 180 градусах тридцать пять минут."
+      ]
+    },
+    {
+      "dishName": "Творожная запеканка",
+      "description": "Нежная запеканка из творога с манкой и изюмом.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 32000,
+      "image": "084-tvorozhnaya-zapekanka.jpg",
+      "composition": [
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Манная крупа",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Изюм",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Творог протереть через сито.",
+        "Добавить яйца, сахар, манку и сметану, перемешать.",
+        "Всыпать изюм и оставить массу на пятнадцать минут.",
+        "Выложить в форму и разровнять.",
+        "Запекать при 180 градусах тридцать пять минут."
+      ]
+    },
+    {
+      "dishName": "Пицца домашняя",
+      "description": "Пицца на тонком тесте с сыром, беконом и шампиньонами.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 40000,
+      "image": "085-pitstsa-domashnyaya.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Помидоры",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Кетчуп",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сыр твёрдый",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Моцарелла",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Бекон",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Шампиньоны",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Перец сладкий",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сода пищевая",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Масло оливковое",
+          "amountPerUnit": 5
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 40
+        }
+      ],
+      "steps": [
+        "Из муки, воды, масла, соды и соли замесить тесто.",
+        "Раскатать основу и смазать кетчупом.",
+        "Выложить нарезанные помидоры, перец, грибы и бекон.",
+        "Посыпать тёртым сыром и моцареллой.",
+        "Запекать при 220 градусах пятнадцать минут."
+      ]
+    },
+    {
+      "dishName": "Пирог с курагой",
+      "description": "Сладкий пирог со сметанной заливкой и курагой.",
+      "category": "Выпечка",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "086-pirog-s-kuragoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 70
+        },
+        {
+          "ingredient": "Курага",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Сода пищевая",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Джем абрикосовый",
+          "amountPerUnit": 20
+        }
+      ],
+      "steps": [
+        "Курагу промыть и нарезать кусочками.",
+        "Мягкое масло растереть с сахаром и яйцом.",
+        "Добавить сметану, муку и соду, перемешать.",
+        "Выложить тесто в форму и распределить курагу.",
+        "Запекать при 180 градусах тридцать пять минут.",
+        "Готовый пирог смазать абрикосовым джемом и остудить."
+      ]
+    },
+    {
+      "dishName": "Блины с творогом",
+      "description": "Тонкие блины с творожной начинкой и абрикосовым джемом.",
+      "category": "Десерты",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 30000,
+      "image": "087-bliny-s-tvorogom.jpg",
+      "composition": [
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Молоко",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Джем абрикосовый",
+          "amountPerUnit": 15
+        }
+      ],
+      "steps": [
+        "Из муки, молока, яйца, сахара и соли замесить жидкое тесто.",
+        "Раскалить сковороду и смазать маслом.",
+        "Испечь тонкие блины с двух сторон.",
+        "Творог смешать со сметаной и завернуть в блины.",
+        "Подать с абрикосовым джемом."
+      ]
+    },
+    {
+      "dishName": "Яблоки запечённые с мёдом",
+      "description": "Печёные яблоки с мёдом, изюмом и грецкими орехами.",
+      "category": "Десерты",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 28000,
+      "image": "088-yabloki-zapechennye-s-medom.jpg",
+      "composition": [
+        {
+          "ingredient": "Яблоко",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Мёд",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Грецкие орехи",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Изюм",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Корица",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "У яблок срезать верхушку и вынуть сердцевину.",
+        "Смешать мёд, изюм, рубленые орехи и корицу.",
+        "Наполнить яблоки начинкой.",
+        "Запекать при 180 градусах двадцать пять минут.",
+        "Подать тёплыми, полив выделившимся соком."
+      ]
+    },
+    {
+      "dishName": "Брауни шоколадный",
+      "description": "Плотный шоколадный корж с хрустящей корочкой и влажной серединкой.",
+      "category": "Десерты",
+      "cookingTechnology": "Запекание",
+      "isReadyMade": false,
+      "priceKopecks": 35000,
+      "image": "089-brauni-shokoladnyy.jpg",
+      "composition": [
+        {
+          "ingredient": "Шоколад тёмный",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Масло сливочное",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Какао-порошок",
+          "amountPerUnit": 10
+        }
+      ],
+      "steps": [
+        "Шоколад и масло растопить на водяной бане.",
+        "Яйца взбить с сахаром до светлой массы.",
+        "Соединить шоколадную смесь с яйцами.",
+        "Добавить муку и какао, перемешать до однородности.",
+        "Запекать при 180 градусах двадцать пять минут."
+      ]
+    },
+    {
+      "dishName": "Творожный десерт с клубникой",
+      "description": "Лёгкий десерт без выпечки из творога, сливок и свежей клубники.",
+      "category": "Десерты",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 33000,
+      "image": "090-tvorozhnyy-desert-s-klubnikoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Клубника",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Творог протереть и смешать с сахаром.",
+        "Сливки взбить до мягких пиков и ввести в творог.",
+        "Клубнику нарезать ломтиками.",
+        "Выложить десерт слоями, чередуя творожную массу и клубнику.",
+        "Охладить перед подачей."
+      ]
+    },
+    {
+      "dishName": "Шоколадный мусс",
+      "description": "Воздушный шоколадный мусс из взбитых сливок и тёмного шоколада.",
+      "category": "Десерты",
+      "cookingTechnology": "Взбивание",
+      "isReadyMade": false,
+      "priceKopecks": 36000,
+      "image": "091-shokoladnyy-muss.jpg",
+      "composition": [
+        {
+          "ingredient": "Шоколад тёмный",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 15
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Какао-порошок",
+          "amountPerUnit": 5
+        }
+      ],
+      "steps": [
+        "Шоколад растопить на водяной бане и немного остудить.",
+        "Желток растереть с сахаром и добавить к шоколаду.",
+        "Сливки взбить до устойчивых пиков.",
+        "Аккуратно вмешать сливки в шоколадную массу.",
+        "Разложить по бокалам и охладить два часа."
+      ]
+    },
+    {
+      "dishName": "Мороженое сливочное",
+      "description": "Домашнее сливочное мороженое на желтках и сливках.",
+      "category": "Десерты",
+      "cookingTechnology": "Заморозка",
+      "isReadyMade": false,
+      "priceKopecks": 30000,
+      "image": "092-morozhenoe-slivochnoe.jpg",
+      "composition": [
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Молоко",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 40
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 3
+        }
+      ],
+      "steps": [
+        "Молоко со сливками и сахаром прогреть, не доводя до кипения.",
+        "Желтки растереть с ванильным сахаром.",
+        "Тонкой струйкой ввести горячую смесь в желтки.",
+        "Прогреть массу до загустения и остудить.",
+        "Заморозить, перемешивая каждые полчаса."
+      ]
+    },
+    {
+      "dishName": "Сорбет клубничный",
+      "description": "Освежающий клубничный сорбет без молока.",
+      "category": "Десерты",
+      "cookingTechnology": "Заморозка",
+      "isReadyMade": false,
+      "priceKopecks": 31000,
+      "image": "093-sorbet-klubnichnyy.jpg",
+      "composition": [
+        {
+          "ingredient": "Клубника",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Вода питьевая",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Лимон",
+          "amountPerUnit": 1
+        }
+      ],
+      "steps": [
+        "Из воды и сахара сварить сироп и остудить.",
+        "Клубнику измельчить блендером.",
+        "Смешать пюре с сиропом и соком лимона.",
+        "Заморозить, взбивая массу каждые полчаса."
+      ]
+    },
+    {
+      "dishName": "Банановое мороженое",
+      "description": "Мороженое из замороженных бананов со сливками и какао.",
+      "category": "Десерты",
+      "cookingTechnology": "Заморозка",
+      "isReadyMade": false,
+      "priceKopecks": 32000,
+      "image": "094-bananovoe-morozhenoe.jpg",
+      "composition": [
+        {
+          "ingredient": "Банан",
+          "amountPerUnit": 2
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 50
+        },
+        {
+          "ingredient": "Мёд",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Какао-порошок",
+          "amountPerUnit": 3
+        }
+      ],
+      "steps": [
+        "Бананы очистить, нарезать и заморозить.",
+        "Переложить бананы в блендер и измельчить.",
+        "Добавить сливки, мёд и какао.",
+        "Взбить до кремовой текстуры и подать сразу."
+      ]
+    },
+    {
+      "dishName": "Клубничный мусс",
+      "description": "Лёгкий мусс из клубники со взбитыми сливками и йогуртом.",
+      "category": "Десерты",
+      "cookingTechnology": "Взбивание",
+      "isReadyMade": false,
+      "priceKopecks": 34000,
+      "image": "095-klubnichnyy-muss.jpg",
+      "composition": [
+        {
+          "ingredient": "Клубника",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Йогурт натуральный",
+          "amountPerUnit": 40
+        }
+      ],
+      "steps": [
+        "Клубнику измельчить с сахаром.",
+        "Сливки взбить до устойчивых пиков.",
+        "Соединить клубничное пюре с йогуртом.",
+        "Аккуратно вмешать взбитые сливки.",
+        "Разложить по бокалам и охладить."
+      ]
+    },
+    {
+      "dishName": "Сметанный крем с малиной",
+      "description": "Воздушный крем из сметаны с малиной и сахарной пудрой.",
+      "category": "Десерты",
+      "cookingTechnology": "Взбивание",
+      "isReadyMade": false,
+      "priceKopecks": 30000,
+      "image": "096-smetannyy-krem-s-malinoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Малина",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Сахарная пудра",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Сметану охладить и взбить с пудрой.",
+        "Добавить ванильный сахар и продолжить взбивание.",
+        "Малину размять вилкой и вмешать в крем.",
+        "Разложить по креманкам и охладить."
+      ]
+    },
+    {
+      "dishName": "Десерт из вишни с йогуртом",
+      "description": "Слоёный десерт без термообработки из вишни, йогурта и миндаля.",
+      "category": "Десерты",
+      "cookingTechnology": "Без термообработки",
+      "isReadyMade": false,
+      "priceKopecks": 29000,
+      "image": "097-desert-iz-vishni-s-yogurtom.jpg",
+      "composition": [
+        {
+          "ingredient": "Вишня",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Йогурт натуральный",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Мёд",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Миндаль",
+          "amountPerUnit": 10
+        }
+      ],
+      "steps": [
+        "Вишню очистить от косточек и нарезать.",
+        "Миндаль порубить и подсушить на сухой сковороде.",
+        "Выложить в бокал слоями йогурт и вишню.",
+        "Полить мёдом и посыпать миндалём."
+      ]
+    },
+    {
+      "dishName": "Сырники",
+      "description": "Румяные творожные сырники с нежной серединкой, подаются со сметаной.",
+      "category": "Десерты",
+      "cookingTechnology": "Жарка",
+      "isReadyMade": false,
+      "priceKopecks": 30000,
+      "image": "098-syrniki.jpg",
+      "composition": [
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 150
+        },
+        {
+          "ingredient": "Яйцо куриное",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Мука пшеничная",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Сметана",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Масло растительное",
+          "amountPerUnit": 10
+        },
+        {
+          "ingredient": "Соль",
+          "amountPerUnit": 1
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Творог протереть через сито и соединить с яйцом.",
+        "Добавить сахар, ванильный сахар и соль, перемешать.",
+        "Всыпать муку и замесить мягкое тесто.",
+        "Сформировать сырники и обжарить на масле по три минуты с каждой стороны.",
+        "Подать со сметаной."
+      ]
+    },
+    {
+      "dishName": "Творожное мороженое",
+      "description": "Домашнее мороженое из творога и сливок с ванильным ароматом.",
+      "category": "Десерты",
+      "cookingTechnology": "Заморозка",
+      "isReadyMade": false,
+      "priceKopecks": 32000,
+      "image": "099-tvorozhnoe-morozhenoe.jpg",
+      "composition": [
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 120
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 80
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 30
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Творог протереть и взбить со сливками до однородности.",
+        "Добавить сахар и ванильный сахар, взбить ещё раз.",
+        "Переложить массу в форму.",
+        "Заморозить, перемешивая каждые полчаса."
+      ]
+    },
+    {
+      "dishName": "Творожный крем с клубникой",
+      "description": "Воздушный крем из творога и сливок со свежей клубникой.",
+      "category": "Десерты",
+      "cookingTechnology": "Взбивание",
+      "isReadyMade": false,
+      "priceKopecks": 33000,
+      "image": "100-tvorozhnyy-krem-s-klubnikoy.jpg",
+      "composition": [
+        {
+          "ingredient": "Творог",
+          "amountPerUnit": 100
+        },
+        {
+          "ingredient": "Сливки",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Сахар",
+          "amountPerUnit": 20
+        },
+        {
+          "ingredient": "Клубника",
+          "amountPerUnit": 60
+        },
+        {
+          "ingredient": "Ванильный сахар",
+          "amountPerUnit": 2
+        }
+      ],
+      "steps": [
+        "Творог протереть и соединить с сахаром.",
+        "Сливки взбить до устойчивых пиков.",
+        "Клубнику нарезать и добавить к творогу.",
+        "Аккуратно вмешать сливки и охладить."
+      ]
+    }
+  ]
+}
