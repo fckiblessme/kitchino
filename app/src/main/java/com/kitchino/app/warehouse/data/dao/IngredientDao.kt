@@ -43,4 +43,7 @@ interface IngredientDao {
 
     @Query("select distinct subcategory from ingredient where subcategory != '' order by subcategory")
     fun observeSubcategories(): Flow<List<String>>
+
+    @Query("select * from ingredient")
+    suspend fun getAllIngredientsOnce(): List<IngredientEntity>
 }
