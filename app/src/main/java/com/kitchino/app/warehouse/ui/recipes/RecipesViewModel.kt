@@ -222,7 +222,7 @@ class RecipesViewModel(
             _priceMessages.send("Цена сохранена")
         } catch (e: CancellationException){
             throw e
-        } catch (e: Exception) {
+        } catch (e: android.database.SQLException) {
             _priceMessages.send("Не удалось сохранить цену")
         }
     }

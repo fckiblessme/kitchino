@@ -53,6 +53,7 @@ import com.kitchino.app.warehouse.ui.recipes.RecipesViewModelFactory
 import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryScreen
 import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModel
 import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModelFactory
+import com.kitchino.app.warehouse.ui.recipes.RecipesActions
 
 @Composable
 fun AppNavHost(
@@ -168,7 +169,8 @@ fun AppNavHost(
                         repository = warehouseDependencies.repository,
                         forecastUseCase = warehouseDependencies.forecastUseCase,
                         writeOffExpired = warehouseDependencies.writeOffExpiredUseCase,
-                        limits = warehouseDependencies.limits
+                        limits = warehouseDependencies.limits,
+                        deleteIngredientUseCase = warehouseDependencies.deleteIngredientUseCase
                     )
                 )
                 val state by vm.uiState.collectAsState()
@@ -205,18 +207,20 @@ fun AppNavHost(
                     uiState = state,
                     makeDishViewModel = makeDishVm,
                     canEditRecipes = canEditRecipes,
-                    onCreateRecipe = {
-                        navController.navigate(Destination.editorRoute(0L))
-                    },
-                    onEditRecipe = { id ->
-                        navController.navigate(Destination.editorRoute(id))
-                    },
-                    onStartTraining = { recipeId ->
-                        navController.navigate(Destination.trainingRoute(recipeId))
-                    },
-                    onApplyFilter = { filter ->
-                        recipesVm.applyFilter(filter)
-                    }
+                    actions = RecipesActions(
+                        onCreateRecipe = {
+                            navController.navigate(Destination.editorRoute(0L))
+                        },
+                        onEditRecipe = { id ->
+                            navController.navigate(Destination.editorRoute(id))
+                        },
+                        onStartTraining = { recipeId ->
+                            navController.navigate(Destination.trainingRoute(recipeId))
+                        },
+                        onApplyFilter = { filter ->
+                            recipesVm.applyFilter(filter)
+                        }
+                    )
                 )
             }
         }
@@ -319,6 +323,6 @@ fun AppNavHost(
             }
 
 
-    }
+        }
     }
 }

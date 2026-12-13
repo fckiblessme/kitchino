@@ -18,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kitchino.app.warehouse.domain.IngredientDeleteResult
 import com.kitchino.app.warehouse.domain.IngredientForecast
 import com.kitchino.app.warehouse.domain.formatQuantity
 import com.kitchino.app.warehouse.domain.maxStockFor
@@ -72,6 +74,9 @@ fun IngredientsScreen(
     var ingredientToSupply by remember { mutableStateOf<IngredientForecast?>(null) }
     var selection by remember { mutableStateOf(IngredientCategorySelection()) }
     var showFilterDialog by remember { mutableStateOf(false) }
+    var ingredientToDelete by remember { mutableStateOf<IngredientForecast?>(null) }
+    var isDeletingIngredient by remember { mutableStateOf(false) }
+    var deleteIngredientError by remember { mutableStateOf<String?>(null) }
     var showAddDialog by remember { mutableStateOf(false) }
     var addError by remember { mutableStateOf<String?>(null) }
 
@@ -149,7 +154,11 @@ fun IngredientsScreen(
                         items(visibleForecasts) { forecast ->
                             IngredientCard(
                                 forecast = forecast,
-                                onSupplyClick = { ingredientToSupply = forecast }
+                                onSupplyClick = { ingredientToSupply = forecast },
+                                onDeleteClick = {
+                                    deleteIngredientError = null
+                                    ingredientToDelete = forecast
+                                }
                             )
                         }
                     }
@@ -192,11 +201,7 @@ fun IngredientsScreen(
             },
             onConfirm = { name, unit, category, subcategory, leadTimeDays ->
                 viewModel.addIngredient(
-                    name = name,
-                    unit = unit,
-                    category = category,
-                    subcategory = subcategory,
-                    leadTimeDays = leadTimeDays,
+                    draft = IngredientDraft(name, unit, category, subcategory, leadTimeDays),
                     onComplete = { success, message ->
                         if (success) {
                             Toast.makeText(context, "Ингредиент добавлен", Toast.LENGTH_SHORT).show()
@@ -237,7 +242,37 @@ fun IngredientsScreen(
             }
         )
     }
+    ingredientToDelete?.let { forecast ->
+        DeleteIngredientDialog(
+            state = DeleteIngredientDialogState(
+                name = forecast.name,
+                unit = forecast.unit,
+                stock = forecast.currentStock,
+                isDeleting = isDeletingIngredient,
+                errorMessage = deleteIngredientError
+            ),
+            onDismiss = {
+                ingredientToDelete = null
+                deleteIngredientError = null
+                isDeletingIngredient = false
+            },
+            onConfirm = {
+                isDeletingIngredient = true
+                deleteIngredientError = null
+                viewModel.deleteIngredient(forecast.ingredientId) { result ->
+                    isDeletingIngredient = false
+                    if (result == IngredientDeleteResult.Deleted) {
+                        Toast.makeText(context, ingredientDeleteMessage(result), Toast.LENGTH_SHORT).show()
+                        ingredientToDelete = null
+                    } else {
+                        deleteIngredientError = ingredientDeleteMessage(result)
+                    }
+                }
+            }
+        )
+    }
 }
+
 
 @Composable
 private fun AddIngredientDialog(
@@ -455,7 +490,8 @@ private fun OptionPickerDialog(
 @Composable
 private fun IngredientCard(
     forecast: IngredientForecast,
-    onSupplyClick: () -> Unit
+    onSupplyClick: () -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -517,6 +553,18 @@ private fun IngredientCard(
                     text = "Пора заказывать",
                     color = MaterialTheme.colorScheme.tertiary
                 )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                IconButton(onClick = onDeleteClick) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = DELETE_INGREDIENT_LABEL,
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
             }
         }
     }

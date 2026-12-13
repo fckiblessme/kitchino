@@ -99,4 +99,8 @@ interface ConsumptionLogDao {
         where idIngredient = :ingredientId
     """)
     suspend fun getFirstConsumptionDay(ingredientId: Long): Long?
+
+    @Query("delete from consumption_log where idIngredient = :ingredientId")
+    suspend fun deleteLogsForIngredient(ingredientId: Long)
+
 }

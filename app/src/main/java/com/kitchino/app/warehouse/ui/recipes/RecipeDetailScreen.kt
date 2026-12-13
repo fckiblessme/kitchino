@@ -39,14 +39,18 @@ import com.kitchino.app.ui.theme.StartScreenColor
 import com.kitchino.app.warehouse.data.RecipeImages
 import java.math.BigDecimal
 
+data class RecipeDetailActions(
+    val onBack: () -> Unit,
+    val onEdit: () -> Unit,
+    val onStartTraining: () -> Unit,
+    val onMakeDish: () -> Unit
+)
+
 @Composable
 fun RecipeDetailScreen(
     recipe: RecipeWithComposition,
     canEdit: Boolean,
-    onBack: () -> Unit,
-    onEdit: () -> Unit,
-    onStartTraining: () -> Unit,
-    onMakeDish: () -> Unit
+    actions: RecipeDetailActions
 ) {
     Box(
         modifier = Modifier
@@ -63,12 +67,12 @@ fun RecipeDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(onClick = onBack) {
+                TextButton(onClick = actions.onBack) {
                     Text("← К списку", color = MaterialTheme.colorScheme.onSurface)
                 }
                 Spacer(Modifier.weight(1f))
                 if (canEdit) {
-                    OutlinedButton(onClick = onEdit) {
+                    OutlinedButton(onClick = actions.onEdit) {
                         Icon(
                             imageVector = Icons.Filled.Edit,
                             contentDescription = null,
@@ -235,14 +239,14 @@ fun RecipeDetailScreen(
             Spacer(Modifier.height(24.dp))
 
             OutlinedButton(
-                onClick = onStartTraining,
+                onClick = actions.onStartTraining,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Пошаговое приготовление")
             }
             Spacer(Modifier.height(8.dp))
             Button(
-                onClick = onMakeDish,
+                onClick = actions.onMakeDish,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,

@@ -172,13 +172,19 @@ fun RecipeFilterDialog(
                                 expandedSubcategories = expandedSubcategories,
                                 availability = availability
                             ),
-                            onToggleCategory = { toggleCategory(node.name) },
-                            onToggleSubcategory = { subcategory -> toggleSubcategory(node.name, subcategory) },
-                            onToggleIngredient = { ingredientId -> toggleIngredient(node.name, ingredientId) },
-                            onToggleExpanded = { toggleCategoryExpanded(node.name) },
-                            onToggleSubcategoryExpanded = { subcategory ->
-                                toggleSubcategoryExpanded(node.name, subcategory)
-                            }
+                            actions = CategoryBlockActions(
+                                onToggleCategory = { toggleCategory(node.name) },
+                                onToggleSubcategory = { subcategory ->
+                                    toggleSubcategory(node.name, subcategory)
+                                },
+                                onToggleIngredient = { ingredientId ->
+                                    toggleIngredient(node.name, ingredientId)
+                                },
+                                onToggleExpanded = { toggleCategoryExpanded(node.name) },
+                                onToggleSubcategoryExpanded = { subcategory ->
+                                    toggleSubcategoryExpanded(node.name, subcategory)
+                                }
+                            )
                         )
                     }
                 }
@@ -289,21 +295,25 @@ private fun SectionHeader(
     }
 }
 
+private data class CategoryBlockActions(
+    val onToggleCategory: () -> Unit,
+    val onToggleSubcategory: (String) -> Unit,
+    val onToggleIngredient: (Long) -> Unit,
+    val onToggleExpanded: () -> Unit,
+    val onToggleSubcategoryExpanded: (String) -> Unit
+)
+
 @Composable
 private fun CategoryBlock(
     state: CategoryBlockState,
-    onToggleCategory: () -> Unit,
-    onToggleSubcategory: (String) -> Unit,
-    onToggleIngredient: (Long) -> Unit,
-    onToggleExpanded: () -> Unit,
-    onToggleSubcategoryExpanded: (String) -> Unit
+    actions: CategoryBlockActions
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val isWholeSelected = state.filter is CategoryFilter.WholeCategory
             FilterChip(
                 selected = isWholeSelected,
-                onClick = onToggleCategory,
+                onClick = actions.onToggleCategory,
                 enabled = isWholeSelected || state.isCategoryEnabled,
                 label = { Text(categoryLabel(state), fontSize = labelFontSize(state.node.name)) },
                 modifier = Modifier.weight(1f),
@@ -313,7 +323,7 @@ private fun CategoryBlock(
                 )
             )
             if (state.node.subcategories.isNotEmpty()) {
-                IconButton(onClick = onToggleExpanded) {
+                IconButton(onClick = actions.onToggleExpanded) {
                     Icon(
                         imageVector = if (state.isExpanded) {
                             Icons.Filled.KeyboardArrowUp
@@ -346,9 +356,9 @@ private fun CategoryBlock(
                             enabledIngredients = state.enabledIngredients
                         ),
                         isEnabled = subcategory.name in state.enabledSubcategories,
-                        onToggle = { onToggleSubcategory(subcategory.name) },
-                        onToggleExpanded = { onToggleSubcategoryExpanded(subcategory.name) },
-                        onToggleIngredient = onToggleIngredient
+                        onToggle = { actions.onToggleSubcategory(subcategory.name) },
+                        onToggleExpanded = { actions.onToggleSubcategoryExpanded(subcategory.name) },
+                        onToggleIngredient = actions.onToggleIngredient
                     )
                 }
             }
