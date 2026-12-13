@@ -23,6 +23,25 @@ object RecipeImages {
 
     fun file(context: Context, name: String): File = File(directory(context), name)
 
+    fun installDefault(context: Context, assetName: String): String? {
+        val name = assetName.substringAfterLast('/')
+        if (name.isEmpty()) return null
+        val target = file(context, name)
+        if (target.exists() && target.length() > 0L) {
+            return name
+        }
+        return try {
+            context.assets.open(assetName).use { input ->
+                target.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+            if (target.length() > 0L) name else null
+        } catch (e: IOException) {
+            null
+        }
+    }
+
     fun import(context: Context, uri: Uri): String? {
         return try {
             val bitmap = decodeScaled(context, uri) ?: return null
@@ -52,6 +71,17 @@ object RecipeImages {
             file(context, name).delete()
         } catch (e: IOException) {
         }
+    }
+
+    fun deleteOrphans(context: Context, keep: Set<String>): Int {
+        val files = directory(context).listFiles() ?: return 0
+        var removed = 0
+        for (file in files) {
+            if (!file.isFile) continue
+            if (file.name in keep) continue
+            if (file.delete()) removed += 1
+        }
+        return removed
     }
 
     private fun decodeScaled(context: Context, uri: Uri): Bitmap? {

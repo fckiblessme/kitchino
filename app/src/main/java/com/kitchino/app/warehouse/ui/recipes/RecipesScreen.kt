@@ -1,6 +1,5 @@
 package com.kitchino.app.warehouse.ui.recipes
 
-import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -164,11 +163,7 @@ fun RecipesScreen(
 
     if (showFilterDialog) {
         RecipeFilterDialog(
-            currentFilter = uiState.currentFilter,
-            dishTypes = uiState.availableDishTypes,
-            cookingTechnologies = uiState.availableCookingTechnologies,
-            ingredientCategories = uiState.availableIngredientCategories,
-            ingredientSubcategories = uiState.availableIngredientSubcategories,
+            uiState = uiState,
             onApply = { filter ->
                 onApplyFilter(filter)
                 showFilterDialog = false

@@ -1,5 +1,6 @@
 package com.kitchino.app.warehouse.ui.recipes
 
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,9 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -326,7 +324,20 @@ private fun RecipeEditorForm(
                         row.ingredientId == null,
                 callbacks = CompositionRowCallbacks(
                     onSelect = { ingredientId ->
-                        viewModel.setRowIngredient(row.rowId, ingredientId)
+                        val duplicate = uiState.composition.any { other ->
+                            other.rowId != row.rowId && other.ingredientId == ingredientId
+                        }
+                        if (duplicate) {
+                            Toast.makeText(
+                                context,
+                                "Этот ингредиент уже есть в составе",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            false
+                        } else {
+                            viewModel.setRowIngredient(row.rowId, ingredientId)
+                            true
+                        }
                     },
                     onChange = { text -> viewModel.setRowAmount(row.rowId, text) },
                     onRemove = { viewModel.removeCompositionRow(row.rowId) }
@@ -343,7 +354,11 @@ private fun RecipeEditorForm(
             )
         }
 
-        OutlinedButton(onClick = viewModel::addCompositionRow) {
+        val hasEmptyIngredientRow = uiState.composition.any { it.ingredientId == null }
+        OutlinedButton(
+            onClick = viewModel::addCompositionRow,
+            enabled = !hasEmptyIngredientRow
+        ) {
             Icon(
                 imageVector = Icons.Filled.Add,
                 contentDescription = null,
@@ -351,6 +366,14 @@ private fun RecipeEditorForm(
             )
             Spacer(Modifier.size(8.dp))
             Text("Добавить ингредиент")
+        }
+
+        if (hasEmptyIngredientRow) {
+            Text(
+                text = "Сначала выберите ингредиент в добавленной строке",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         Spacer(Modifier.height(4.dp))
@@ -378,7 +401,11 @@ private fun RecipeEditorForm(
             )
         }
 
-        OutlinedButton(onClick = viewModel::addStepRow) {
+        val hasEmptyStepRow = uiState.steps.any { it.text.isBlank() }
+        OutlinedButton(
+            onClick = viewModel::addStepRow,
+            enabled = !hasEmptyStepRow
+        ) {
             Icon(
                 imageVector = Icons.Filled.Add,
                 contentDescription = null,
@@ -386,6 +413,14 @@ private fun RecipeEditorForm(
             )
             Spacer(Modifier.size(8.dp))
             Text("Добавить шаг")
+        }
+
+        if (hasEmptyStepRow) {
+            Text(
+                text = "Сначала заполните описание последнего шага",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         val message = errorMessage(uiState.error)
@@ -454,7 +489,7 @@ private fun RecipeImageField(
             .fillMaxWidth()
             .aspectRatio(16f / 9f),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -463,7 +498,7 @@ private fun RecipeImageField(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Изображение блюда", color = Color.LightGray)
+                    Text("Изображение блюда", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedButton(onClick = onPick) {
                         Text("Добавить изображение")
                     }
@@ -499,7 +534,7 @@ private fun RecipeImageField(
                         onClick = onClear,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color.White,
-                            contentColor = Color(0xFFD32F2F)
+                            contentColor = MaterialTheme.colorScheme.error
                         )
                     ) {
                         Text("Удалить")
@@ -524,7 +559,7 @@ private fun ChoiceRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = !isStatic) { onClick() },
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
@@ -534,14 +569,14 @@ private fun ChoiceRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = label, fontSize = 12.sp, color = Color.DarkGray)
+                Text(text = label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
                     text = value.ifBlank { "Не выбрано" },
                     style = MaterialTheme.typography.bodyLarge,
                     color = when {
-                        hasError -> Color(0xFFD32F2F)
-                        value.isBlank() -> Color.DarkGray
-                        else -> Color.Black
+                        hasError -> MaterialTheme.colorScheme.error
+                        value.isBlank() -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> MaterialTheme.colorScheme.onSurface
                     }
                 )
             }
@@ -549,7 +584,7 @@ private fun ChoiceRow(
                 Icon(
                     imageVector = Icons.Filled.ArrowDropDown,
                     contentDescription = "Выбрать",
-                    tint = Color.Black
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
@@ -584,8 +619,8 @@ private fun OptionChip(
             )
         },
         colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = Color.Black,
-            selectedLabelColor = Color.White
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
         )
     )
 }
@@ -599,13 +634,13 @@ private fun ChoicePickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = {
-            Text(title, fontWeight = FontWeight.Bold, color = Color.Black)
+            Text(title, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
         },
         text = {
             if (options.isEmpty()) {
-                Text("Нет доступных вариантов", fontSize = 12.sp, color = Color.DarkGray)
+                Text("Нет доступных вариантов", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
                 ChipsGrid(
                     options = options,
@@ -619,7 +654,7 @@ private fun ChoicePickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Отмена", color = Color.DarkGray)
+                Text("Отмена", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     )
@@ -654,8 +689,8 @@ private fun ChipsGrid(
                                 )
                             },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Color.Black,
-                                selectedLabelColor = Color.White
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary
                             )
                         )
                     }
@@ -676,7 +711,7 @@ private fun choiceFontSize(length: Int) = when {
 }
 
 private data class CompositionRowCallbacks(
-    val onSelect: (Long) -> Unit,
+    val onSelect: (Long) -> Boolean,
     val onChange: (String) -> Unit,
     val onRemove: () -> Unit
 )
@@ -709,7 +744,7 @@ private fun CompositionEditorRow(
                 onClick = { pickerOpen = true },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = if (ingredientError) Color(0xFFD32F2F) else Color.Black
+                    contentColor = if (ingredientError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                 )
             ) {
                 Text(
@@ -748,12 +783,52 @@ private fun CompositionEditorRow(
             ingredients = ingredients,
             selectedId = row.ingredientId,
             onSelect = { ingredientId ->
-                callbacks.onSelect(ingredientId)
-                pickerOpen = false
+                if (callbacks.onSelect(ingredientId)) {
+                    pickerOpen = false
+                }
             },
             onDismiss = { pickerOpen = false }
         )
     }
+}
+
+private const val NO_CATEGORY = "Без категории"
+private const val NO_SUBCATEGORY = "Без подкатегории"
+
+private data class IngredientSubcategoryGroup(
+    val subcategory: String,
+    val ingredients: List<IngredientOption>
+)
+
+private data class IngredientCategoryGroup(
+    val category: String,
+    val subcategories: List<IngredientSubcategoryGroup>
+)
+
+private data class IngredientNavigation(
+    val tree: List<IngredientCategoryGroup>,
+    val category: String?,
+    val subcategory: String?
+)
+
+private fun buildIngredientTree(ingredients: List<IngredientOption>): List<IngredientCategoryGroup> {
+    return ingredients
+        .groupBy { it.category.ifBlank { NO_CATEGORY } }
+        .map { (category, items) ->
+            IngredientCategoryGroup(
+                category = category,
+                subcategories = items
+                    .groupBy { it.subcategory.ifBlank { NO_SUBCATEGORY } }
+                    .map { (subcategory, group) ->
+                        IngredientSubcategoryGroup(
+                            subcategory = subcategory,
+                            ingredients = group.sortedBy { it.name }
+                        )
+                    }
+                    .sortedBy { it.subcategory }
+            )
+        }
+        .sortedBy { it.category }
 }
 
 @Composable
@@ -767,24 +842,13 @@ private fun IngredientPickerDialog(
     var category by remember { mutableStateOf<String?>(null) }
     var subcategory by remember { mutableStateOf<String?>(null) }
 
-    val categories = remember(ingredients) {
-        ingredients.map { it.category }
-            .filter { it.isNotBlank() }
-            .distinct()
-            .sorted()
-    }
-    val subcategories = remember(ingredients, category) {
-        ingredients
-            .filter { category == null || it.category == category }
-            .map { it.subcategory }
-            .filter { it.isNotBlank() }
-            .distinct()
-            .sorted()
-    }
-    val filtered = ingredients.filter { option ->
-        (query.isBlank() || option.name.contains(query, ignoreCase = true)) &&
-                (category == null || option.category == category) &&
-                (subcategory == null || option.subcategory == subcategory)
+    val tree = remember(ingredients) { buildIngredientTree(ingredients) }
+    val searchResults = remember(ingredients, query) {
+        if (query.isBlank()) {
+            emptyList()
+        } else {
+            ingredients.filter { it.name.contains(query, ignoreCase = true) }
+        }
     }
 
     Dialog(
@@ -796,7 +860,7 @@ private fun IngredientPickerDialog(
                 .fillMaxWidth(0.94f)
                 .fillMaxHeight(0.9f),
             shape = RoundedCornerShape(20.dp),
-            color = Color.White
+            color = MaterialTheme.colorScheme.surfaceContainer
         ) {
             Column(
                 modifier = Modifier
@@ -812,11 +876,11 @@ private fun IngredientPickerDialog(
                         text = "Выбор ингредиента",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = onDismiss) {
-                        Text("Закрыть", color = Color.DarkGray)
+                        Text("Закрыть", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
 
@@ -828,66 +892,26 @@ private fun IngredientPickerDialog(
                     singleLine = true
                 )
 
-                if (categories.isNotEmpty()) {
-                    IngredientFilterChips(
-                        title = "Категория",
-                        options = categories,
-                        selected = category,
-                        onSelect = { value ->
-                            category = if (category == value) null else value
-                            subcategory = null
+                if (query.isNotBlank()) {
+                    IngredientSearchResults(
+                        modifier = Modifier.weight(1f),
+                        results = searchResults,
+                        selectedId = selectedId,
+                        onSelect = onSelect,
+                        onDismiss = onDismiss
+                    )
+                } else {
+                    IngredientBrowser(
+                        modifier = Modifier.weight(1f),
+                        navigation = IngredientNavigation(tree, category, subcategory),
+                        selectedId = selectedId,
+                        onSelect = onSelect,
+                        onDismiss = onDismiss,
+                        onNavigate = { nextCategory, nextSubcategory ->
+                            category = nextCategory
+                            subcategory = nextSubcategory
                         }
                     )
-                }
-
-                if (subcategories.isNotEmpty()) {
-                    IngredientFilterChips(
-                        title = "Подкатегория",
-                        options = subcategories,
-                        selected = subcategory,
-                        onSelect = { value ->
-                            subcategory = if (subcategory == value) null else value
-                        }
-                    )
-                }
-
-                Text(
-                    text = "Найдено: ${filtered.size}",
-                    fontSize = 12.sp,
-                    color = Color.DarkGray
-                )
-
-                Box(modifier = Modifier.weight(1f)) {
-                    if (filtered.isEmpty()) {
-                        Text(
-                            text = if (ingredients.isEmpty()) {
-                                "На складе нет ингредиентов"
-                            } else {
-                                "Ничего не найдено"
-                            },
-                            fontSize = 13.sp,
-                            color = Color.DarkGray,
-                            modifier = Modifier.align(Alignment.Center)
-                        )
-                    } else {
-                        LazyVerticalGrid(
-                            columns = GridCells.Adaptive(minSize = 150.dp),
-                            modifier = Modifier.fillMaxSize(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            items(filtered) { option ->
-                                OptionChip(
-                                    label = "${option.name}, ${option.unit}",
-                                    selected = option.id == selectedId,
-                                    onClick = {
-                                        onSelect(option.id)
-                                        onDismiss()
-                                    }
-                                )
-                            }
-                        }
-                    }
                 }
             }
         }
@@ -895,17 +919,191 @@ private fun IngredientPickerDialog(
 }
 
 @Composable
-private fun IngredientFilterChips(
-    title: String,
-    options: List<String>,
-    selected: String?,
-    onSelect: (String) -> Unit
+private fun IngredientBrowser(
+    modifier: Modifier,
+    navigation: IngredientNavigation,
+    selectedId: Long?,
+    onSelect: (Long) -> Unit,
+    onDismiss: () -> Unit,
+    onNavigate: (String?, String?) -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = title, fontSize = 12.sp, color = Color.DarkGray)
-        ChipsGrid(options = options, selected = selected, onSelect = onSelect)
+    val activeCategory = navigation.tree.firstOrNull { it.category == navigation.category }
+    val activeSubcategory = activeCategory?.subcategories
+        ?.firstOrNull { it.subcategory == navigation.subcategory }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+    ) {
+        if (navigation.category != null) {
+            PickerBreadcrumbs(
+                label = breadcrumbLabel(navigation.category, navigation.subcategory),
+                onBack = {
+                    if (navigation.subcategory == null) {
+                        onNavigate(null, null)
+                    } else {
+                        onNavigate(navigation.category, null)
+                    }
+                }
+            )
+        }
+        when {
+            activeSubcategory != null -> activeSubcategory.ingredients.forEach { option ->
+                IngredientRow(
+                    option = option,
+                    subtitle = option.unit,
+                    selected = option.id == selectedId,
+                    onClick = {
+                        onSelect(option.id)
+                        onDismiss()
+                    }
+                )
+            }
+            activeCategory != null -> activeCategory.subcategories.forEach { group ->
+                PickerRow(
+                    title = group.subcategory,
+                    subtitle = "Ингредиентов: ${group.ingredients.size}",
+                    onClick = { onNavigate(navigation.category, group.subcategory) }
+                )
+            }
+            else -> navigation.tree.forEach { group ->
+                PickerRow(
+                    title = group.category,
+                    subtitle = "Подкатегорий: ${group.subcategories.size}",
+                    onClick = { onNavigate(group.category, null) }
+                )
+            }
+        }
     }
 }
+
+@Composable
+private fun IngredientSearchResults(
+    modifier: Modifier,
+    results: List<IngredientOption>,
+    selectedId: Long?,
+    onSelect: (Long) -> Unit,
+    onDismiss: () -> Unit
+) {
+    if (results.isEmpty()) {
+        Text(
+            text = "Ничего не найдено",
+            fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = modifier
+        )
+        return
+    }
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+    ) {
+        results.forEach { option ->
+            IngredientRow(
+                option = option,
+                subtitle = "${option.category} / ${option.subcategory}",
+                selected = option.id == selectedId,
+                onClick = {
+                    onSelect(option.id)
+                    onDismiss()
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun PickerRow(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Text("›", fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun IngredientRow(
+    option: IngredientOption,
+    subtitle: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = option.name,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                }
+            )
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (selected) {
+            Text("выбрано", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@Composable
+private fun PickerBreadcrumbs(
+    label: String,
+    onBack: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onBack)
+            .padding(vertical = 8.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text("←", color = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = label,
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+private fun breadcrumbLabel(category: String?, subcategory: String?): String {
+    return when {
+        category == null -> ""
+        subcategory == null -> category
+        else -> "$category / $subcategory"
+    }
+}
+
 private data class StepRowCallbacks(
     val onTextChange: (String) -> Unit,
     val onMoveUp: () -> Unit,
@@ -996,6 +1194,10 @@ private fun validationMessage(reason: RecipeValidationError): String {
             "Количество каждого ингредиента должно быть больше нуля"
         RecipeValidationError.DUPLICATE_INGREDIENT ->
             "Один и тот же ингредиент добавлен в состав дважды"
+        RecipeValidationError.DUPLICATE_RECIPE_NAME ->
+            "Рецепт с таким названием уже есть"
+        RecipeValidationError.DUPLICATE_RECIPE ->
+            "Такой рецепт уже есть: совпадают состав и шаги"
         RecipeValidationError.UNKNOWN_INGREDIENT ->
             "Ингредиент не найден на складе, обновите список"
         RecipeValidationError.UNKNOWN_DISH_TYPE ->

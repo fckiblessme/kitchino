@@ -29,7 +29,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +64,7 @@ fun RecipeDetailScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(onClick = onBack) {
-                    Text("← К списку", color = Color.Black)
+                    Text("← К списку", color = MaterialTheme.colorScheme.onSurface)
                 }
                 Spacer(Modifier.weight(1f))
                 if (canEdit) {
@@ -102,7 +101,7 @@ fun RecipeDetailScreen(
                     "$rubles ₽ за порцию"
                 } ?: "Цена не задана",
                 fontSize = 15.sp,
-                color = Color.DarkGray
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(Modifier.height(16.dp))
@@ -122,7 +121,7 @@ fun RecipeDetailScreen(
                     if (recipe.imagePath == null) {
                         Text(
                             text = "Изображение блюда",
-                            color = Color.LightGray
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
                         AsyncImage(
