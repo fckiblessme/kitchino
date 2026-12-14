@@ -23,6 +23,12 @@
 | warehouse/data | `com.kitchino.app.warehouse.data` | Хранение ингредиентов, партий, рецептов, журнала списаний (Room), фотографии рецептов | `IngredientDao`, `IngredientBatchDao`, `RecipeDao`, `ConsumptionLogDao`, `RecipeImages` |
 | warehouse/seed | `com.kitchino.app.warehouse.data.seed` | Автозаполнение справочника из `assets/seed` при старте: ингредиенты, рецепты, фотографии, партии, цены | `RecipeSeeder.seedMissing(): SeedReport`, `SeedData` / `SeedJson.parse` |
 | warehouse/ui | `com.kitchino.app.warehouse.ui` | Экраны склада, рецептов, истории, приготовления и общий диалог фильтра | ViewModel + StateFlow, `IngredientCategoryFilterDialog`, `RecipeFilterDialog` |
+| employee/session | `com.kitchino.app.employee.domain`, `com.kitchino.app.auth` | Вход по имени и PIN, текущий сотрудник, матрица прав | `EmployeeApi`, `SessionManager`, `PermissionChecker` |
+| employee/audit | `com.kitchino.app.employee.domain`, `.ui.audit` | Запись и проверка хеш-цепочки, просмотр и экспорт журнала | `AuditApi`, `AuditChain`, `AuditLogDao` |
+| employee/management | `com.kitchino.app.employee.ui.management` | Добавление сотрудника, смена PIN, удаление | `EmployeeManagementViewModel`, `EmployeeDao` |
+| employee/training | `com.kitchino.app.employee.ui` (файлы в `ui/training`), `.domain` | Шаги приготовления, прогресс сотрудника, расчёт интервалов SM-2 | `CookingGuideViewModel`, `Sm2Scheduler`, `TrainingDao`; `TrainingApi` существует, текущая навигация его не использует |
+| employee/service | `com.kitchino.app.employee.service` | Приём строк через локальный сокет в отдельном процессе, вывод в Logcat | `AuditService`, `audit_channel`; не основной Room-журнал |
+| ui | `com.kitchino.app.dishbatch.ui` и др. | Экраны Compose | ViewModel + StateFlow |
 | employee/auth | `com.kitchino.app.employee.domain`, `com.kitchino.app.auth` | Вход по PIN, роль в сессии, проверка прав на действие | `EmployeeRepository.login(name, pin): LoginResult`, `PermissionChecker.can(role, action)`, `SessionManager` |
 | employee/audit | `com.kitchino.app.employee.domain`, `com.kitchino.app.employee.data` | Журнал действий с цепочкой хешей: добавление и проверка | `AuditChain.append(...)`, `AuditChain.verifyChain(logs): Long?`, `AuditLogDao` |
 | employee/training | `com.kitchino.app.employee.domain`, `com.kitchino.app.employee.data` | Интервальные повторения по SM-2 и прогресс шагов рецепта | `Sm2Scheduler.schedule(progress, quality, now)`, `TrainingDao` |
@@ -34,6 +40,9 @@
 
 | Контракт | Реализация | Назначение | Статус |
 |---|---|---|---|
+| `EmployeeApi` | `EmployeeApiImpl` | Текущий сотрудник и права текущей сессии | подключён через `EmployeeDependencies` |
+| `AuditApi` | `AuditApiImpl` | Запись в основной Room-журнал с хеш-цепочкой | подключён через `EmployeeDependencies` |
+| `TrainingApi` | `TrainingApiImpl` | Навигация к обучению | существует; текущий переход из рецептов выполняется напрямую |
 | `WarehouseApi` | `WarehouseApiImpl` | Списание через базу Room | работает |
 | `WarehouseApi` | `FakeWarehouseApi` | Списание в памяти без базы (демо и тест потребителя) | работает |
 | `DiscountDecisionProvider` | `ExpiryDiscountDecision` | Решение по доле остатка срока годности | работает |
@@ -60,6 +69,21 @@ employee/service: MainActivity.startService → AuditService ← AuditViewModel.
 
 `WarehouseDependencies` создаёт свойство `warehouseApi` с выведенным типом `WarehouseApiImpl`. `MainActivity` передаёт контейнер зависимостей в `AppNavHost`, где создаётся `MakeDishViewModelFactory(warehouseApi = ...)`; потребитель принимает интерфейс `WarehouseApi`. Для подмены достаточно передать `FakeWarehouseApi` в ту же фабрику — код `MakeDishViewModel` не изменяется, так как потребитель зависит от контракта, а не от конкретной реализации. `DishBatchViewModel` получает `DiscountDecisionProvider` через фабрику в `MainActivity` тем же способом.
 Модуль `employee` собирается в `EmployeeDependencies` (`MainActivity` создаёт один экземпляр): `repository`, `permissionChecker`, `sessionManager`, `employeeApi`, `auditApi`. `AuthViewModel` получает `EmployeeDao` и `EmployeeRepository` через фабрику в `AppNavHost`, `CookingGuideViewModel` — репозиторий, `WarehouseApi` и функцию загрузки шагов `loadSteps`, поэтому подмена `WarehouseApi` на `FakeWarehouseApi` не меняет код экрана приготовления.
+
+## Связи и точка сборки employee
+
+`EmployeeDependencies` создаёт `EmployeeRepository`, `SessionManager`, `PermissionChecker`, `EmployeeApiImpl` и `AuditApiImpl`. `AppNavHost` передаёт вошедшего сотрудника в общую сессию и собирает экраны сотрудников, аудита и пошагового приготовления.
+
+```text
+AuthViewModel → EmployeeRepository.login → EmployeeDao, PinHasher, AuditChain, AuditLogDao
+AppNavHost → SessionManager → EmployeeApiImpl → PermissionChecker
+EmployeeManagementViewModel → EmployeeDao, AuditApi
+AuditViewModel → AuditLogDao, EmployeeDao, SessionManager, PermissionChecker, AuditChain
+CookingGuideViewModel → EmployeeRepository, Sm2Scheduler, WarehouseApi, загрузка шагов рецепта
+AuditViewModel → локальный сокет audit_channel → AuditService (:audit_process) → Logcat
+```
+
+Контракт `TrainingApi` не используется текущим переходом из рецептов: `AppNavHost` вызывает навигацию напрямую. Основной аудит в Room и диагностический сокет — разные каналы. Подробности, матрица прав и ограничения: [EMPLOYEE.md](EMPLOYEE.md).
 
 ## Границы
 
