@@ -38,7 +38,7 @@ Kotlin, Jetpack Compose / Material 3, Coroutines / Flow, Room. Одна база
 
 ```bash
 ./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest --tests 'com.kitchino.app.dishbatch.domain.*' --tests 'com.kitchino.app.dishbatch.data.*' --tests 'com.kitchino.app.dishbatch.ui.*' --tests 'com.kitchino.app.warehouse.domain.*' --tests 'com.kitchino.app.warehouse.data.*' --tests 'com.kitchino.app.warehouse.ui.*' --tests 'com.kitchino.app.employee.domain.PermissionCheckerTest' --tests 'com.kitchino.app.audit.*'
+./gradlew :app:testDebugUnitTest --tests 'com.kitchino.app.dishbatch.domain.*' --tests 'com.kitchino.app.dishbatch.data.*' --tests 'com.kitchino.app.dishbatch.ui.*' --tests 'com.kitchino.app.warehouse.domain.*' --tests 'com.kitchino.app.warehouse.data.*' --tests 'com.kitchino.app.warehouse.ui.*' --tests 'com.kitchino.app.employee.domain.*' --tests 'com.kitchino.app.audit.*'
 ```
 
 Количество тестов не фиксируется в README: результат конкретного запуска смотрите в JUnit XML и `app/build/reports/tests/testDebugUnitTest/index.html`. Полные `build` / `test` могут включать эксперименты и диагностику, изменяющие сохранённые отчёты. Результат CI проверяется по журналу на конкретном SHA, не по наличию описания конвейера.
