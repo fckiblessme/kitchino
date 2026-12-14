@@ -24,7 +24,7 @@ internal fun formatBatchPrice(priceKopecks: Long?,
         BigDecimal.valueOf(kopecks, 2).toPlainString().replace('.', ',')
     val percent = appliedDiscountPercent
     if (percent == null || percent == 0.0){
-        return "Цена: ${rubles(priceKopecks)} Р за порцию"
+        return "Цена: ${rubles(priceKopecks)} ₽ за порцию"
     }
 
     if(!percent.isFinite() || percent < 0 || percent > 100){
@@ -33,6 +33,6 @@ internal fun formatBatchPrice(priceKopecks: Long?,
 
     val discountedKopecks = calculateBatchUnitPrice(priceKopecks, percent) ?: return "Некорректная цена или скидка"
 
-    return "Со скидкой: ${rubles(discountedKopecks)} Р за порцию\n" +
-            "Без скидки: ${rubles(priceKopecks)} Р"
+    return "Со скидкой: ${rubles(discountedKopecks)} ₽ за порцию\n" +
+            "Без скидки: ${rubles(priceKopecks)} ₽"
 }

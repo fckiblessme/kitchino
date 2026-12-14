@@ -3,6 +3,7 @@ package com.kitchino.app.dishbatch.data
 import androidx.room.withTransaction
 import com.kitchino.app.core.contracts.AuditApi
 import com.kitchino.app.data.AppDatabase
+import com.kitchino.app.dishbatch.domain.DiscountPercent
 
 /** Сохраняет решение, актуальную партию и основной журнал одной транзакцией Room. */
 class BatchDecisionStore(
@@ -28,7 +29,7 @@ class BatchDecisionStore(
                         "Нельзя применить скидку к просроченному блюду. Спишите его"
                     }
                     val percent = decision.discountPercent
-                    require(percent != null && percent.isFinite() && percent in 0.0..100.0) {
+                    require(percent != null && percent.isFinite() && percent in 0.0..DiscountPercent.MAX) {
                         "Некорректная скидка"
                     }
                     Status.WITH_SALE

@@ -15,6 +15,14 @@ class BatchPriceTextTest {
     }
 
     @Test
+    fun `discounted price uses ruble sign for both amounts`() {
+        assertEquals(
+            "Со скидкой: 200,40 ₽ за порцию\nБез скидки: 250,50 ₽",
+            formatBatchPrice(25050L, 20.0)
+        )
+    }
+
+    @Test
     fun `whole rubles retain two decimal places`() {
         assertEquals("Цена: 250,00 ₽ за порцию", formatBatchPrice(25000L))
     }
