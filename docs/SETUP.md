@@ -70,7 +70,7 @@ macOS / Linux:
 
 ```bash
 ./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest --tests 'com.kitchino.app.dishbatch.domain.*' --tests 'com.kitchino.app.dishbatch.data.*' --tests 'com.kitchino.app.dishbatch.ui.*'
+./gradlew :app:testDebugUnitTest --tests 'com.kitchino.app.dishbatch.domain.*' --tests 'com.kitchino.app.dishbatch.data.*' --tests 'com.kitchino.app.dishbatch.ui.*'  --tests 'com.kitchino.app.employee.*'
 ```
 
 Windows: замените `./gradlew` на `.\gradlew.bat`. Другие обычные наборы перечислены в README. Полный `test` / `build` включает диагностические и экспериментальные тесты: часть из них записывает файлы в `docs/`. Не запускайте их ради простой проверки сборки или скриншота.
