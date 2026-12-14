@@ -17,6 +17,8 @@ data class HistoryRow(
     val timestamp: Long,
     val ingredientName: String,
     val unit: String,
+    val category: String,
+    val subcategory: String,
     val signedAmount: Double,
     val reason: String,
     val employeeName: String?,
@@ -40,6 +42,8 @@ interface ConsumptionLogDao {
                cl.timestamp as timestamp,
                i.name as ingredientName,
                i.unit as unit,
+               i.category as category,
+               i.subcategory as subcategory,
                (-1.0 * cl.amount) as signedAmount,
                cl.reason as reason,
                e.name as employeeName,
@@ -54,6 +58,8 @@ interface ConsumptionLogDao {
                b.receivedAt as timestamp,
                i.name as ingredientName,
                i.unit as unit,
+               i.category as category,
+               i.subcategory as subcategory,
                b.initialVolume as signedAmount,
                'supply' as reason,
                null as employeeName,
@@ -93,4 +99,8 @@ interface ConsumptionLogDao {
         where idIngredient = :ingredientId
     """)
     suspend fun getFirstConsumptionDay(ingredientId: Long): Long?
+
+    @Query("delete from consumption_log where idIngredient = :ingredientId")
+    suspend fun deleteLogsForIngredient(ingredientId: Long)
+
 }

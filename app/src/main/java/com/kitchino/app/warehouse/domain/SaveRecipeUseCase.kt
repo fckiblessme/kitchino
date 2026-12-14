@@ -10,7 +10,9 @@ import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeStepEntity
 import kotlin.collections.map
+import kotlin.math.roundToLong
 
+private const val AMOUNT_SCALE = 1000.0
 
 enum class RecipeValidationError {
     EMPTY_NAME,
@@ -23,7 +25,9 @@ enum class RecipeValidationError {
     UNKNOWN_DISH_TYPE,
     UNKNOWN_TECHNOLOGY,
     TECHNOLOGY_NOT_ALLOWED,
-    NO_STEPS
+    NO_STEPS,
+    DUPLICATE_RECIPE_NAME,
+    DUPLICATE_RECIPE
 }
 
 sealed interface SaveRecipeResult {
@@ -56,6 +60,11 @@ class SaveRecipeUseCase(
         val unknownIngredient = findUnknownIngredient(draft.composition)
         if (unknownIngredient != null) {
             return SaveRecipeResult.Invalid(RecipeValidationError.UNKNOWN_INGREDIENT)
+        }
+
+        val duplicate = findDuplicate(draft)
+        if (duplicate != null) {
+            return SaveRecipeResult.Invalid(duplicate)
         }
 
         val savedId: Long? = database.withTransaction {
@@ -134,6 +143,52 @@ class SaveRecipeUseCase(
             Log.e("WarehouseDiag", "Аудит не записан: ${e.message}")
         }
     }
+
+    private suspend fun findDuplicate(draft: RecipeDraft): RecipeValidationError? {
+        val recipeDao = database.returnRecipeDao()
+        val title = draft.attributes.dishName.trim().lowercase()
+        val others = recipeDao.getAllRecipesOnce().filter { it.idRecipe != draft.id }
+        if (others.isEmpty()) {
+            return null
+        }
+        if (others.any { it.dishName.trim().lowercase() == title }) {
+            return RecipeValidationError.DUPLICATE_RECIPE_NAME
+        }
+        val draftComposition = draftCompositionSignature(draft.composition)
+        val draftSteps = draftStepsSignature(draft.steps)
+        for (other in others) {
+            if (compositionSignature(recipeDao.getRecipeComposition(other.idRecipe)) != draftComposition) {
+                continue
+            }
+            if (stepsSignature(recipeDao.getRecipeSteps(other.idRecipe)) != draftSteps) {
+                continue
+            }
+            return RecipeValidationError.DUPLICATE_RECIPE
+        }
+        return null
+    }
+
+    private fun compositionSignature(rows: List<RecipeIngredientEntity>): List<Pair<Long, Long>> {
+        return rows
+            .map { row -> row.idIngredient to amountKey(row.amountPerUnit) }
+            .sortedBy { pair -> pair.first }
+    }
+
+    private fun draftCompositionSignature(rows: List<RecipeCompositionDraft>): List<Pair<Long, Long>> {
+        return rows
+            .map { row -> row.ingredientId to amountKey(row.amountPerUnit) }
+            .sortedBy { pair -> pair.first }
+    }
+
+    private fun stepsSignature(rows: List<RecipeStepEntity>): List<String> {
+        return rows.sortedBy { it.stepNumber }.map { it.text.trim() }
+    }
+
+    private fun draftStepsSignature(rows: List<RecipeStepDraft>): List<String> {
+        return rows.map { it.text.trim() }.filter { it.isNotEmpty() }
+    }
+
+    private fun amountKey(amount: Double): Long = (amount * AMOUNT_SCALE).roundToLong()
 
     private suspend fun validateReference(attributes: RecipeAttributes): RecipeValidationError? {
         val dishType = attributes.category.trim()

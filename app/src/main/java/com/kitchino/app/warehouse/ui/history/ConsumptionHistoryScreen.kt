@@ -16,6 +16,10 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,7 +31,13 @@ import com.kitchino.app.warehouse.domain.REASON_EXPIRED
 import com.kitchino.app.warehouse.domain.REASON_SUPPLY
 import com.kitchino.app.warehouse.domain.formatSignedQuantity
 import com.kitchino.app.warehouse.domain.reasonLabel
+import com.kitchino.app.warehouse.ui.components.CategoryFilterNode
+import com.kitchino.app.warehouse.ui.components.IngredientCategoryFilterDialog
+import com.kitchino.app.warehouse.ui.components.IngredientCategorySelection
+import com.kitchino.app.warehouse.ui.components.IngredientFilterButton
+import com.kitchino.app.warehouse.ui.components.IngredientFilterDialogState
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -35,6 +45,10 @@ private const val KIND_SUPPLY = 0
 
 @Composable
 fun ConsumptionHistoryScreen(rows: List<HistoryRow>) {
+    var selection by remember { mutableStateOf(IngredientCategorySelection()) }
+    var selectedDayStart by remember { mutableStateOf<Long?>(null) }
+    var showFilterDialog by remember { mutableStateOf(false) }
+
     if (rows.isEmpty()) {
         Box(
             modifier = Modifier
@@ -50,17 +64,102 @@ fun ConsumptionHistoryScreen(rows: List<HistoryRow>) {
         return
     }
 
-    LazyColumn(
+    val tree = remember(rows) { buildHistoryTree(rows) }
+    val visibleRows = rows.filter { row ->
+        (selectedDayStart == null || dayStart(row.timestamp) == selectedDayStart) &&
+                selection.matches(row.category, row.subcategory)
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(rows, key = { "${it.kind}-${it.rowId}" }) { row ->
-            HistoryCard(row)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            IngredientFilterButton(
+                isActive = !selection.isEmpty() || selectedDayStart != null,
+                onClick = { showFilterDialog = true }
+            )
+        }
+
+        if (visibleRows.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Не найдено",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(visibleRows, key = { "${it.kind}-${it.rowId}" }) { row ->
+                    HistoryCard(row)
+                }
+            }
         }
     }
+
+    if (showFilterDialog) {
+        IngredientCategoryFilterDialog(
+            state = IngredientFilterDialogState(
+                title = "Фильтрация истории",
+                tree = tree,
+                selection = selection,
+                enabledCategories = rows.map { it.category }.filter { it.isNotEmpty() }.toSet(),
+                enabledSubcategories = rows
+                    .filter { it.category.isNotEmpty() && it.subcategory.isNotEmpty() }
+                    .map { it.category to it.subcategory }
+                    .toSet(),
+                isDateEnabled = true,
+                selectedDayStart = selectedDayStart
+            ),
+            onApply = { result ->
+                selection = result.selection
+                selectedDayStart = result.selectedDayStart
+                showFilterDialog = false
+            },
+            onDismiss = { showFilterDialog = false }
+        )
+    }
+}
+
+private fun dayStart(millis: Long): Long {
+    val calendar = Calendar.getInstance()
+    calendar.timeInMillis = millis
+    calendar.set(Calendar.HOUR_OF_DAY, 0)
+    calendar.set(Calendar.MINUTE, 0)
+    calendar.set(Calendar.SECOND, 0)
+    calendar.set(Calendar.MILLISECOND, 0)
+    return calendar.timeInMillis
+}
+
+private fun buildHistoryTree(rows: List<HistoryRow>): List<CategoryFilterNode> {
+    return rows
+        .filter { it.category.isNotEmpty() }
+        .groupBy { it.category }
+        .map { (category, items) ->
+            CategoryFilterNode(
+                name = category,
+                subcategories = items
+                    .map { it.subcategory }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .sorted()
+            )
+        }
+        .sortedBy { it.name }
 }
 
 @Composable

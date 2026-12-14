@@ -71,7 +71,7 @@ class AuditViewModel(
                 writer.println(message)
                 writer.close()
                 socket.close()
-            } catch (e: Exception) {
+            } catch (e: IOException) {
                 e.printStackTrace()
             }
         }

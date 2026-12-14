@@ -64,4 +64,12 @@ interface RecipeDao {
     @Query("UPDATE recipe SET priceKopecks = :priceKopecks WHERE idRecipe = :recipeId")
     suspend fun updateRecipePrice(recipeId: Long, priceKopecks: Long): Int
 
+    @Query("""
+        select r.dishName from recipe r
+        join recipe_ingredient ri on ri.idRecipe = r.idRecipe
+        where ri.idIngredient = :ingredientId
+        order by r.dishName
+    """)
+    suspend fun dishNamesUsingIngredient(ingredientId: Long): List<String>
+
 }

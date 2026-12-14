@@ -9,8 +9,10 @@ import com.kitchino.app.employee.data.Role
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import com.kitchino.app.employee.data.repository.EmployeeRepository
+import com.kitchino.app.employee.domain.LoginResult
 
-class AuthViewModel(private val dao: EmployeeDao) : ViewModel() {
+class AuthViewModel(private val dao: EmployeeDao, private val repository: EmployeeRepository) : ViewModel() {
     sealed class State {
         object Idle: State()
         object Loading: State()
@@ -26,17 +28,12 @@ class AuthViewModel(private val dao: EmployeeDao) : ViewModel() {
     // Вход
     fun login(name: String, pin: String) = viewModelScope.launch {
         _state.value = State.Loading
-        try{
-            val user = dao.findByName(name)
-            if (user == null) {
-                _state.value = State.Error("Сотрудник не найден")
-                return@launch
+        try {
+            _state.value = when (val result = repository.login(name, pin)) {
+                is LoginResult.Success -> State.LoggedIn(result.employee)
+                LoginResult.NotFound -> State.Error("Сотрудник не найден")
+                LoginResult.WrongPin -> State.Error("Неверный PIN")
             }
-            if(!PinHasher.verify(pin, user.pinHash)) {
-                _state.value = State.Error("Неверный PIN")
-                return@launch
-            }
-            _state.value = State.LoggedIn(user)
         } catch (e: Exception) {
             _state.value = State.Error(e.message ?: "Ошибка")
         }

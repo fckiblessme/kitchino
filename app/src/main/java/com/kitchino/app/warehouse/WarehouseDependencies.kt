@@ -6,6 +6,7 @@ import com.kitchino.app.data.AppDatabase
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
 import com.kitchino.app.warehouse.domain.ConsumeIngredientsUseCase
 import com.kitchino.app.warehouse.domain.ConsumptionReportWriter
+import com.kitchino.app.warehouse.domain.DeleteIngredientUseCase
 import com.kitchino.app.warehouse.domain.DeleteRecipeUseCase
 import com.kitchino.app.warehouse.domain.ForecastUseCase
 import com.kitchino.app.warehouse.domain.SaveRecipeUseCase
@@ -67,6 +68,12 @@ class WarehouseDependencies(
     )
 
     val deleteRecipeUseCase: DeleteRecipeUseCase = DeleteRecipeUseCase(
+        database = database,
+        employeeApi = employeeApi,
+        auditApi = auditApi
+    )
+
+    val deleteIngredientUseCase: DeleteIngredientUseCase = DeleteIngredientUseCase(
         database = database,
         employeeApi = employeeApi,
         auditApi = auditApi

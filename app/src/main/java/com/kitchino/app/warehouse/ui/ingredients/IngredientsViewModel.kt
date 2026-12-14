@@ -4,13 +4,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.kitchino.app.warehouse.data.entity.IngredientBatchEntity
+import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
+import com.kitchino.app.warehouse.domain.DeleteIngredientUseCase
 import com.kitchino.app.warehouse.domain.ForecastUseCase
+import com.kitchino.app.warehouse.domain.IngredientDeleteResult
 import com.kitchino.app.warehouse.domain.IngredientForecast
 import com.kitchino.app.warehouse.domain.WarehouseLimits
 import com.kitchino.app.warehouse.domain.WriteOffExpiredUseCase
 import com.kitchino.app.warehouse.domain.formatQuantity
 import com.kitchino.app.warehouse.domain.maxStockFor
+import com.kitchino.app.warehouse.ui.components.CategoryFilterNode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,10 +26,25 @@ import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
 private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5000L
+private const val MAX_LEAD_TIME_DAYS = 60
+
+private enum class UnitFamily {
+    MASS,
+    VOLUME,
+    PIECE
+}
+
+data class IngredientCategoryRef(
+    val category: String,
+    val subcategory: String
+)
 
 data class IngredientsUiState(
     val isLoading: Boolean = true,
     val forecasts: List<IngredientForecast> = emptyList(),
+    val categories: Map<Long, IngredientCategoryRef> = emptyMap(),
+    val ingredientTree: List<CategoryFilterNode> = emptyList(),
+    val unitsByCategory: Map<String, List<String>> = emptyMap(),
     val errorMessage: String? = null
 )
 
@@ -38,7 +57,8 @@ class IngredientsViewModel(
     private val repository: WarehouseRepository,
     private val forecastUseCase: ForecastUseCase,
     private val writeOffExpired: WriteOffExpiredUseCase? = null,
-    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT
+    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT,
+    private val deleteIngredientUseCase: DeleteIngredientUseCase
 ) : ViewModel() {
 
     private val _refreshTrigger = MutableStateFlow(0L)
@@ -53,6 +73,14 @@ class IngredientsViewModel(
         IngredientsUiState(
             isLoading = false,
             forecasts = forecasts,
+            categories = ingredients.associate { ingredient ->
+                ingredient.idIngredient to IngredientCategoryRef(
+                    ingredient.category,
+                    ingredient.subcategory
+                )
+            },
+            ingredientTree = buildCategoryTree(ingredients),
+            unitsByCategory = buildUnitsByCategory(ingredients),
             errorMessage = null
         )
     }.stateIn(
@@ -73,6 +101,82 @@ class IngredientsViewModel(
 
     fun clearSupplyState() {
         _supplyState.value = SupplyState()
+    }
+
+    fun addIngredient(
+        draft: IngredientDraft,
+        onComplete: (Boolean, String?) -> Unit
+    ) {
+        val trimmedName = draft.name.trim()
+        val trimmedUnit = draft.unit.trim()
+        val trimmedCategory = draft.category.trim()
+        if (trimmedName.isEmpty()) {
+            onComplete(false, "Введите название ингредиента")
+            return
+        }
+        if (trimmedUnit.isEmpty()) {
+            onComplete(false, "Выберите единицу измерения")
+            return
+        }
+        if (trimmedCategory.isEmpty()) {
+            onComplete(false, "Выберите категорию")
+            return
+        }
+        if (draft.leadTimeDays < 0 || draft.leadTimeDays > MAX_LEAD_TIME_DAYS) {
+            onComplete(false, "Срок поставки - от 0 до $MAX_LEAD_TIME_DAYS дней")
+            return
+        }
+        viewModelScope.launch {
+            try {
+                val ingredients = repository.getAllIngredients()
+                val duplicate = ingredients.any { ingredient ->
+                    ingredient.name.trim().equals(trimmedName, ignoreCase = true)
+                }
+                if (duplicate) {
+                    onComplete(false, "Ингредиент с таким названием уже есть")
+                    return@launch
+                }
+                val allowedFamilies = familiesForCategory(ingredients, trimmedCategory)
+                val requestedFamily = unitFamily(trimmedUnit)
+                if (allowedFamilies.isNotEmpty() &&
+                    requestedFamily != null &&
+                    requestedFamily !in allowedFamilies
+                ) {
+                    val allowed = unitsForFamilies(allowedFamilies).joinToString(", ")
+                    onComplete(
+                        false,
+                        "Категория «$trimmedCategory» измеряется в $allowed — «$trimmedUnit» не подходит"
+                    )
+                    return@launch
+                }
+                repository.insertIngredient(
+                    IngredientEntity(
+                        name = trimmedName,
+                        unit = trimmedUnit,
+                        leadTimeDays = draft.leadTimeDays,
+                        category = trimmedCategory,
+                        subcategory = draft.subcategory.trim()
+                    )
+                )
+                _refreshTrigger.value = _refreshTrigger.value + 1
+                onComplete(true, null)
+            } catch (e: android.database.SQLException) {
+                onComplete(false, e.message ?: "Не удалось добавить ингредиент")
+            }
+        }
+    }
+
+    fun deleteIngredient(
+        ingredientId: Long,
+        onComplete: (IngredientDeleteResult) -> Unit
+    ) {
+        viewModelScope.launch {
+            val result = deleteIngredientUseCase.execute(ingredientId)
+            if (result == IngredientDeleteResult.Deleted) {
+                _refreshTrigger.value = _refreshTrigger.value + 1
+            }
+            onComplete(result)
+        }
     }
 
     fun supplyIngredient(
@@ -134,17 +238,84 @@ class IngredientsViewModel(
     }
 }
 
+private fun unitFamily(unit: String): UnitFamily? {
+    return when (unit.trim().lowercase()) {
+        "г", "гр", "грамм", "граммы", "кг", "килограмм", "килограммы" -> UnitFamily.MASS
+        "мл", "миллилитр", "миллилитры", "л", "литр", "литры" -> UnitFamily.VOLUME
+        "шт", "штука", "штуки", "штук" -> UnitFamily.PIECE
+        else -> null
+    }
+}
+
+private fun unitsOf(family: UnitFamily): List<String> {
+    return when (family) {
+        UnitFamily.MASS -> listOf("г")
+        UnitFamily.VOLUME -> listOf("мл")
+        UnitFamily.PIECE -> listOf("шт")
+    }
+}
+
+private fun familiesForCategory(
+    ingredients: List<IngredientEntity>,
+    category: String
+): Set<UnitFamily> {
+    return ingredients
+        .filter { it.category.trim().equals(category.trim(), ignoreCase = true) }
+        .mapNotNull { unitFamily(it.unit) }
+        .toSet()
+}
+
+private fun unitsForFamilies(families: Set<UnitFamily>): List<String> {
+    return families.flatMap(::unitsOf).distinct().sorted()
+}
+
+private fun buildUnitsByCategory(ingredients: List<IngredientEntity>): Map<String, List<String>> {
+    return ingredients
+        .filter { it.category.isNotEmpty() }
+        .map { it.category }
+        .distinct()
+        .associateWith { category ->
+            unitsForFamilies(familiesForCategory(ingredients, category))
+        }
+}
+
+private fun buildCategoryTree(ingredients: List<IngredientEntity>): List<CategoryFilterNode> {
+    return ingredients
+        .filter { it.category.isNotEmpty() }
+        .groupBy { it.category }
+        .map { (category, items) ->
+            CategoryFilterNode(
+                name = category,
+                subcategories = items
+                    .map { it.subcategory }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .sorted()
+            )
+        }
+        .sortedBy { it.name }
+}
+
 class IngredientsViewModelFactory(
     private val repository: WarehouseRepository,
     private val forecastUseCase: ForecastUseCase,
     private val writeOffExpired: WriteOffExpiredUseCase? = null,
-    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT
+    private val limits: WarehouseLimits = WarehouseLimits.DEFAULT,
+    private val deleteIngredientUseCase: DeleteIngredientUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(IngredientsViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return IngredientsViewModel(repository, forecastUseCase, writeOffExpired, limits) as T
+            return IngredientsViewModel(repository, forecastUseCase, writeOffExpired, limits, deleteIngredientUseCase) as T
         }
         throw IllegalArgumentException("Неизвестный класс ViewModel: ${modelClass.name}")
     }
 }
+
+data class IngredientDraft(
+    val name: String,
+    val unit: String,
+    val category: String,
+    val subcategory: String,
+    val leadTimeDays: Int
+)

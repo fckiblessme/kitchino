@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "audit_log")
-class AuditLogEntity (
+data class AuditLogEntity (
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val timestamp: Long = 0,

@@ -2,12 +2,14 @@ package com.kitchino.app.warehouse.ui.ingredients
 
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,6 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -24,6 +28,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,10 +46,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kitchino.app.ui.theme.StartScreenColor
+import com.kitchino.app.warehouse.domain.IngredientDeleteResult
 import com.kitchino.app.warehouse.domain.IngredientForecast
 import com.kitchino.app.warehouse.domain.formatQuantity
 import com.kitchino.app.warehouse.domain.maxStockFor
+import com.kitchino.app.warehouse.ui.components.CategoryFilterNode
+import com.kitchino.app.warehouse.ui.components.IngredientCategoryFilterDialog
+import com.kitchino.app.warehouse.ui.components.IngredientCategorySelection
+import com.kitchino.app.warehouse.ui.components.IngredientFilterButton
+import com.kitchino.app.warehouse.ui.components.IngredientFilterDialogState
+
+private val FALLBACK_UNITS = listOf("г", "мл", "шт")
+
+private enum class AddIngredientField {
+    UNIT,
+    CATEGORY,
+    SUBCATEGORY
+}
 
 @Composable
 fun IngredientsScreen(
@@ -54,6 +72,13 @@ fun IngredientsScreen(
     val supplyState by viewModel.supplyState.collectAsState()
     val context = LocalContext.current
     var ingredientToSupply by remember { mutableStateOf<IngredientForecast?>(null) }
+    var selection by remember { mutableStateOf(IngredientCategorySelection()) }
+    var showFilterDialog by remember { mutableStateOf(false) }
+    var ingredientToDelete by remember { mutableStateOf<IngredientForecast?>(null) }
+    var isDeletingIngredient by remember { mutableStateOf(false) }
+    var deleteIngredientError by remember { mutableStateOf<String?>(null) }
+    var showAddDialog by remember { mutableStateOf(false) }
+    var addError by remember { mutableStateOf<String?>(null) }
 
     Box(
         modifier = Modifier
@@ -65,6 +90,37 @@ fun IngredientsScreen(
                 .fillMaxSize()
                 .padding(16.dp)
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(
+                    onClick = {
+                        addError = null
+                        showAddDialog = true
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Add,
+                        contentDescription = "Новый ингредиент",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                IngredientFilterButton(
+                    isActive = !selection.isEmpty(),
+                    onClick = { showFilterDialog = true }
+                )
+            }
+
+            val visibleForecasts = uiState.forecasts.filter { forecast ->
+                val categoryRef = uiState.categories[forecast.ingredientId]
+                selection.matches(
+                    categoryRef?.category.orEmpty(),
+                    categoryRef?.subcategory.orEmpty()
+                )
+            }
+
             when {
                 uiState.isLoading -> {
                     Box(
@@ -82,21 +138,82 @@ fun IngredientsScreen(
                         Text("На складе пока ничего нет", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+                visibleForecasts.isEmpty() -> {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Не найдено", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 else -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        items(uiState.forecasts) { forecast ->
+                        items(visibleForecasts) { forecast ->
                             IngredientCard(
                                 forecast = forecast,
-                                onSupplyClick = { ingredientToSupply = forecast }
+                                onSupplyClick = { ingredientToSupply = forecast },
+                                onDeleteClick = {
+                                    deleteIngredientError = null
+                                    ingredientToDelete = forecast
+                                }
                             )
                         }
                     }
                 }
             }
         }
+    }
+
+    if (showFilterDialog) {
+        IngredientCategoryFilterDialog(
+            state = IngredientFilterDialogState(
+                title = "Фильтрация склада",
+                tree = uiState.ingredientTree,
+                selection = selection,
+                enabledCategories = uiState.forecasts
+                    .mapNotNull { uiState.categories[it.ingredientId] }
+                    .map { it.category }
+                    .toSet(),
+                enabledSubcategories = uiState.forecasts
+                    .mapNotNull { uiState.categories[it.ingredientId] }
+                    .map { it.category to it.subcategory }
+                    .toSet()
+            ),
+            onApply = { result ->
+                selection = result.selection
+                showFilterDialog = false
+            },
+            onDismiss = { showFilterDialog = false }
+        )
+    }
+
+    if (showAddDialog) {
+        AddIngredientDialog(
+            unitsByCategory = uiState.unitsByCategory,
+            categories = uiState.ingredientTree,
+            errorMessage = addError,
+            onDismiss = {
+                showAddDialog = false
+                addError = null
+            },
+            onConfirm = { name, unit, category, subcategory, leadTimeDays ->
+                viewModel.addIngredient(
+                    draft = IngredientDraft(name, unit, category, subcategory, leadTimeDays),
+                    onComplete = { success, message ->
+                        if (success) {
+                            Toast.makeText(context, "Ингредиент добавлен", Toast.LENGTH_SHORT).show()
+                            addError = null
+                            showAddDialog = false
+                        } else {
+                            addError = message ?: "Не удалось добавить ингредиент"
+                        }
+                    }
+                )
+            }
+        )
     }
 
     ingredientToSupply?.let { forecast ->
@@ -125,12 +242,256 @@ fun IngredientsScreen(
             }
         )
     }
+    ingredientToDelete?.let { forecast ->
+        DeleteIngredientDialog(
+            state = DeleteIngredientDialogState(
+                name = forecast.name,
+                unit = forecast.unit,
+                stock = forecast.currentStock,
+                isDeleting = isDeletingIngredient,
+                errorMessage = deleteIngredientError
+            ),
+            onDismiss = {
+                ingredientToDelete = null
+                deleteIngredientError = null
+                isDeletingIngredient = false
+            },
+            onConfirm = {
+                isDeletingIngredient = true
+                deleteIngredientError = null
+                viewModel.deleteIngredient(forecast.ingredientId) { result ->
+                    isDeletingIngredient = false
+                    if (result == IngredientDeleteResult.Deleted) {
+                        Toast.makeText(context, ingredientDeleteMessage(result), Toast.LENGTH_SHORT).show()
+                        ingredientToDelete = null
+                    } else {
+                        deleteIngredientError = ingredientDeleteMessage(result)
+                    }
+                }
+            }
+        )
+    }
+}
+
+
+@Composable
+private fun AddIngredientDialog(
+    unitsByCategory: Map<String, List<String>>,
+    categories: List<CategoryFilterNode>,
+    errorMessage: String?,
+    onDismiss: () -> Unit,
+    onConfirm: (String, String, String, String, Int) -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("") }
+    var subcategory by remember { mutableStateOf("") }
+    var leadTimeText by remember { mutableStateOf("0") }
+    var openField by remember { mutableStateOf<AddIngredientField?>(null) }
+
+    val subcategoryOptions = categories
+        .firstOrNull { it.name == category }
+        ?.subcategories
+        .orEmpty()
+    val unitOptions = unitsByCategory[category]
+        ?.takeIf { it.isNotEmpty() }
+        ?: FALLBACK_UNITS
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        title = {
+            Text(
+                text = "Новый ингредиент",
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { input -> name = input.take(60) },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Название") },
+                    singleLine = true
+                )
+                PickerField(
+                    label = "Категория",
+                    value = category,
+                    enabled = true,
+                    onClick = { openField = AddIngredientField.CATEGORY }
+                )
+                PickerField(
+                    label = "Подкатегория",
+                    value = subcategory,
+                    enabled = category.isNotBlank(),
+                    onClick = { openField = AddIngredientField.SUBCATEGORY }
+                )
+                PickerField(
+                    label = "Единица измерения",
+                    value = unit,
+                    enabled = category.isNotBlank(),
+                    onClick = { openField = AddIngredientField.UNIT }
+                )
+                OutlinedTextField(
+                    value = leadTimeText,
+                    onValueChange = { input -> leadTimeText = input.filter { it.isDigit() }.take(2) },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Срок поставки, дней") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true
+                )
+                Text(
+                    text = "Срок поставки: если запаса хватит меньше — «Пора заказывать»",
+                    fontSize = 11.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (errorMessage != null) {
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onConfirm(
+                        name,
+                        unit,
+                        category,
+                        subcategory,
+                        leadTimeText.toIntOrNull() ?: 0
+                    )
+                },
+                enabled = name.isNotBlank() && unit.isNotBlank() && category.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
+            ) {
+                Text("Добавить")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Отмена", color = MaterialTheme.colorScheme.primary)
+            }
+        }
+    )
+
+    when (openField) {
+        AddIngredientField.CATEGORY -> OptionPickerDialog(
+            title = "Категория",
+            options = categories.map { it.name },
+            onSelect = { value ->
+                category = value
+                subcategory = ""
+                unit = ""
+            },
+            onDismiss = { openField = null }
+        )
+        AddIngredientField.SUBCATEGORY -> OptionPickerDialog(
+            title = "Подкатегория",
+            options = subcategoryOptions,
+            onSelect = { value -> subcategory = value },
+            onDismiss = { openField = null }
+        )
+        AddIngredientField.UNIT -> OptionPickerDialog(
+            title = "Единица измерения",
+            options = unitOptions,
+            onSelect = { value -> unit = value },
+            onDismiss = { openField = null }
+        )
+        null -> Unit
+    }
+}
+
+@Composable
+private fun PickerField(
+    label: String,
+    value: String,
+    enabled: Boolean,
+    onClick: () -> Unit
+) {
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth(),
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = MaterialTheme.colorScheme.onSurface
+        )
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(value.ifBlank { "Не выбрано" })
+        }
+        Icon(
+            imageVector = Icons.Filled.ArrowDropDown,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+@Composable
+private fun OptionPickerDialog(
+    title: String,
+    options: List<String>,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        title = {
+            Text(
+                text = title,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            if (options.isEmpty()) {
+                Text(
+                    text = "Нет доступных вариантов",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+                    items(options) { option ->
+                        Text(
+                            text = option,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    onSelect(option)
+                                    onDismiss()
+                                }
+                                .padding(vertical = 12.dp, horizontal = 4.dp),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Отмена", color = MaterialTheme.colorScheme.primary)
+            }
+        }
+    )
 }
 
 @Composable
 private fun IngredientCard(
     forecast: IngredientForecast,
-    onSupplyClick: () -> Unit
+    onSupplyClick: () -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -192,6 +553,18 @@ private fun IngredientCard(
                     text = "Пора заказывать",
                     color = MaterialTheme.colorScheme.tertiary
                 )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                IconButton(onClick = onDeleteClick) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = DELETE_INGREDIENT_LABEL,
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
             }
         }
     }

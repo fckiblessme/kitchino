@@ -5,11 +5,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
+fun CookingGuideScreen(viewModel: CookingGuideViewModel, onFinished: () -> Unit = {}) {
     val state by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(state.finished) {
+        if (state.finished) onFinished()
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         when {
@@ -27,7 +34,8 @@ fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
                 Text("Приготовление по шагам", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Выполнено ${state.completed} из ${state.total}",
+                    if (state.reviewing) "Повторное прохождение"
+                    else "Выполнено ${state.completed} из ${state.total}",
                     style = MaterialTheme.typography.labelLarge
                 )
                 Spacer(Modifier.height(8.dp))
@@ -37,11 +45,22 @@ fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
                 )
                 Spacer(Modifier.height(16.dp))
 
-                if (!state.finished) {
-                    Text(
-                        "Шаг ${state.index + 1} из ${state.total}",
-                        style = MaterialTheme.typography.titleSmall
-                    )
+                if (!state.allStepsDone || state.reviewing) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = { viewModel.previousStep() },
+                            enabled = state.index > 0
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Предыдущий шаг"
+                            )
+                        }
+                        Text(
+                            "Шаг ${state.index + 1} из ${state.total}",
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                    }
                     Spacer(Modifier.height(8.dp))
                     Card(modifier = Modifier.fillMaxWidth().height(200.dp)) {
                         Box(
@@ -55,11 +74,11 @@ fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
                         }
                     }
                     Spacer(Modifier.height(16.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Button(
                             onClick = { viewModel.completeStep() },
-                            modifier = Modifier.weight(2f)
-                        ) { Text("Выполнил, далее") }
+                            modifier = Modifier.weight(1.5f)
+                        ) { Text("Далее") }
                         OutlinedButton(
                             onClick = { viewModel.skipStep() },
                             modifier = Modifier.weight(1f)
@@ -67,7 +86,17 @@ fun CookingGuideScreen(viewModel: CookingGuideViewModel) {
                     }
                     Spacer(Modifier.height(24.dp))
                 } else {
-                    Text("Все шаги отмечены. Можно завершать.", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "Рецепт пройден: ${state.completed} из ${state.total} шагов.",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = { viewModel.startOver() },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Начать сначала")
+                    }
                     Spacer(Modifier.height(16.dp))
                 }
 

@@ -33,6 +33,10 @@ class WarehouseRepository(
     suspend fun getIngredientById(ingredientId:Long):IngredientEntity?{
         return ingredientDao.getIngredientById(ingredientId)
     }
+
+    suspend fun getAllIngredients(): List<IngredientEntity> {
+        return ingredientDao.getAllIngredientsOnce()
+    }
     // Получение списка ингредиентов по их идентификаторам
     suspend fun getIngredientsByIds(ids:List<Long>): List<IngredientEntity>{
         return ingredientDao.getIngredientsByIds(ids)

@@ -53,6 +53,7 @@ import com.kitchino.app.warehouse.ui.recipes.RecipesViewModelFactory
 import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryScreen
 import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModel
 import com.kitchino.app.warehouse.ui.history.ConsumptionHistoryViewModelFactory
+import com.kitchino.app.warehouse.ui.recipes.RecipesActions
 
 @Composable
 fun AppNavHost(
@@ -70,7 +71,7 @@ fun AppNavHost(
             @Suppress("UNCHECKED_CAST")
             override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
                 val dao = AppDatabase.getDatabase(context).returnEmployeeDao()
-                return AuthViewModel(dao) as T
+                return AuthViewModel(dao, employeeDependencies.repository) as T
             }
         }
     )
@@ -168,7 +169,8 @@ fun AppNavHost(
                         repository = warehouseDependencies.repository,
                         forecastUseCase = warehouseDependencies.forecastUseCase,
                         writeOffExpired = warehouseDependencies.writeOffExpiredUseCase,
-                        limits = warehouseDependencies.limits
+                        limits = warehouseDependencies.limits,
+                        deleteIngredientUseCase = warehouseDependencies.deleteIngredientUseCase
                     )
                 )
                 val state by vm.uiState.collectAsState()
@@ -205,18 +207,20 @@ fun AppNavHost(
                     uiState = state,
                     makeDishViewModel = makeDishVm,
                     canEditRecipes = canEditRecipes,
-                    onCreateRecipe = {
-                        navController.navigate(Destination.editorRoute(0L))
-                    },
-                    onEditRecipe = { id ->
-                        navController.navigate(Destination.editorRoute(id))
-                    },
-                    onStartTraining = { recipeId ->
-                        navController.navigate(Destination.trainingRoute(recipeId))
-                    },
-                    onApplyFilter = { filter ->
-                        recipesVm.applyFilter(filter)
-                    }
+                    actions = RecipesActions(
+                        onCreateRecipe = {
+                            navController.navigate(Destination.editorRoute(0L))
+                        },
+                        onEditRecipe = { id ->
+                            navController.navigate(Destination.editorRoute(id))
+                        },
+                        onStartTraining = { recipeId ->
+                            navController.navigate(Destination.trainingRoute(recipeId))
+                        },
+                        onApplyFilter = { filter ->
+                            recipesVm.applyFilter(filter)
+                        }
+                    )
                 )
             }
         }
@@ -277,7 +281,9 @@ fun AppNavHost(
             arguments = listOf(navArgument(Destination.ARG_RECIPE_ID) { type = NavType.LongType })
         ) { backStackEntry ->
             val recipeId = backStackEntry.arguments?.getLong(Destination.ARG_RECIPE_ID) ?: 0L
-            SubScreen(title = " Пошаговое приготовление", onBack = { navController.popBackStack() }) {
+            SubScreen(
+                title = " Пошаговое приготовление",
+                onBack = { navController.popBackStack() }) {
                 val cookingVm: CookingGuideViewModel = viewModel(
                     factory = CookingGuideViewModelFactory(
                         repository = employeeDependencies.repository,
@@ -287,7 +293,17 @@ fun AppNavHost(
                         loadSteps = { id -> warehouseDependencies.repository.getRecipeSteps(id) }
                     )
                 )
-                CookingGuideScreen(viewModel = cookingVm)
+                CookingGuideScreen(
+                    viewModel = cookingVm,
+                    onFinished = {
+                        Toast.makeText(
+                            context,
+                            "Приготовлено, ингредиенты списаны",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        navController.popBackStack()
+                    }
+                )
             }
         }
         composable(Destination.EmployeeManagementScreen.route) {
@@ -307,6 +323,6 @@ fun AppNavHost(
             }
 
 
-    }
+        }
     }
 }
