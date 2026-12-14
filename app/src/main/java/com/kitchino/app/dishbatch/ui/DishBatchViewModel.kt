@@ -101,85 +101,88 @@ class DishBatchViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS), emptyList())
 
+    private val decisionStore = com.kitchino.app.dishbatch.data.BatchDecisionStore(database, auditApi)
+    private val decisionMutex = Mutex()
+
     fun applyDecision(item: BatchUI) = viewModelScope.launch {
-        val empId = employeeApi.getCurrentEmployeeId()
-        val action = when (item.discountDecision.decisionType) {
+        val decision = item.discountDecision
+        val permission = when (decision.decisionType) {
             DecisionType.WRITE_OFF -> "WRITE_OFF_PRODUCTS"
             DecisionType.DISCOUNT -> "APPLICATION_DISCOUNT"
-            DecisionType.NO_ACTION -> {_messages.send("Для этой партии нет рекомендованного действия")
-            return@launch}
+            DecisionType.NO_ACTION -> {
+                _messages.send("Для этой партии нет рекомендованного действия")
+                return@launch
+            }
         }
-        if(!employeeApi.hasPermission(empId, action)) {
-            _messages.send("Недостаточно прав для этого действия")
-            return@launch
-        }
-        val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
-        decisionDao.insertNewDecision(
-            DiscountDecisionEntity(
-                0, item.dishBatchEntity.idDishBatch,
-                item.discountDecision.decisionType,
-                item.discountDecision.discountPercent,
-                System.currentTimeMillis(), author,
-                item.discountDecision.discountReason
-            )
-        )
-        when (item.discountDecision.decisionType) {
-            DecisionType.WRITE_OFF ->
-                batchDao.updateExistingBatch(item.dishBatchEntity.copy(status = Status.WRITTEN_OFF))
-            DecisionType.DISCOUNT ->
-                batchDao.updateExistingBatch(item.dishBatchEntity.copy(status = Status.WITH_SALE))
-            DecisionType.NO_ACTION -> {}
-        }
-
-        auditApi.logAction(
-            actorId = empId,
-            action = item.discountDecision.decisionType.name,
-            payload = "batch=${item.dishBatchEntity.idDishBatch} reason=${item.discountDecision.discountReason}"
-        )
-
-        auditEventSender.send(
-            listOf(
-                AuditEvent(
-                    batchId = item.dishBatchEntity.idDishBatch,
-                    action = item.discountDecision.decisionType.name,
-                    discountPercent = item.discountDecision.discountPercent,
-                    reason = item.discountDecision.discountReason
-                )
-            )
-        )
+        saveDecision(item, decision, permission, "Недостаточно прав для этого действия",
+            "batch=${item.dishBatchEntity.idDishBatch} reason=${decision.discountReason}")
     }
 
     fun writeOffBatch(item: BatchUI) = viewModelScope.launch {
-        val empId = employeeApi.getCurrentEmployeeId()
-        if (!employeeApi.hasPermission(empId, "WRITE_OFF_PRODUCTS")){
-            _messages.send("Недостаточно прав для списания")
-            return@launch
+        saveDecision(
+            item,
+            DiscountDecision(DecisionType.WRITE_OFF, null, "Списано вручную (свайп)"),
+            "WRITE_OFF_PRODUCTS",
+            "Недостаточно прав для списания",
+            "batch=${item.dishBatchEntity.idDishBatch} reason=manual_swipe"
+        )
+    }
+
+    private suspend fun saveDecision(
+        item: BatchUI,
+        decision: DiscountDecision,
+        permission: String,
+        deniedMessage: String,
+        auditPayload: String
+    ) {
+        if (!decisionMutex.tryLock()) {
+            _messages.send("Действие уже выполняется")
+            return
         }
-        val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
-        decisionDao.insertNewDecision(
-            DiscountDecisionEntity(
-                0, item.dishBatchEntity.idDishBatch,
-                DecisionType.WRITE_OFF, null,
-                System.currentTimeMillis(), author,
-                "Списано вручную (свайп)"
+        try {
+            val empId = employeeApi.getCurrentEmployeeId()
+            if (!employeeApi.hasPermission(empId, permission)) {
+                _messages.send(deniedMessage)
+                return
+            }
+            val author = employeeDao.findById(empId)?.name ?: "Сотрудник #$empId"
+            decisionStore.save(
+                DiscountDecisionEntity(
+                    idBatch = item.dishBatchEntity.idDishBatch,
+                    decisionType = decision.decisionType,
+                    discountPercent = decision.discountPercent,
+                    decidedAt = System.currentTimeMillis(),
+                    decidedBy = author,
+                    reason = decision.discountReason
+                ),
+                actorId = empId,
+                auditPayload = auditPayload
             )
-        )
-        batchDao.updateExistingBatch(item.dishBatchEntity.copy(status = Status.WRITTEN_OFF))
-        auditApi.logAction(
-            actorId = empId,
-            action = DecisionType.WRITE_OFF.name,
-            payload = "batch=${item.dishBatchEntity.idDishBatch} reason=manual_swipe"
-        )
-        auditEventSender.send(
-            listOf(
-                AuditEvent(
+            // IPC не участвует в транзакции: основной журнал уже сохранён в Room.
+            val delivered = try {
+                auditEventSender.send(listOf(AuditEvent(
                     batchId = item.dishBatchEntity.idDishBatch,
-                    action = DecisionType.WRITE_OFF.name,
-                    discountPercent = null,
-                    reason = "Списано вручную (свайп)"
-                )
-            )
-        )
+                    action = decision.decisionType.name,
+                    discountPercent = decision.discountPercent,
+                    reason = decision.discountReason
+                )))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                false
+            }
+            if (!delivered) {
+                _messages.send("Действие сохранено. Дополнительной службе журнала событие не доставлено")
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: IllegalArgumentException) {
+            _messages.send(e.message ?: "Некорректные данные действия")
+        } catch (e: Exception) {
+            _messages.send("Не удалось сохранить действие. Изменения отменены")
+        } finally {
+            decisionMutex.unlock()
+        }
     }
 
     fun recordSale(item: BatchUI, soldQuantity: Int, onSuccess: () -> Unit) {
