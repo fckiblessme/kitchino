@@ -1,5 +1,5 @@
 package com.kitchino.app.employee.ui.management
-
+import com.kitchino.app.employee.domain.EmployeeNameValidator
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -35,17 +35,18 @@ class EmployeeManagementViewModel(
 
     fun addEmployee(name: String, pin: String, role: Role, managerId: Long) {
         viewModelScope.launch {
-            val trimmed = name.trim()
+            val normalizedName = EmployeeNameValidator.normalize(name)
+            val nameError = EmployeeNameValidator.validate(name)
             when {
-                trimmed.isEmpty() -> { _error.value = "Введите имя"; return@launch }
+                nameError != null -> { _error.value = nameError; return@launch }
                 !isValidPin(pin) -> { _error.value = "PIN должен состоять из 4 цифр"; return@launch }
-                employeeDao.findByName(trimmed) != null ->
+                employeeDao.findByName(normalizedName) != null ->
                 { _error.value = "Сотрудник с таким именем уже есть"; return@launch }
             }
             val id = employeeDao.insertEmployee(
-                EmployeeEntity(name = trimmed, role = role, pinHash = PinHasher.hash(pin))
+                EmployeeEntity(name = normalizedName, role = role, pinHash = PinHasher.hash(pin))
             )
-            auditApi.logAction(managerId, "ADD_EMPLOYEE", "Добавлен сотрудник $trimmed, роль $role, id=$id")
+            auditApi.logAction(managerId, "ADD_EMPLOYEE", "Добавлен сотрудник $normalizedName, роль $role, id=$id")
             loadEmployees()
         }
     }
