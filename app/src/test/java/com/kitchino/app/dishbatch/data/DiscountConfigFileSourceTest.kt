@@ -32,10 +32,23 @@ class DiscountConfigFileSourceTest {
     }
 
     @Test
-    fun missingFile_defaults_withWarning() {
+    fun windowsLineEndings_areHandled() {
         val config = DiscountConfigFileSource(
-            File.createTempFile("dir", ".tmp").parentFile.resolve("absent-${System.nanoTime()}.conf")
+            fileWith("writeoff=0.10\r\nheavy=0.30\r\nlight=0.60\r\n")
         ).load()
+
+        assertTrue(config.appliedFromFile)
+        assertNull(config.warning)
+        assertEquals(0.10, config.thresholds.writeoff)
+        assertEquals(0.30, config.thresholds.heavy)
+        assertEquals(0.60, config.thresholds.light)
+    }
+
+    @Test
+    fun missingFile_defaults_withWarning() {
+        val file = fileWith("")
+        assertTrue(file.delete())
+        val config = DiscountConfigFileSource(file).load()
         assertFalse(config.appliedFromFile)
         assertEquals(DiscountThresholds.DEFAULT, config.thresholds)
         assertNotNull(config.warning)
