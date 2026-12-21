@@ -39,6 +39,14 @@ class WarehouseConfigFileSource(private val file: File) {
             )
         }
 
+        if (values.isEmpty()) {
+            return WarehouseConfig(
+                WarehouseLimits.DEFAULT,
+                false,
+                "Файл настроек склада пуст, применены пределы по умолчанию"
+            )
+        }
+
         val defaults = WarehouseLimits.DEFAULT
         val limits = WarehouseLimits(
             maxPortionsInStock = values[KEY_PORTIONS_IN_STOCK]?.toInt()

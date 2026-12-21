@@ -3,10 +3,12 @@ package com.kitchino.app.warehouse.data.repository
 import com.kitchino.app.warehouse.data.dao.ConsumptionLogDao
 import com.kitchino.app.warehouse.data.dao.DailyConsumption
 import com.kitchino.app.warehouse.data.dao.IngredientBatchDao
+import com.kitchino.app.warehouse.data.dao.IngredientCategoryDao
 import com.kitchino.app.warehouse.data.dao.IngredientDao
 import com.kitchino.app.warehouse.data.dao.RecipeDao
 import com.kitchino.app.warehouse.data.entity.ConsumptionLogEntity
 import com.kitchino.app.warehouse.data.entity.IngredientBatchEntity
+import com.kitchino.app.warehouse.data.entity.IngredientCategoryEntity
 import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
@@ -23,7 +25,8 @@ class WarehouseRepository(
     private val ingredientBatchDao: IngredientBatchDao,
     private val recipeDao: RecipeDao,
     private val consumptionLogDao: ConsumptionLogDao,
-    private val referenceDao: ReferenceDao
+    private val referenceDao: ReferenceDao,
+    private val ingredientCategoryDao: IngredientCategoryDao
 ){
     // Список всех ингредиентов
     fun observeAllIngredients(): Flow<List<IngredientEntity>> {
@@ -166,6 +169,17 @@ class WarehouseRepository(
     fun observeIngredientCategories(): Flow<List<String>> {
         return ingredientDao.observeCategories()
     }
+
+    fun observeIngredientCategoryShelfLife(): Flow<List<IngredientCategoryEntity>> {
+        return ingredientCategoryDao.observeAll()
+    }
+
+    suspend fun getShelfLifeDaysForCategory(category: String): Int {
+        val name = category.trim()
+        if (name.isEmpty()) return IngredientCategoryEntity.DEFAULT_SHELF_LIFE_DAYS
+        return IngredientCategoryEntity.shelfLifeDaysFor(name, ingredientCategoryDao.getAllOnce())
+    }
+
     fun observeIngredientSubcategories(): Flow<List<String>> {
         return ingredientDao.observeSubcategories()
     }

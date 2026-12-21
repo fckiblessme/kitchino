@@ -23,6 +23,13 @@ fun decidePortionLimit(
     maxInStock: Int = MAX_DISH_PORTIONS_IN_STOCK,
     maxPerDay: Int = MAX_DISH_PORTIONS_PER_DAY
 ): PortionLimitDecision {
+    if (batchSize < 0) {
+        return PortionLimitDecision.Exceeded(
+            limitPortions = 0,
+            currentPortions = portionsInStock,
+            perDay = false
+        )
+    }
     if (portionsInStock + batchSize > maxInStock) {
         return PortionLimitDecision.Exceeded(
             limitPortions = maxInStock,

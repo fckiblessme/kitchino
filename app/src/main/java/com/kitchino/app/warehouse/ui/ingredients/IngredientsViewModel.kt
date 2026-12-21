@@ -4,15 +4,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.kitchino.app.warehouse.data.entity.IngredientBatchEntity
+import com.kitchino.app.warehouse.data.entity.IngredientCategoryEntity
 import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
 import com.kitchino.app.warehouse.domain.DeleteIngredientUseCase
 import com.kitchino.app.warehouse.domain.ForecastUseCase
 import com.kitchino.app.warehouse.domain.IngredientDeleteResult
 import com.kitchino.app.warehouse.domain.IngredientForecast
+import com.kitchino.app.warehouse.domain.MAX_INGREDIENT_NAME_LENGTH
+import com.kitchino.app.warehouse.domain.MIN_INGREDIENT_NAME_LENGTH
+import com.kitchino.app.warehouse.domain.TEXT_RULES_HINT
 import com.kitchino.app.warehouse.domain.WarehouseLimits
 import com.kitchino.app.warehouse.domain.WriteOffExpiredUseCase
 import com.kitchino.app.warehouse.domain.formatQuantity
+import com.kitchino.app.warehouse.domain.isValidIngredientName
 import com.kitchino.app.warehouse.domain.maxStockFor
 import com.kitchino.app.warehouse.ui.components.CategoryFilterNode
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,10 +48,14 @@ data class IngredientsUiState(
     val isLoading: Boolean = true,
     val forecasts: List<IngredientForecast> = emptyList(),
     val categories: Map<Long, IngredientCategoryRef> = emptyMap(),
+    val ingredientCategories: List<IngredientCategoryEntity> = emptyList(),
     val ingredientTree: List<CategoryFilterNode> = emptyList(),
     val unitsByCategory: Map<String, List<String>> = emptyMap(),
     val errorMessage: String? = null
-)
+) {
+    fun shelfLifeDaysFor(category: String): Int =
+        IngredientCategoryEntity.shelfLifeDaysFor(category, ingredientCategories)
+}
 
 data class SupplyState(
     val isSupplying: Boolean = false,
@@ -65,8 +74,9 @@ class IngredientsViewModel(
 
     val uiState: StateFlow<IngredientsUiState> = combine(
         repository.observeAllIngredients(),
+        repository.observeIngredientCategoryShelfLife(),
         _refreshTrigger
-    ) { ingredients, _ ->
+    ) { ingredients, categoryShelfLife, _ ->
         val forecasts = ingredients.mapNotNull { ingredient ->
             forecastUseCase.execute(ingredient.idIngredient)
         }
@@ -79,6 +89,7 @@ class IngredientsViewModel(
                     ingredient.subcategory
                 )
             },
+            ingredientCategories = categoryShelfLife,
             ingredientTree = buildCategoryTree(ingredients),
             unitsByCategory = buildUnitsByCategory(ingredients),
             errorMessage = null
@@ -103,6 +114,10 @@ class IngredientsViewModel(
         _supplyState.value = SupplyState()
     }
 
+    fun clearSupplyError() {
+        _supplyState.value = _supplyState.value.copy(error = null)
+    }
+
     fun addIngredient(
         draft: IngredientDraft,
         onComplete: (Boolean, String?) -> Unit
@@ -112,6 +127,15 @@ class IngredientsViewModel(
         val trimmedCategory = draft.category.trim()
         if (trimmedName.isEmpty()) {
             onComplete(false, "Введите название ингредиента")
+            return
+        }
+        if (!isValidIngredientName(trimmedName)) {
+            onComplete(
+                false,
+                "Название ингредиента — от $MIN_INGREDIENT_NAME_LENGTH до " +
+                        "$MAX_INGREDIENT_NAME_LENGTH символов, минимум одна буква; " +
+                        TEXT_RULES_HINT
+            )
             return
         }
         if (trimmedUnit.isEmpty()) {
@@ -196,7 +220,21 @@ class IngredientsViewModel(
         viewModelScope.launch {
             _supplyState.value = SupplyState(isSupplying = true)
             try {
-                val unit = repository.getIngredientById(ingredientId)?.unit ?: "г"
+                val ingredient = repository.getIngredientById(ingredientId)
+                val unit = ingredient?.unit ?: "г"
+                val category = ingredient?.category.orEmpty()
+                val maxShelfLife = repository.getShelfLifeDaysForCategory(category)
+                if (expirationDays > maxShelfLife) {
+                    val message = if (category.isBlank()) {
+                        "Срок годности не может быть больше $maxShelfLife дней"
+                    } else {
+                        "Для категории «$category» срок годности не может быть больше " +
+                                "$maxShelfLife дней"
+                    }
+                    _supplyState.value = SupplyState(isSupplying = false, error = message)
+                    onComplete(false, message)
+                    return@launch
+                }
                 val maxStock = maxStockFor(unit, limits.maxStockKilograms)
                 val currentStock = repository.getTotalStock(ingredientId)
                 if (currentStock + amount > maxStock) {

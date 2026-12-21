@@ -30,7 +30,8 @@ class WarehouseDependencies(
         ingredientBatchDao = database.returnIngredientBatchDao(),
         recipeDao = database.returnRecipeDao(),
         consumptionLogDao = database.returnConsumptionLogDao(),
-        referenceDao = database.returnReferenceDao()
+        referenceDao = database.returnReferenceDao(),
+        ingredientCategoryDao = database.returnIngredientCategoryDao()
     )
 
     val writeOffExpiredUseCase: WriteOffExpiredUseCase =

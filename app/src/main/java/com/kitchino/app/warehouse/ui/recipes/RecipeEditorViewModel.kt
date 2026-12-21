@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.kitchino.app.warehouse.data.repository.WarehouseRepository
 import com.kitchino.app.warehouse.domain.DeleteRecipeUseCase
+import com.kitchino.app.warehouse.domain.MAX_RECIPE_STEPS
 import com.kitchino.app.warehouse.domain.RecipeAttributes
 import com.kitchino.app.warehouse.domain.RecipeCompositionDraft
 import com.kitchino.app.warehouse.domain.RecipeDraft
@@ -25,6 +26,7 @@ private const val MAX_DESCRIPTION_LENGTH = 600
 private const val MAX_TEXT_LENGTH = 60
 private const val MAX_AMOUNT_LENGTH = 6
 private const val MAX_FRACTION_LENGTH = 3
+private const val MAX_PRICE_TEXT_LENGTH = 12
 
 data class IngredientOption(
     val id: Long,
@@ -73,7 +75,19 @@ data class RecipeEditorUiState(
     val status: RecipeEditorStatus = RecipeEditorStatus.LOADING,
     val isSaving: Boolean = false,
     val error: RecipeEditorError? = null
-)
+) {
+    val canSave: Boolean
+        get() = attributes.dishName.isNotBlank() &&
+                attributes.category.isNotBlank() &&
+                attributes.cookingTechnology.isNotBlank() &&
+                composition.isNotEmpty() &&
+                composition.all { row ->
+                    row.ingredientId != null && row.amount.isNotBlank()
+                } &&
+                steps.isNotEmpty() &&
+                steps.all { row -> row.text.isNotBlank() } &&
+                steps.size <= MAX_RECIPE_STEPS
+}
 
 
 class RecipeEditorViewModel(
@@ -169,7 +183,13 @@ class RecipeEditorViewModel(
     }
 
     fun addStepRow() {
-        update { it.copy(steps = it.steps + newStepRow(), error = null) }
+        update { state ->
+            if (state.steps.size >= MAX_RECIPE_STEPS) {
+                state
+            } else {
+                state.copy(steps = state.steps + newStepRow(), error = null)
+            }
+        }
     }
 
     fun removeStepRow(rowId: Long) {
@@ -233,7 +253,12 @@ class RecipeEditorViewModel(
 
 
     fun setPriceText(value: String) {
-        update { it.copy(priceText = value, priceError = null) }
+        update {
+            it.copy(
+                priceText = value.take(MAX_PRICE_TEXT_LENGTH),
+                priceError = null
+            )
+        }
     }
 
     fun setDishName(value: String) {

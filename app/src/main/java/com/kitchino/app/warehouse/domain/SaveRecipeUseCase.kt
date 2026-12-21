@@ -16,6 +16,9 @@ private const val AMOUNT_SCALE = 1000.0
 
 enum class RecipeValidationError {
     EMPTY_NAME,
+    INVALID_NAME,
+    INVALID_DESCRIPTION,
+    INVALID_STEP,
     MISSING_DISH_TYPE,
     MISSING_TECHNOLOGY,
     NO_INGREDIENTS,
@@ -26,6 +29,7 @@ enum class RecipeValidationError {
     UNKNOWN_TECHNOLOGY,
     TECHNOLOGY_NOT_ALLOWED,
     NO_STEPS,
+    TOO_MANY_STEPS,
     DUPLICATE_RECIPE_NAME,
     DUPLICATE_RECIPE
 }

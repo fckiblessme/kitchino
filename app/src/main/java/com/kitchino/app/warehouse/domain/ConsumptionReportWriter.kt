@@ -2,6 +2,7 @@ package com.kitchino.app.warehouse.domain
 
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicLong
 
 class ConsumptionReportWriter(
     private val reportDir: File,
@@ -17,13 +18,15 @@ class ConsumptionReportWriter(
         if (!reportDir.exists() && !reportDir.mkdirs()) {
             return ReportWriteResult.Error("Каталог отчета недоступен: ${reportDir.absolutePath}")
         }
-        val file = targetFileFactory("consumption_report_${System.currentTimeMillis()}.csv")
+        val file = targetFileFactory(
+            "consumption_report_${System.currentTimeMillis()}_${writeSequence.incrementAndGet()}.csv"
+        )
         var published = false
         return try {
             openWriter(file).use { out ->
                 out.appendLine("ingredient;amount;timestamp")
                 rows.forEach { r ->
-                    out.appendLine("${r.ingredient};${r.amount};${r.timestamp}")
+                    out.appendLine("${escapeCsv(r.ingredient)};${r.amount};${r.timestamp}")
                 }
             }
             published = true
@@ -38,6 +41,22 @@ class ConsumptionReportWriter(
                 file.delete()
             }
         }
+    }
+
+    private fun escapeCsv(value: String): String {
+        val sanitized = value
+            .replace("\r\n", " ")
+            .replace('\n', ' ')
+            .replace('\r', ' ')
+        return if (sanitized.contains(';') || sanitized.contains('"')) {
+            "\"" + sanitized.replace("\"", "\"\"") + "\""
+        } else {
+            sanitized
+        }
+    }
+
+    private companion object {
+        val writeSequence = AtomicLong(0L)
     }
 }
 
