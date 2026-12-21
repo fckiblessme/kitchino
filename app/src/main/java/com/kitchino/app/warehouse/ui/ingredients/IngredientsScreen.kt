@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kitchino.app.warehouse.domain.IngredientDeleteResult
 import com.kitchino.app.warehouse.domain.IngredientForecast
+import com.kitchino.app.warehouse.domain.MAX_INGREDIENT_NAME_LENGTH
 import com.kitchino.app.warehouse.domain.formatQuantity
 import com.kitchino.app.warehouse.domain.maxStockFor
 import com.kitchino.app.warehouse.ui.components.CategoryFilterNode
@@ -57,6 +59,7 @@ import com.kitchino.app.warehouse.ui.components.IngredientFilterButton
 import com.kitchino.app.warehouse.ui.components.IngredientFilterDialogState
 
 private val FALLBACK_UNITS = listOf("г", "мл", "шт")
+private const val MAX_SUPPLY_AMOUNT_LENGTH = 10
 
 private enum class AddIngredientField {
     UNIT,
@@ -78,7 +81,7 @@ fun IngredientsScreen(
     var isDeletingIngredient by remember { mutableStateOf(false) }
     var deleteIngredientError by remember { mutableStateOf<String?>(null) }
     var showAddDialog by remember { mutableStateOf(false) }
-    var addError by remember { mutableStateOf<String?>(null) }
+    val addError = remember { mutableStateOf<String?>(null) }
 
     Box(
         modifier = Modifier
@@ -97,7 +100,7 @@ fun IngredientsScreen(
             ) {
                 IconButton(
                     onClick = {
-                        addError = null
+                        addError.value = null
                         showAddDialog = true
                     }
                 ) {
@@ -194,10 +197,10 @@ fun IngredientsScreen(
         AddIngredientDialog(
             unitsByCategory = uiState.unitsByCategory,
             categories = uiState.ingredientTree,
-            errorMessage = addError,
+            errorState = addError,
             onDismiss = {
                 showAddDialog = false
-                addError = null
+                addError.value = null
             },
             onConfirm = { name, unit, category, subcategory, leadTimeDays ->
                 viewModel.addIngredient(
@@ -205,10 +208,10 @@ fun IngredientsScreen(
                     onComplete = { success, message ->
                         if (success) {
                             Toast.makeText(context, "Ингредиент добавлен", Toast.LENGTH_SHORT).show()
-                            addError = null
+                            addError.value = null
                             showAddDialog = false
                         } else {
-                            addError = message ?: "Не удалось добавить ингредиент"
+                            addError.value = message ?: "Не удалось добавить ингредиент"
                         }
                     }
                 )
@@ -218,9 +221,15 @@ fun IngredientsScreen(
 
     ingredientToSupply?.let { forecast ->
         SupplyDialog(
-            forecast = forecast,
-            isSupplying = supplyState.isSupplying,
-            errorMessage = supplyState.error,
+            state = SupplyDialogState(
+                forecast = forecast,
+                shelfLifeDaysLimit = uiState.shelfLifeDaysFor(
+                    uiState.categories[forecast.ingredientId]?.category.orEmpty()
+                ),
+                isSupplying = supplyState.isSupplying,
+                errorMessage = supplyState.error
+            ),
+            onInputChange = { viewModel.clearSupplyError() },
             onDismiss = {
                 ingredientToSupply = null
                 viewModel.clearSupplyState()
@@ -278,7 +287,7 @@ fun IngredientsScreen(
 private fun AddIngredientDialog(
     unitsByCategory: Map<String, List<String>>,
     categories: List<CategoryFilterNode>,
-    errorMessage: String?,
+    errorState: MutableState<String?>,
     onDismiss: () -> Unit,
     onConfirm: (String, String, String, String, Int) -> Unit
 ) {
@@ -288,6 +297,7 @@ private fun AddIngredientDialog(
     var subcategory by remember { mutableStateOf("") }
     var leadTimeText by remember { mutableStateOf("0") }
     var openField by remember { mutableStateOf<AddIngredientField?>(null) }
+    val errorMessage = errorState.value
 
     val subcategoryOptions = categories
         .firstOrNull { it.name == category }
@@ -311,7 +321,10 @@ private fun AddIngredientDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = name,
-                    onValueChange = { input -> name = input.take(60) },
+                    onValueChange = { input ->
+                        errorState.value = null
+                        name = input.take(MAX_INGREDIENT_NAME_LENGTH)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Название") },
                     singleLine = true
@@ -336,9 +349,13 @@ private fun AddIngredientDialog(
                 )
                 OutlinedTextField(
                     value = leadTimeText,
-                    onValueChange = { input -> leadTimeText = input.filter { it.isDigit() }.take(2) },
+                    onValueChange = { input ->
+                        errorState.value = null
+                        leadTimeText = input.filter { it.isDigit() }.take(2)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Срок поставки, дней") },
+                    enabled = category.isNotBlank(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true
                 )
@@ -384,6 +401,7 @@ private fun AddIngredientDialog(
             title = "Категория",
             options = categories.map { it.name },
             onSelect = { value ->
+                errorState.value = null
                 category = value
                 subcategory = ""
                 unit = ""
@@ -393,13 +411,19 @@ private fun AddIngredientDialog(
         AddIngredientField.SUBCATEGORY -> OptionPickerDialog(
             title = "Подкатегория",
             options = subcategoryOptions,
-            onSelect = { value -> subcategory = value },
+            onSelect = { value ->
+                errorState.value = null
+                subcategory = value
+            },
             onDismiss = { openField = null }
         )
         AddIngredientField.UNIT -> OptionPickerDialog(
             title = "Единица измерения",
             options = unitOptions,
-            onSelect = { value -> unit = value },
+            onSelect = { value ->
+                errorState.value = null
+                unit = value
+            },
             onDismiss = { openField = null }
         )
         null -> Unit
@@ -570,14 +594,24 @@ private fun IngredientCard(
     }
 }
 
+private data class SupplyDialogState(
+    val forecast: IngredientForecast,
+    val shelfLifeDaysLimit: Int,
+    val isSupplying: Boolean,
+    val errorMessage: String?
+)
+
 @Composable
 private fun SupplyDialog(
-    forecast: IngredientForecast,
-    isSupplying: Boolean,
-    errorMessage: String?,
+    state: SupplyDialogState,
+    onInputChange: () -> Unit,
     onDismiss: () -> Unit,
     onConfirm: (amount: Double, expirationDays: Int) -> Unit
 ) {
+    val forecast = state.forecast
+    val shelfLifeDaysLimit = state.shelfLifeDaysLimit
+    val isSupplying = state.isSupplying
+    val errorMessage = state.errorMessage
     var amountText by remember { mutableStateOf("") }
     var daysText by remember { mutableStateOf("") }
     val amount = amountText.toDoubleOrNull() ?: 0.0
@@ -585,6 +619,7 @@ private fun SupplyDialog(
     val maxStock = maxStockFor(forecast.unit)
     val available = (maxStock - forecast.currentStock).coerceAtLeast(0.0)
     val overLimit = amount > available
+    val overShelfLife = days > shelfLifeDaysLimit
     val inputInKilograms = forecast.unit.trim().lowercase() in listOf("г", "гр", "грамм")
 
     AlertDialog(
@@ -624,8 +659,10 @@ private fun SupplyDialog(
                 OutlinedTextField(
                     value = amountText,
                     onValueChange = { input ->
+                        onInputChange()
                         amountText = input.filter { it.isDigit() || it == '.' || it == ',' }
                             .replace(',', '.')
+                            .take(MAX_SUPPLY_AMOUNT_LENGTH)
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = {
@@ -643,12 +680,17 @@ private fun SupplyDialog(
                 OutlinedTextField(
                     value = daysText,
                     onValueChange = { input ->
+                        onInputChange()
                         daysText = input.filter { it.isDigit() }.take(4)
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Срок годности (дней)") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true
+                    singleLine = true,
+                    isError = overShelfLife,
+                    supportingText = {
+                        Text("Не более $shelfLifeDaysLimit дней")
+                    }
                 )
                 if (errorMessage != null) {
                     Text(errorMessage, color = MaterialTheme.colorScheme.error)
@@ -659,7 +701,7 @@ private fun SupplyDialog(
             Button(
                 onClick = { onConfirm(amount, days) },
                 enabled = !isSupplying && amount > 0 && days > 0 &&
-                        !overLimit && available > 0.0,
+                        !overLimit && !overShelfLife && available > 0.0,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
