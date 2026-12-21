@@ -124,7 +124,7 @@ fun RecipeDetailScreen(
                 ) {
                     if (recipe.imagePath == null) {
                         Text(
-                            text = "Изображение блюда",
+                            text = "Изображения нет",
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {

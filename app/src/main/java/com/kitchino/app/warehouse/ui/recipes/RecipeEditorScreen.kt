@@ -68,10 +68,19 @@ import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import com.kitchino.app.ui.theme.StartScreenColor
 import com.kitchino.app.warehouse.data.RecipeImages
+import com.kitchino.app.warehouse.domain.MAX_RECIPE_DESCRIPTION_LENGTH
+import com.kitchino.app.warehouse.domain.MAX_RECIPE_NAME_LENGTH
+import com.kitchino.app.warehouse.domain.MAX_RECIPE_STEPS
+import com.kitchino.app.warehouse.domain.MIN_RECIPE_NAME_LENGTH
+import com.kitchino.app.warehouse.domain.MIN_RECIPE_STEP_LENGTH
 import com.kitchino.app.warehouse.domain.RecipeValidationError
+import com.kitchino.app.warehouse.domain.TEXT_RULES_HINT
+import com.kitchino.app.warehouse.domain.isValidRecipeStep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+private const val MAX_SEARCH_QUERY_LENGTH = 60
 
 
 @Composable
@@ -222,7 +231,8 @@ private fun RecipeEditorForm(
             onValueChange = viewModel::setDishName,
             modifier = Modifier.fillMaxWidth(),
             label = { Text("Название блюда") },
-            isError = invalidReason == RecipeValidationError.EMPTY_NAME,
+            isError = invalidReason == RecipeValidationError.EMPTY_NAME ||
+                    invalidReason == RecipeValidationError.INVALID_NAME,
             singleLine = true
         )
 
@@ -246,6 +256,7 @@ private fun RecipeEditorForm(
             onValueChange = viewModel::setDescription,
             modifier = Modifier.fillMaxWidth(),
             label = { Text("Описание") },
+            isError = invalidReason == RecipeValidationError.INVALID_DESCRIPTION,
             minLines = 2
         )
 
@@ -400,7 +411,10 @@ private fun RecipeEditorForm(
                 flags = StepRowFlags(
                     canRemove = uiState.steps.size > 1,
                     canMoveUp = index > 0,
-                    canMoveDown = index < uiState.steps.size - 1
+                    canMoveDown = index < uiState.steps.size - 1,
+                    hasError = invalidReason == RecipeValidationError.INVALID_STEP &&
+                            row.text.isNotBlank() &&
+                            !isValidRecipeStep(row.text)
                 )
             )
         }
@@ -408,7 +422,7 @@ private fun RecipeEditorForm(
         val hasEmptyStepRow = uiState.steps.any { it.text.isBlank() }
         OutlinedButton(
             onClick = viewModel::addStepRow,
-            enabled = !hasEmptyStepRow
+            enabled = !hasEmptyStepRow && uiState.steps.size < MAX_RECIPE_STEPS
         ) {
             Icon(
                 imageVector = Icons.Filled.Add,
@@ -427,6 +441,14 @@ private fun RecipeEditorForm(
             )
         }
 
+        if (uiState.steps.size >= MAX_RECIPE_STEPS) {
+            Text(
+                text = "В рецепте может быть не более $MAX_RECIPE_STEPS шагов",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
         val message = errorMessage(uiState.error)
         if (message != null) {
             Text(text = message, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
@@ -434,7 +456,7 @@ private fun RecipeEditorForm(
 
         Button(
             onClick = { viewModel.save(onSaved = onSaved) },
-            enabled = !uiState.isSaving,
+            enabled = !uiState.isSaving && uiState.canSave,
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -502,7 +524,7 @@ private fun RecipeImageField(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Изображение блюда", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Изображения нет", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedButton(onClick = onPick) {
                         Text("Добавить изображение")
                     }
@@ -894,7 +916,7 @@ private fun IngredientPickerDialog(
 
                 OutlinedTextField(
                     value = query,
-                    onValueChange = { query = it },
+                    onValueChange = { query = it.take(MAX_SEARCH_QUERY_LENGTH) },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Поиск по названию") },
                     singleLine = true
@@ -1128,7 +1150,8 @@ private data class StepRowCallbacks(
 private data class StepRowFlags(
     val canRemove: Boolean,
     val canMoveUp: Boolean,
-    val canMoveDown: Boolean
+    val canMoveDown: Boolean,
+    val hasError: Boolean = false
 )
 
 @Composable
@@ -1188,6 +1211,7 @@ private fun StepEditorRow(
                 onValueChange = callbacks.onTextChange,
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text("Описание шага") },
+                isError = flags.hasError,
                 minLines = 2
             )
         }
@@ -1205,6 +1229,15 @@ private fun errorMessage(error: RecipeEditorError?): String? {
 private fun validationMessage(reason: RecipeValidationError): String {
     return when (reason) {
         RecipeValidationError.EMPTY_NAME -> "Введите название блюда"
+        RecipeValidationError.INVALID_NAME ->
+            "Название блюда — от $MIN_RECIPE_NAME_LENGTH до $MAX_RECIPE_NAME_LENGTH " +
+                    "символов, минимум одна буква; $TEXT_RULES_HINT"
+        RecipeValidationError.INVALID_DESCRIPTION ->
+            "Описание — не более $MAX_RECIPE_DESCRIPTION_LENGTH символов, " +
+                    "минимум одна буква; $TEXT_RULES_HINT"
+        RecipeValidationError.INVALID_STEP ->
+            "Шаг — не короче $MIN_RECIPE_STEP_LENGTH символов, " +
+                    "минимум одна буква; $TEXT_RULES_HINT"
         RecipeValidationError.MISSING_DISH_TYPE -> "Выберите вид блюда"
         RecipeValidationError.MISSING_TECHNOLOGY -> "Выберите технологию приготовления"
         RecipeValidationError.NO_INGREDIENTS -> "Добавьте хотя бы один ингредиент в состав"
@@ -1226,5 +1259,7 @@ private fun validationMessage(reason: RecipeValidationError): String {
             "Эта технология не подходит для выбранного вида блюда"
         RecipeValidationError.NO_STEPS ->
             "Добавьте хотя бы один шаг приготовления"
+        RecipeValidationError.TOO_MANY_STEPS ->
+            "В рецепте может быть не более $MAX_RECIPE_STEPS шагов"
     }
 }
