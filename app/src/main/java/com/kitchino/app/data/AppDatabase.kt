@@ -6,9 +6,11 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 import com.kitchino.app.warehouse.data.dao.ConsumptionLogDao
+import com.kitchino.app.warehouse.data.dao.IngredientCategoryDao
 import com.kitchino.app.warehouse.data.dao.IngredientDao
 import com.kitchino.app.warehouse.data.dao.RecipeDao
 import com.kitchino.app.warehouse.data.entity.ConsumptionLogEntity
+import com.kitchino.app.warehouse.data.entity.IngredientCategoryEntity
 import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
@@ -92,6 +94,21 @@ private fun seedReferenceData(db: SupportSQLiteDatabase) {
     )
 }
 
+private fun seedIngredientCategories(db: SupportSQLiteDatabase) {
+    db.execSQL(
+        "INSERT OR IGNORE INTO ingredient_category (name, shelfLifeDays) VALUES " +
+                "('Рыба и Морепродукты', 2), ('Морепродукты', 2), ('Рыба', 2), " +
+                "('Мясо и Птица', 3), ('Птица', 3), ('Мясо', 3), " +
+                "('Молочные продукты', 7), ('Хлеб', 7), ('Зелень', 7), " +
+                "('Овощи', 14), ('Фрукты', 14), ('Яйца', 35), " +
+                "('Бакалея', 365), ('Крупы и макароны', 365), ('Напитки', 365), " +
+                "('Орехи', 365), ('Сахар и сладости', 365), ('Соусы', 365), " +
+                "('Соусы и заправки', 365), ('Масла и жиры', 365), " +
+                "('Консервы', 730), ('Специи и приправы', 730), " +
+                "('Замороженные продукты', 90)"
+    )
+}
+
 val MIGRATION_3_4 = object : Migration(3, 4) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `recipe` ADD COLUMN `isReadyMade` INTEGER NOT NULL DEFAULT 0")
@@ -138,18 +155,29 @@ val MIGRATION_7_8 = object : Migration(7, 8) {
         db.execSQL("ALTER TABLE `consumption_log` ADD COLUMN `idEmployee` INTEGER")
     }
 }
+
+val MIGRATION_8_9 = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `ingredient_category` (`name` TEXT NOT NULL, `shelfLifeDays` INTEGER NOT NULL, PRIMARY KEY(`name`))")
+        seedIngredientCategories(db)
+        db.execSQL("INSERT OR IGNORE INTO `ingredient_category` (`name`, `shelfLifeDays`) SELECT DISTINCT trim(`category`), 365 FROM `ingredient` WHERE trim(`category`) != ''")
+    }
+}
+
 @Database(entities = [DishBatchEntity::class, DiscountDecisionEntity::class,
-    IngredientEntity::class, IngredientBatchEntity::class, RecipeEntity::class,
+    IngredientEntity::class, IngredientCategoryEntity::class, IngredientBatchEntity::class,
+    RecipeEntity::class,
     RecipeIngredientEntity::class,ConsumptionLogEntity::class, AuditLogEntity::class,
     EmployeeEntity::class, TrainingCardEntity::class, TrainingProgressEntity::class, SalesLogEntity::class,
     DishTypeEntity::class, CookingTechnologyEntity::class, DishTypeTechnologyEntity::class,
-    RecipeStepEntity::class], version = 8)
+    RecipeStepEntity::class], version = 9)
 @TypeConverters(Converters::class)
 abstract class AppDatabase  : RoomDatabase(){
 
     abstract fun returnDishBatchDao() : DishBatchDao
     abstract fun returnDiscountDecisionDao() : DiscountDecisionDao
     abstract fun returnReferenceDao(): ReferenceDao
+    abstract fun returnIngredientCategoryDao(): IngredientCategoryDao
     abstract fun returnIngredientDao(): IngredientDao
     abstract fun returnIngredientBatchDao(): IngredientBatchDao
     abstract fun returnRecipeDao(): RecipeDao
@@ -171,11 +199,12 @@ abstract class AppDatabase  : RoomDatabase(){
                         context,
                         AppDatabase::class.java,
                         "app_database"
-                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
+                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                         .addCallback(object : RoomDatabase.Callback() {
                             override fun onCreate(db: SupportSQLiteDatabase) {
                                 super.onCreate(db)
                                 seedReferenceData(db)
+                                seedIngredientCategories(db)
                                 db.execSQL(
                                     "INSERT INTO employees (name, role, pinHash) VALUES (?, ?, ?)",
                                     arrayOf("admin", "MANAGER", DEFAULT_MANAGER_PIN_HASH)

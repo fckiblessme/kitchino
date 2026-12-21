@@ -8,6 +8,7 @@ import com.kitchino.app.warehouse.data.RecipeImages
 import com.kitchino.app.warehouse.data.dao.IngredientDao
 import com.kitchino.app.warehouse.data.dao.RecipeDao
 import com.kitchino.app.warehouse.data.entity.IngredientBatchEntity
+import com.kitchino.app.warehouse.data.entity.IngredientCategoryEntity
 import com.kitchino.app.warehouse.data.entity.IngredientEntity
 import com.kitchino.app.warehouse.data.entity.RecipeEntity
 import com.kitchino.app.warehouse.data.entity.RecipeIngredientEntity
@@ -80,6 +81,7 @@ class RecipeSeeder(
         items: List<SeedIngredient>,
         counters: SeedCounters
     ): Map<String, Long> {
+        ensureIngredientCategories(items)
         val dao = database.returnIngredientDao()
         val known = dao.getAllIngredientsOnce().associateBy { it.name }.toMutableMap()
         val ids = HashMap<String, Long>(items.size)
@@ -91,6 +93,22 @@ class RecipeSeeder(
             ensureBatch(stored.idIngredient, item, counters)
         }
         return ids
+    }
+
+    private suspend fun ensureIngredientCategories(items: List<SeedIngredient>) {
+        val dao = database.returnIngredientCategoryDao()
+        val names = items
+            .map { it.category.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
+        for (name in names) {
+            dao.insertIfMissing(
+                IngredientCategoryEntity(
+                    name = name,
+                    shelfLifeDays = IngredientCategoryEntity.DEFAULT_SHELF_LIFE_DAYS
+                )
+            )
+        }
     }
 
     private suspend fun insertIngredient(
