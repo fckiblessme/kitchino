@@ -110,7 +110,8 @@ fun AppNavHost(
                     navController.navigate(Destination.MenuScreen.route) {
                         popUpTo(Destination.StartScreen.route) { inclusive = true }
                     }
-                }
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 
@@ -121,7 +122,8 @@ fun AppNavHost(
                     navController.navigate(Destination.MenuScreen.route) {
                         popUpTo(Destination.StartScreen.route) { inclusive = true }
                     }
-                }
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 
