@@ -1,11 +1,9 @@
 package com.kitchino.app.ui
 
-import android.widget.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,11 +11,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -34,22 +34,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kitchino.app.auth.AuthViewModel
 import com.kitchino.app.employee.data.Role
-import com.kitchino.app.navigation.Destination
+import com.kitchino.app.employee.domain.EmployeeNameValidator
 import com.kitchino.app.ui.theme.StartScreenButtons
-import com.kitchino.app.ui.theme.StartScreenColor
 
 @Composable
-fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
+fun RegistrationScreen(
+    onMenuClick: () -> Unit = {},
+    onBack: () -> Unit = {},
+    viewModel: AuthViewModel
+) {
     var name by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
     var confirmPin by remember { mutableStateOf("") }
@@ -58,15 +58,25 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(state) {
-        if(state is AuthViewModel.State.LoggedIn){
+        if (state is AuthViewModel.State.LoggedIn) {
             onMenuClick()
         }
     }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
+        IconButton(
+            onClick = onBack,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(8.dp)
+        ) {
+            Icon(Icons.Filled.ArrowBack, contentDescription = "Назад")
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -84,11 +94,15 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
 
             OutlinedTextField(
                 value = name,
-                onValueChange = { name = it },
+                onValueChange = {
+                    name = it
+                    localError = null
+                    viewModel.clearError()
+                },
                 label = { Text("Имя") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = StartScreenButtons,
                     focusedLabelColor = StartScreenButtons
@@ -109,7 +123,11 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
                 roles.forEachIndexed { index, (r, label) ->
                     SegmentedButton(
                         selected = role == r,
-                        onClick = { role = r },
+                        onClick = {
+                            role = r
+                            localError = null
+                            viewModel.clearError()
+                        },
                         shape = SegmentedButtonDefaults.itemShape(index, roles.size)
                     ) {
                         Text(label)
@@ -121,10 +139,15 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
 
             OutlinedTextField(
                 value = pin,
-                onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) pin = it },
+                onValueChange = {
+                    if (it.length <= 4 && it.all { c -> c.isDigit() }) {
+                        pin = it
+                        localError = null
+                        viewModel.clearError()
+                    }
+                },
                 label = { Text("PIN") },
-                modifier = Modifier
-                    .fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                 visualTransformation = PasswordVisualTransformation(),
@@ -134,14 +157,19 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
                 )
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(Modifier.height(10.dp))
 
             OutlinedTextField(
                 value = confirmPin,
-                onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) confirmPin = it },
+                onValueChange = {
+                    if (it.length <= 4 && it.all { c -> c.isDigit() }) {
+                        confirmPin = it
+                        localError = null
+                        viewModel.clearError()
+                    }
+                },
                 label = { Text("Повторите PIN") },
-                modifier = Modifier
-                    .fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                 visualTransformation = PasswordVisualTransformation(),
@@ -154,11 +182,15 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
             Button(
                 onClick = {
                     localError = when {
+                        EmployeeNameValidator.validate(name) != null ->
+                            EmployeeNameValidator.validate(name)
+                        pin.length != 4 -> "PIN должен быть из 4 цифр"
                         pin != confirmPin -> "PIN не совпадают"
-                        else -> {
-                            viewModel.register(name, role, pin)
-                            null
-                        }
+                        else -> null
+                    }
+                    if (localError == null) {
+                        viewModel.clearError()
+                        viewModel.register(name, role, pin)
                     }
                 },
                 modifier = Modifier
@@ -166,21 +198,20 @@ fun RegistrationScreen(onMenuClick: () -> Unit = {}, viewModel: AuthViewModel) {
                     .height(80.dp)
                     .padding(top = 24.dp),
                 colors = ButtonDefaults.buttonColors()
-
             ) {
                 Text("Зарегистрировать", fontSize = 18.sp)
             }
 
-            when (val s = state) {
-                is AuthViewModel.State.Loading -> CircularProgressIndicator(
+            val message = localError ?: (state as? AuthViewModel.State.Error)?.message
+            when {
+                state is AuthViewModel.State.Loading -> CircularProgressIndicator(
                     modifier = Modifier.padding(top = 16.dp)
                 )
-                is AuthViewModel.State.Error -> Text(
-                    s.message,
+                message != null -> Text(
+                    message,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(top = 16.dp)
                 )
-                else -> {}
             }
         }
     }

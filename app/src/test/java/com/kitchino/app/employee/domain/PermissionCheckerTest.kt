@@ -17,7 +17,7 @@ class PermissionCheckerTest {
 
     @Test
     fun cashierCantMakeDish() {
-        assertTrue(checker.can(Role.CASHIER, Action.MAKE_DISH))
+        assertFalse(checker.can(Role.CASHIER, Action.MAKE_DISH))
     }
 
     @Test
